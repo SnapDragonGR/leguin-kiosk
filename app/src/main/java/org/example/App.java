@@ -20,7 +20,7 @@ public class App extends Application {
         Label mysql;
 
         try {
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost/LordOfTheRings?user=python&password=$tarWar$&useSSL=false&allowPublicKeyRetrieval=true");
+            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost/LordOfTheRings?user=root&password=2005clEb&useSSL=false&allowPublicKeyRetrieval=true");
             mysql = new Label("Driver found and connected");
 
         } catch (SQLException e) {
