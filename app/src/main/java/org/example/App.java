@@ -1,36 +1,30 @@
 package org.example;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 import javafx.application.Application;
-import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class App extends Application {
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        VBox root = new VBox();
-        root.setPadding(new Insets(5));
-        Label title = new Label("JavaFX");
-        Label mysql;
+    public void start(Stage primaryStage) {
+        BorderPane root = new BorderPane();
 
-        try {
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost/LordOfTheRings?user=root&password=2005clEb&useSSL=false&allowPublicKeyRetrieval=true");
-            mysql = new Label("Driver found and connected");
+        // Top: Main menu header (with DB status)
+        MainMenu header = new MainMenu();
+        root.setTop(header.getView());
 
-        } catch (SQLException e) {
-            mysql = new Label("An error has occurred: " + e.getMessage());
-        }
+        // Center: category browsing
+        CategoryScreen categories = new CategoryScreen();
+        root.setCenter(categories.getView());
 
-        root.getChildren().addAll(title, mysql);
-
-        primaryStage.setScene(new Scene(root, 400, 200));
-        primaryStage.setTitle("JavaFX");
+        Scene scene = new Scene(root, 1920, 1080);
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Kiosk");
         primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
