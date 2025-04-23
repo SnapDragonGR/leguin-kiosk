@@ -36,6 +36,16 @@ public class DatabaseDAO {
 
                     }
                 }
+                sql.setLength(sql.length() - 2);
+                sql.append("WHERE").append(primaryKey).append(" = ?");
+                values.add(keyValue);
+                try (Connection conn = DBConnection.getConnection();
+                    PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+                    for (int i = 0; i < values.size(); i++) {
+                        ps.setObject(i + 1, values.get(i));
+                    }
+                    ps.executeUpdate();
+                }
         }
 
 
