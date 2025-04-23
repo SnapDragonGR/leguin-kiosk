@@ -1,6 +1,5 @@
 package org.example;
 import java.sql.*;
-
 import java.util.*;
 
 public class DatabaseDAO {
@@ -27,13 +26,14 @@ public class DatabaseDAO {
             return rows;
         }
 
-        public void editProduct(String table, String primaryKey, Object keyValue, Map<String, Object> updatedRow) {
+        public void editProduct(String table, String primaryKey, Object keyValue, Map<String, Object> updatedRow) throws SQLException {
                 StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
-                List<Map<String, Object>> values = new ArrayList<>();
+                List<Object> values = new ArrayList<>();
 
                 for(Map.Entry<String, Object> entry: updatedRow.entrySet()) {
                     if(entry.getKey() != primaryKey) {
-
+                        sql.append(entry.getKey()).append(" = ?, ");
+                        values.add(entry.getValue());
                     }
                 }
                 sql.setLength(sql.length() - 2);
@@ -47,7 +47,5 @@ public class DatabaseDAO {
                     ps.executeUpdate();
                 }
         }
-
-
 }
 
