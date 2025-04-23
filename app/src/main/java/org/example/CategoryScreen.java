@@ -1,6 +1,10 @@
+// src/main/java/org/example/CategoryScreen.java
 package org.example;
 
 import java.io.InputStream;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,21 +25,32 @@ public class CategoryScreen {
         categoryPane.setVgap(30);
         categoryPane.setAlignment(Pos.CENTER);
 
-        String[] categories = {
-            "Burgers", "Desserts", "Drinks", "Fries", "Happy Meal"
-        };
-        String[] imagePaths = {
-            "/images/burgers.png",
-            "/images/desserts.png",
-            "/images/drinks.png",
-            "/images/fries.png",
-            "/images/happy_meal.png"
-        };
+        // mapping from display name → actual table name
+        Map<String, String> displayToTable = new LinkedHashMap<>();
+        displayToTable.put("Burgers",     "burger");
+        displayToTable.put("Drinks",      "drinks");
+        displayToTable.put("Fries",       "fries");
+        displayToTable.put("Happy Meal",  "meal");          // your 'meal' table holds Happy Meal entries
 
-        for (int i = 0; i < categories.length; i++) {
-            categoryPane.getChildren().add(
-                createCategoryBox(categories[i], imagePaths[i])
-            );
+        // matching image paths
+        Map<String, String> displayToImage = new LinkedHashMap<>();
+        displayToImage.put("Burgers",    "/images/burgers.png");
+        displayToImage.put("Drinks",     "/images/drinks.png");
+        displayToImage.put("Fries",      "/images/fries.png");
+        displayToImage.put("Happy Meal", "/images/happy_meal.png");
+
+        // fetch existing tables from the DB
+        DatabaseManager db = new DatabaseManager();
+        Set<String> tables = db.getTableNames();
+
+        // only show categories for which a corresponding table exists
+        for (String displayName : displayToTable.keySet()) {
+            String tableName = displayToTable.get(displayName);
+            if (tables.contains(tableName)) {
+                categoryPane.getChildren().add(
+                    createCategoryBox(displayName, displayToImage.get(displayName))
+                );
+            }
         }
     }
 
@@ -63,7 +78,7 @@ public class CategoryScreen {
     private Image loadImage(String path) {
         InputStream is = getClass().getResourceAsStream(path);
         if (is == null) {
-            System.err.println(" Could not find image: " + path);
+            System.err.println("Could not find image: " + path);
             // transparent fallback pixel
             return new Image("data:image/png;base64,"
                 + "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMA"
@@ -74,7 +89,7 @@ public class CategoryScreen {
 
     private void handleCategoryClick(String category) {
         System.out.println("Category selected: " + category);
-        
+        // you can later use 'category' to load items from the corresponding table
     }
 
     /** Exposes the category grid as a JavaFX node */
