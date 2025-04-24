@@ -1,4 +1,3 @@
-// src/main/java/org/example/MainMenu.java
 package org.example;
 
 import javafx.geometry.Insets;

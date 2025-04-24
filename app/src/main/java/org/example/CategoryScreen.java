@@ -1,4 +1,3 @@
-// src/main/java/org/example/CategoryScreen.java
 package org.example;
 
 import java.io.InputStream;
@@ -25,12 +24,12 @@ public class CategoryScreen {
         categoryPane.setVgap(30);
         categoryPane.setAlignment(Pos.CENTER);
 
-        // mapping from display name → actual table name
+
         Map<String, String> displayToTable = new LinkedHashMap<>();
         displayToTable.put("Burgers",     "burger");
         displayToTable.put("Drinks",      "drinks");
         displayToTable.put("Fries",       "fries");
-        displayToTable.put("Happy Meal",  "meal");          // your 'meal' table holds Happy Meal entries
+        displayToTable.put("Happy Meal",  "meal");      
 
         // matching image paths
         Map<String, String> displayToImage = new LinkedHashMap<>();
@@ -92,7 +91,6 @@ public class CategoryScreen {
         // you can later use 'category' to load items from the corresponding table
     }
 
-    /** Exposes the category grid as a JavaFX node */
     public Parent getView() {
         return categoryPane;
     }

@@ -1,4 +1,3 @@
-// src/main/java/org/example/App.java
 package org.example;
 
 import javafx.application.Application;
@@ -15,7 +14,6 @@ public class App extends Application {
         MainMenu header = new MainMenu();
         root.setTop(header.getView());
 
-        // Center: category browsing (now DB-driven)
         CategoryScreen categories = new CategoryScreen();
         root.setCenter(categories.getView());
 

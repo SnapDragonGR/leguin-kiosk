@@ -13,7 +13,7 @@ public class DatabaseManager {
     // point directly at your schema:
     private final String url = "jdbc:mysql://127.0.0.1:3306/mydb";
     private final String user = "root";
-    private final String password = ""; // or your actual password
+    private final String password = ""; // password if needed
 
     /** 
      * Get a live connection to the DB. 
@@ -40,7 +40,6 @@ public class DatabaseManager {
         Set<String> tables = new HashSet<>();
         try (Connection conn = getConnection()) {
             DatabaseMetaData md = conn.getMetaData();
-            // only real tables, not views
             try (ResultSet rs = md.getTables(null, null, "%", new String[]{"TABLE"})) {
                 while (rs.next()) {
                     tables.add(rs.getString("TABLE_NAME").toLowerCase());
