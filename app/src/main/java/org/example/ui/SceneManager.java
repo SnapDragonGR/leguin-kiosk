@@ -19,6 +19,7 @@ public class SceneManager {
     // Screen identifiers
     public final String WELCOME_SCREEN = "welcome";
     public final String CATEGORY_SCREEN = "category";
+    public final String ITEM_SCREEN = "item";
 
     // Current screen name
     private String currentScreen;
@@ -48,6 +49,7 @@ public class SceneManager {
      */
     public void loadWelcomePage() {
         try {
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
             Parent root = loader.load();
 
@@ -84,6 +86,29 @@ public class SceneManager {
             screenHistory.add(CATEGORY_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading category screen: " + e.getMessage());
+        }
+    } */
+
+    /**
+     * Navigate to item screen (also draft)
+     */
+    /**
+    public void goToItemScreen() {
+        try {
+
+            // Initialize Item Screen
+            ItemScreen itemScreen = new ItemScreen();
+            Parent root = itemScreen.getView();
+
+            // Create and set the scene
+            Scene scene = new Scene(root, mainStage.getWidht(), mainStage.getHeight());
+            mainStage.setScene(scene);
+
+            // Update history
+            currentScreen = ITEM_SCREEN;
+            screenHistory.add(ITEM_SCREEN);
+        } catch (Exception e) {
+            System.err.println("Error loading item screen: " + e.getMessage());
         }
     } */
 
