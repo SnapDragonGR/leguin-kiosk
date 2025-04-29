@@ -67,6 +67,7 @@ public class SceneManager {
     /**
      * Navigate to the category screen (or rather it's draft since it aint merged yet)
      */
+    /**
     public void goToCategoryScreen() {
         try {
 
@@ -84,5 +85,7 @@ public class SceneManager {
         } catch (Exception e) {
             System.err.println("Error loading category screen: " + e.getMessage());
         }
-    }
+    } */
+
+
 }
