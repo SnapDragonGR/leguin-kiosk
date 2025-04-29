@@ -63,4 +63,26 @@ public class SceneManager {
         }
 
     }
+
+    /**
+     * Navigate to the category screen (or rather it's draft since it aint merged yet)
+     */
+    public void goToCategoryScreen() {
+        try {
+
+            // Initialize category screen
+            CategoryScreen categoryScreen = new CategoryScreen();
+            Parent root = categoryScreen.getView();
+
+            // Create and set the scene
+            Scene scene = new Scene(root, mainStage.getWidth(), mainStage.getHeight());
+            mainStage.setScene(scene);
+
+            // Update history
+            currentScreen = CATEGORY_SCREEN;
+            screenHistory.add(CATEGORY_SCREEN);
+        } catch (Exception e) {
+            System.err.println("Error loading category screen: " + e.getMessage());
+        }
+    }
 }
