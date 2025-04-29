@@ -14,7 +14,8 @@ public class App extends Application {
         MainMenu header = new MainMenu();
         root.setTop(header.getView());
 
-        CategoryScreen categories = new CategoryScreen();
+
+        CategoryScreen categories = new CategoryScreen(root);
         root.setCenter(categories.getView());
 
         Scene scene = new Scene(root, 1920, 1080);

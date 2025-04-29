@@ -1,4 +1,3 @@
-// src/main/java/org/example/DatabaseManager.java
 package org.example;
 
 import java.sql.Connection;
@@ -10,21 +9,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class DatabaseManager {
-    // point directly at your schema:
-    private final String url = "jdbc:mysql://127.0.0.1:3306/mydb";
-    private final String user = "root";
-    private final String password = ""; // password if needed
+    private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
+    private final String user     = "root";
+    private final String password = "";
 
-    /** 
-     * Get a live connection to the DB. 
-     */
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
 
-    /** 
-     * Attempts to connect and returns a human-readable status.
-     */
     public String getConnectionStatus() {
         try (Connection conn = getConnection()) {
             return "Driver found and connected to mydb";
@@ -33,9 +25,6 @@ public class DatabaseManager {
         }
     }
 
-    /**
-     * Returns the set of table names in the current schema.
-     */
     public Set<String> getTableNames() {
         Set<String> tables = new HashSet<>();
         try (Connection conn = getConnection()) {
@@ -46,7 +35,7 @@ public class DatabaseManager {
                 }
             }
         } catch (SQLException e) {
-            // if there was an error, just return empty set
+            // ignore
         }
         return tables;
     }
