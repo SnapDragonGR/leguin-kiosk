@@ -6,6 +6,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -39,15 +40,57 @@ public class ItemScreen {
         VBox header = new VBox(5, back, title);
         header.setAlignment(Pos.CENTER_LEFT);
 
-
+        TextField searchB = new TextField();
+        searchB.setPromptText("Search");  //search bar settings
+        searchB.setMaxWidth(250);
 
         FlowPane itemPane = new FlowPane();
         itemPane.setPadding(new Insets(20));
         itemPane.setHgap(20);
         itemPane.setVgap(20);
         itemPane.setAlignment(Pos.CENTER);
-
+        
         DatabaseManager db = new DatabaseManager();
+
+        // TODO do swedish language search
+        Button searchButton = new Button("Search");
+        searchButton.setOnAction(event -> { 
+            String searchText = searchB.getText();  // Get the search text
+
+            List<String> searchResults = db.getSearchRes(searchText, tableName);
+
+            itemPane.getChildren().clear();
+
+            for (String itemName : searchResults) {
+                VBox card = new VBox(5);
+                card.setAlignment(Pos.CENTER);
+                card.setStyle(
+                    "-fx-background-color: white; "
+                  + "-fx-padding: 10; "
+                  + "-fx-border-color: #ddd; "
+                  + "-fx-border-radius: 5; "
+                  + "-fx-background-radius: 5;"
+                );
+
+            Label nameLabel = new Label(itemName);
+            nameLabel.setStyle("-fx-font-size: 16px;");
+
+            Label tableNameLabel = new Label("Table: " + tableName);  // table name
+            tableNameLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
+
+            //Label priceLabel = new Label("N%A");
+            //priceLabel.setStyle("-fx-font-size: 14px;");
+
+            card.getChildren().addAll(nameLabel, tableNameLabel);
+            
+            card.setOnMouseClicked(mouseEvent -> {
+                redirectToItemPage(itemName, root);  // load the new page
+            });
+
+            itemPane.getChildren().add(card);
+          }
+        });
+
         String sql = String.format(
             "SELECT %1$s_name AS name, %1$s_price AS price FROM %1$s",
             tableName
@@ -87,8 +130,8 @@ public class ItemScreen {
         }
 
         searchB.textProperty().addListener((obs, oldVal, newVal) -> {   // searchbar
-            itemPane.getChildren().setAll(                                
-                allItems.stream()                                     
+            itemPane.getChildren().setAll(
+                allItems.stream()                            
                     .filter(card -> {                                   
                         Label nameLabel = (Label) card.getChildren().get(0);
                         return nameLabel.getText().toLowerCase().contains(newVal.toLowerCase());
@@ -103,5 +146,20 @@ public class ItemScreen {
 
     public Parent getView() {
         return view;
+    }
+
+    private void redirectToItemPage(String itemN, BorderPane root) {
+        VBox details = new VBox(10);
+        details.setPadding(new Insets(20));
+        details.setAlignment(Pos.CENTER);
+
+        Label title = new Label("Details for: " + itemN);
+        title.setStyle("-fx-font-size: 24px;");
+
+        Button back = new Button("← Back");
+        back.setOnAction(e -> root.setCenter(view));
+
+        details.getChildren().addAll(title, back);
+        root.setCenter(details);
     }
 }
