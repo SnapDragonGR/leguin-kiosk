@@ -3,15 +3,18 @@ package org.example;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class DatabaseManager {
     private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
     private final String user     = "root";
-    private final String password = "";
+    private final String password = "Nekem32cm";
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
@@ -39,4 +42,32 @@ public class DatabaseManager {
         }
         return tables;
     }
+
+    public List<String> getSearchRes(String searchText, String tableName) {
+        List<String> results = new ArrayList<>();
+        String columnName = "drink_name";  // Default column name
+    
+        if (tableName.equals("food")) {
+            columnName = "food_name";  // If table is "food", search in food_name
+        }
+    
+        String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
+        
+        // Use the getConnection() method to get the connection
+        try (Connection conn = getConnection(); 
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+             
+            stmt.setString(1, "%" + searchText + "%");  // Search text with wildcard
+            ResultSet rs = stmt.executeQuery();
+            
+            while (rs.next()) {
+                results.add(rs.getString(columnName));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();  // Handle database errors
+        }
+        
+        return results;
+    }
+    
 }
