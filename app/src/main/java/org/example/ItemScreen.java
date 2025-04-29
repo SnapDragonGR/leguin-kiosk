@@ -1,22 +1,29 @@
 package org.example;
 
+//import java.awt.TextField;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;    // ← add this
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
+
 public class ItemScreen {
     private final VBox view;
+    private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
+
 
     public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView) {
         view = new VBox(10);
@@ -31,6 +38,8 @@ public class ItemScreen {
 
         VBox header = new VBox(5, back, title);
         header.setAlignment(Pos.CENTER_LEFT);
+
+
 
         FlowPane itemPane = new FlowPane();
         itemPane.setPadding(new Insets(20));
@@ -68,15 +77,28 @@ public class ItemScreen {
                 Label priceLabel = new Label(String.format("$%.2f", price));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
-                card.getChildren().addAll(nameLabel, priceLabel);
-                itemPane.getChildren().add(card);
+                card.getChildren().addAll(nameLabel, priceLabel); //search bar
+                allItems.add(card);
             }
+            itemPane.getChildren().addAll(allItems); // search bar change
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        view.getChildren().addAll(header, itemPane);
+        searchB.textProperty().addListener((obs, oldVal, newVal) -> {   // searchbar
+            itemPane.getChildren().setAll(                                
+                allItems.stream()                                     
+                    .filter(card -> {                                   
+                        Label nameLabel = (Label) card.getChildren().get(0);
+                        return nameLabel.getText().toLowerCase().contains(newVal.toLowerCase());
+                    })
+                    .toList()
+            );
+        });
+
+
+        view.getChildren().addAll(header, searchB, searchButton, itemPane);
     }
 
     public Parent getView() {
