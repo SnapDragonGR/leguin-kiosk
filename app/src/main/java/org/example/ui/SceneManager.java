@@ -1,7 +1,10 @@
 package org.example.ui;
 
-import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import javafx.stage.*;
+import javafx.scene.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class SceneManager {
@@ -38,5 +41,26 @@ public class SceneManager {
      */
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
+    }
+
+    /**
+     * Load the welcome page (initial screen)
+     */
+    public void loadWelcomePage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
+            Parent root = loader.load();
+
+            // Create and set the scene
+            Scene scene = new Scene(root, mainStage.getWidth(), mainStage.getHeight());
+            mainStage.setScene(scene);
+
+            // Update history
+            currentScreen = WELCOME_SCREEN;
+            screenHistory.add(WELCOME_SCREEN);
+        } catch (IOException e) {
+            System.err.println("Error loading the screen" + e.getMessage());
+        }
+
     }
 }
