@@ -3,6 +3,8 @@ package org.example.ui;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.*;
 import javafx.scene.*;
+//import org.example.CategoryScreen;
+//import org.example.ItemScreen;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -112,5 +114,36 @@ public class SceneManager {
         }
     } */
 
+    public void goBack() {
+        // Do nothing if there's nowhere to go back
+        if (screenHistory.size() <= 1) {
+            return;
+        }
 
+        // Remove current screen from history
+        screenHistory.remove(screenHistory.size() - 1);
+
+        // Get the previous screen
+        String previousScreen = screenHistory.get(screenHistory.size() - 1);
+
+        // Navigate based on screen name
+        switch (previousScreen) {
+            case WELCOME_SCREEN:
+                loadWelcomePage();
+                break;
+
+            /**
+            case CATEGORY_SCREEN:
+                goToCategoryScreen();
+                break;
+
+            case ITEM_SCREEN:
+                goToItemScreen();
+                break;
+                */
+
+            default:
+                System.out.println("Unknown screen: " + previousScreen);
+        }
+    }
 }
