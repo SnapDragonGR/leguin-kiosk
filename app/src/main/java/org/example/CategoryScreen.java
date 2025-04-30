@@ -27,6 +27,7 @@ public class CategoryScreen {
         categoryPane.setVgap(30);
         categoryPane.setAlignment(Pos.CENTER);
 
+        // items
         Map<String, String> displayToTable = new LinkedHashMap<>();
         displayToTable.put("Burgers",    "burger");
         displayToTable.put("Drinks",     "drinks");
@@ -37,6 +38,7 @@ public class CategoryScreen {
         displayToTable.put("Nuggets", "nuggets");
         displayToTable.put("Sauce", "sauce");
 
+        // item pictures
         Map<String, String> displayToImage = new LinkedHashMap<>();
         displayToImage.put("Burgers",    "/images/burgers.png");
         displayToImage.put("Drinks",     "/images/drinks.png");
@@ -50,6 +52,7 @@ public class CategoryScreen {
         DatabaseManager db = new DatabaseManager();
         Set<String> tables = db.getTableNames();
 
+        // create, add category boxes for existing tables
         for (String displayName : displayToTable.keySet()) {
             String tableName = displayToTable.get(displayName);
             if (tables.contains(tableName)) {
