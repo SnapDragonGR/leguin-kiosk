@@ -20,7 +20,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
-
+/**
+ * Menu system.
+ */
 public class ItemScreen {
     private final VBox view;
     private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
@@ -31,17 +33,20 @@ public class ItemScreen {
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.TOP_CENTER);
 
+        // back button
         Button back = new Button("← Back");
         back.setOnAction(e -> root.setCenter(previousView));
 
+        // menu button
         Label title = new Label(displayName + " Menu");
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         VBox header = new VBox(5, back, title);
         header.setAlignment(Pos.CENTER_LEFT);
 
+        //search bar settings
         TextField searchB = new TextField();
-        searchB.setPromptText("Search");  //search bar settings
+        searchB.setPromptText("Search");  
         searchB.setMaxWidth(250);
 
         FlowPane itemPane = new FlowPane();
@@ -52,15 +57,17 @@ public class ItemScreen {
         
         DatabaseManager db = new DatabaseManager();
 
-
+        // search button, and onClick event
         Button searchButton = new Button("Search");
         searchButton.setOnAction(event -> { 
             String searchText = searchB.getText();  // Get the search text
 
+            // search db with text in current table
             List<String> searchResults = db.getSearchRes(searchText, tableName);
 
             itemPane.getChildren().clear();
 
+            // show results
             for (String itemName : searchResults) {
                 VBox card = new VBox(5);
                 card.setAlignment(Pos.CENTER);
@@ -72,14 +79,13 @@ public class ItemScreen {
                   + "-fx-background-radius: 5;"
                 );
 
+            // button for result (click on search res)
             Label nameLabel = new Label(itemName);
             nameLabel.setStyle("-fx-font-size: 16px;");
 
+            // show table name (for debug-can be removed later)
             Label tableNameLabel = new Label("Table: " + tableName);  // table name
             tableNameLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
-
-            //Label priceLabel = new Label("N%A");
-            //priceLabel.setStyle("-fx-font-size: 14px;");
 
             card.getChildren().addAll(nameLabel, tableNameLabel);
             
@@ -92,18 +98,18 @@ public class ItemScreen {
         });
 
         String sql;
+        // Special case for fries since 's' at the end
         if (tableName.equals("fries")) {
-            // Special case for fries since column names keep the 's'
+            //get name and price
             sql = String.format(
                 "SELECT fries_name AS name, fries_price AS price FROM fries"
             );
         } else if (tableName.endsWith("s")) {
             // Remove 's' from the end for other plural table names
-            String columnPrefix = tableName.substring(0, tableName.length() - 1);
+            String shortenedColumnName = tableName.substring(0, tableName.length() - 1);
             sql = String.format(
                 "SELECT %1$s_name AS name, %1$s_price AS price FROM %2$s",
-                columnPrefix, tableName
-            );
+                shortenedColumnName, tableName );
         } else {
             // For tables without 's' at the end
             sql = String.format(
@@ -112,10 +118,13 @@ public class ItemScreen {
             );
         }
 
+        // connect to db and get name, price
         try (Connection conn = db.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+            // get name and price
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql)) {
 
+            // go through result
             while (rs.next()) {
                 String itemName = rs.getString("name");
                 BigDecimal price = rs.getBigDecimal("price");
