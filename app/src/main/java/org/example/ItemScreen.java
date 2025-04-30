@@ -189,13 +189,16 @@ public class ItemScreen {
     }
 
     private void redirectToItemPage(String itemN, BorderPane root) {
+        // main container
         VBox details = new VBox(10);
         details.setPadding(new Insets(20));
         details.setAlignment(Pos.CENTER);
 
+        // title w item name
         Label title = new Label("Details for: " + itemN);
         title.setStyle("-fx-font-size: 24px;");
 
+        // back button
         Button back = new Button("← Back");
         back.setOnAction(e -> root.setCenter(view));
 
