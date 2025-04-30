@@ -47,24 +47,38 @@ public class DatabaseManager {
         List<String> results = new ArrayList<>();
         String columnName = "drink_name";  // Default column name
     
-        if (tableName.equals("food")) {
-            columnName = "food_name";  // If table is "food", search in food_name
+        //if (whatever.language != sv) {
+
+        if (tableName.equals("burger")) {
+            columnName = "burger_name";  // burger
+        } else if (tableName.equals("fries")) {
+            columnName = "fries_name"; //fries
         }
     
+        
+        /* } else {
+            columName = "drink_in_swedish";
+        //  if (tableName.equals("burgerInSwedish")) {
+                columName = "burger_name_in_swedish??";
+         }  else  if (tableName.equals("Fries in swedish") {
+                columName = "fries in swedish";    
+         }
+        } */
+
+
         String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
         
         // Use the getConnection() method to get the connection
         try (Connection conn = getConnection(); 
              PreparedStatement stmt = conn.prepareStatement(query)) {
              
-            stmt.setString(1, "%" + searchText + "%");  // Search text with wildcard
-            ResultSet rs = stmt.executeQuery();
+            stmt.setString(1, "%" + searchText + "%");
             
             while (rs.next()) {
                 results.add(rs.getString(columnName));
             }
         } catch (SQLException e) {
-            e.printStackTrace();  // Handle database errors
+            e.printStackTrace();  // db error
         }
         
         return results;
