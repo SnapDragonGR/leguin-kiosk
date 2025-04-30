@@ -47,6 +47,7 @@ public class DatabaseManager {
         List<String> results = new ArrayList<>();
         String columnName = "";  // Default column
     
+        // set names for query in current table
         if (tableName.equals("burger")) {
             columnName = "burger_name";  //burger
         } else if (tableName.equals("fries")) {
@@ -55,7 +56,7 @@ public class DatabaseManager {
             columnName = "drink_name";
         }
 
-        /*
+        /* Logic for searching in swedish
         if (Babel.getLanguage == en)
         normal query....
         else 
@@ -72,11 +73,13 @@ public class DatabaseManager {
         
         // get the connection
         try (Connection conn = getConnection(); 
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+            PreparedStatement stmt = conn.prepareStatement(query)) {
              
-            stmt.setString(1, "%" + searchText + "%");  // Search text with wildcard
+            // Search text with wildcard
+            stmt.setString(1, "%" + searchText + "%");  
             ResultSet rs = stmt.executeQuery();
             
+            // get results
             while (rs.next()) {
                 results.add(rs.getString(columnName));
             }
