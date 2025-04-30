@@ -91,10 +91,26 @@ public class ItemScreen {
           }
         });
 
-        String sql = String.format(
-            "SELECT %1$s_name AS name, %1$s_price AS price FROM %1$s",
-            tableName
-        );
+        String sql;
+        if (tableName.equals("fries")) {
+            // Special case for fries since column names keep the 's'
+            sql = String.format(
+                "SELECT fries_name AS name, fries_price AS price FROM fries"
+            );
+        } else if (tableName.endsWith("s")) {
+            // Remove 's' from the end for other plural table names
+            String columnPrefix = tableName.substring(0, tableName.length() - 1);
+            sql = String.format(
+                "SELECT %1$s_name AS name, %1$s_price AS price FROM %2$s",
+                columnPrefix, tableName
+            );
+        } else {
+            // For tables without 's' at the end
+            sql = String.format(
+                "SELECT %1$s_name AS name, %1$s_price AS price FROM %1$s",
+                tableName
+            );
+        }
 
         try (Connection conn = db.getConnection();
              Statement stmt = conn.createStatement();
