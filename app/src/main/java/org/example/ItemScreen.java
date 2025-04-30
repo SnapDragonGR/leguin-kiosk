@@ -52,7 +52,7 @@ public class ItemScreen {
         
         DatabaseManager db = new DatabaseManager();
 
-        // TODO do swedish language search
+
         Button searchButton = new Button("Search");
         searchButton.setOnAction(event -> { 
             String searchText = searchB.getText();  // Get the search text
@@ -136,10 +136,15 @@ public class ItemScreen {
                 Label priceLabel = new Label(String.format("$%.2f", price));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
-                card.getChildren().addAll(nameLabel, priceLabel); //search bar
+                card.getChildren().addAll(nameLabel, priceLabel);
+                
+                card.setOnMouseClicked(mouseEvent -> {
+                    redirectToItemPage(itemName, root);
+                });
+
                 allItems.add(card);
             }
-            itemPane.getChildren().addAll(allItems); // search bar change
+            itemPane.getChildren().addAll(allItems);
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -147,8 +152,8 @@ public class ItemScreen {
 
         searchB.textProperty().addListener((obs, oldVal, newVal) -> {   // searchbar
             itemPane.getChildren().setAll(
-                allItems.stream()                            
-                    .filter(card -> {                                   
+                allItems.stream()
+                    .filter(card -> {
                         Label nameLabel = (Label) card.getChildren().get(0);
                         return nameLabel.getText().toLowerCase().contains(newVal.toLowerCase());
                     })
