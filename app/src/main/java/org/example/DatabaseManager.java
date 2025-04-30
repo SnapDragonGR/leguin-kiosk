@@ -45,40 +45,30 @@ public class DatabaseManager {
 
     public List<String> getSearchRes(String searchText, String tableName) {
         List<String> results = new ArrayList<>();
-        String columnName = "drink_name";  // Default column name
+        String columnName = "";  // Default column
     
-        //if (whatever.language != sv) {
-
         if (tableName.equals("burger")) {
-            columnName = "burger_name";  // burger
+            columnName = "burger_name";  //burger
         } else if (tableName.equals("fries")) {
-            columnName = "fries_name"; //fries
+            columnName = "fries_name";
+        } else if (tableName.equals("drinks")) {
+            columnName = "drink_name";
         }
     
-        
-        /* } else {
-            columName = "drink_in_swedish";
-        //  if (tableName.equals("burgerInSwedish")) {
-                columName = "burger_name_in_swedish??";
-         }  else  if (tableName.equals("Fries in swedish") {
-                columName = "fries in swedish";    
-         }
-        } */
-
-
         String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
         
         // Use the getConnection() method to get the connection
         try (Connection conn = getConnection(); 
              PreparedStatement stmt = conn.prepareStatement(query)) {
              
-            stmt.setString(1, "%" + searchText + "%");
+            stmt.setString(1, "%" + searchText + "%");  // Search text with wildcard
+            ResultSet rs = stmt.executeQuery();
             
             while (rs.next()) {
                 results.add(rs.getString(columnName));
             }
         } catch (SQLException e) {
-            e.printStackTrace();  // db error
+            e.printStackTrace();  // Handle database errors
         }
         
         return results;
