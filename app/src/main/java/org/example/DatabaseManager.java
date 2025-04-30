@@ -14,7 +14,7 @@ import java.util.Set;
 public class DatabaseManager {
     private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
     private final String user     = "root";
-    private final String password = "Nekem32cm";
+    private final String password = "";
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
@@ -54,10 +54,23 @@ public class DatabaseManager {
         } else if (tableName.equals("drinks")) {
             columnName = "drink_name";
         }
+
+        /*
+        if (Babel.getLanguage == en)
+        normal query....
+        else 
+            if (tableName.equals("burger in swedish")) {
+                columnName = "burger_name_swedish";  //burger
+            } else if (tableName.equals("fries in swedish")) {
+                columnName = "fries_swedish_name";
+            } else if (tableName.equals("drinks in swedish")) {
+                columnName = "drink_swedish_name";
+            }
+        */
     
         String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
         
-        // Use the getConnection() method to get the connection
+        // get the connection
         try (Connection conn = getConnection(); 
              PreparedStatement stmt = conn.prepareStatement(query)) {
              
@@ -68,7 +81,7 @@ public class DatabaseManager {
                 results.add(rs.getString(columnName));
             }
         } catch (SQLException e) {
-            e.printStackTrace();  // Handle database errors
+            e.printStackTrace();  // db errors
         }
         
         return results;
