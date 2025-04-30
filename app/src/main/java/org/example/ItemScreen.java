@@ -129,6 +129,7 @@ public class ItemScreen {
                 String itemName = rs.getString("name");
                 BigDecimal price = rs.getBigDecimal("price");
 
+                // box for item card
                 VBox card = new VBox(5);
                 card.setAlignment(Pos.CENTER);
                 card.setStyle(
@@ -139,27 +140,36 @@ public class ItemScreen {
                   + "-fx-background-radius: 5;"
                 );
 
+                // set name
                 Label nameLabel = new Label(itemName);
                 nameLabel.setStyle("-fx-font-size: 16px;");
 
+                // set price
                 Label priceLabel = new Label(String.format("$%.2f", price));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
+                // add labels to ard
                 card.getChildren().addAll(nameLabel, priceLabel);
                 
+                // onlick --> redirect to itempage
                 card.setOnMouseClicked(mouseEvent -> {
                     redirectToItemPage(itemName, root);
                 });
 
+                // add to collection of all items
                 allItems.add(card);
             }
+            // add all item cards to item pane to display
             itemPane.getChildren().addAll(allItems);
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        searchB.textProperty().addListener((obs, oldVal, newVal) -> {   // searchbar
+        // listener for search to constantly update
+        // with this the search button could be removed
+        searchB.textProperty().addListener((obs, oldVal, newVal) -> {
+            // update results
             itemPane.getChildren().setAll(
                 allItems.stream()
                     .filter(card -> {
