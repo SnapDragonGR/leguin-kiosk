@@ -40,14 +40,16 @@ public class WelcomePageController {
 
     @FXML
     private void handleDineIn(ActionEvent event) {
-        // Possibility for further implementation
-        System.out.println("Dine In button clicked");
+        // Commented out since Muhammads part aint merged yet
+        // SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
     private void handleTakeout(ActionEvent event) {
-        // Possibility for further implementation
-        System.out.println("Takeout button clicked");
+        // Leads to category screen as well, but gotta make it look different
+        // at the checkout somehow
+
+        // SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
