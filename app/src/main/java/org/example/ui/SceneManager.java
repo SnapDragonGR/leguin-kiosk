@@ -42,8 +42,17 @@ public class SceneManager {
      */
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
+
+        // dynamic resizing
+        mainStage.widthProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
+        mainStage.heightProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
     }
 
+    private void resizeCurrentScene() {
+        if (mainStage.getScene() != null) {
+            mainStage.getScene().setRoot(mainStage.getScene().getRoot()); // force re-layout
+        }
+    }
     /**
      * Load the welcome page (initial screen)
      */
