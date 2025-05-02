@@ -13,7 +13,6 @@ public class SceneManager {
     // SINGLETOOON instance
     private static SceneManager instance;
 
-    // Stage reference
     private Stage mainStage;
 
     private ArrayList<String> screenHistory = new ArrayList<>();
@@ -23,7 +22,6 @@ public class SceneManager {
     public final String CATEGORY_SCREEN = "category";
     public final String ITEM_SCREEN = "item";
 
-    // Current screen name
     private String currentScreen;
 
     // Private constructor for DA SINGLETOOOON
@@ -145,5 +143,14 @@ public class SceneManager {
             default:
                 System.out.println("Unknown screen: " + previousScreen);
         }
+    }
+
+    public void goHome() {
+        screenHistory.clear();
+        loadWelcomePage();
+    }
+
+    public String getCurrentScreen() {
+        return currentScreen;
     }
 }
