@@ -11,7 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;    // ← add this
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
@@ -27,21 +27,32 @@ public class CategoryScreen {
         categoryPane.setVgap(30);
         categoryPane.setAlignment(Pos.CENTER);
 
+        // items
         Map<String, String> displayToTable = new LinkedHashMap<>();
         displayToTable.put("Burgers",    "burger");
         displayToTable.put("Drinks",     "drinks");
         displayToTable.put("Fries",      "fries");
         displayToTable.put("Happy Meal", "meal");
+        displayToTable.put("Desserts", "dessert");
+        displayToTable.put("Meal", "meal");
+        displayToTable.put("Nuggets", "nuggets");
+        displayToTable.put("Sauce", "sauce");
 
+        // item pictures
         Map<String, String> displayToImage = new LinkedHashMap<>();
         displayToImage.put("Burgers",    "/images/burgers.png");
         displayToImage.put("Drinks",     "/images/drinks.png");
         displayToImage.put("Fries",      "/images/fries.png");
         displayToImage.put("Happy Meal", "/images/happy_meal.png");
+        displayToImage.put("Desserts", "/images/desserts.png");
+        displayToImage.put("Meal", "/images/meal.png");
+        displayToImage.put("Nuggets", "/images/nuggets.png");
+        displayToImage.put("Sauce", "/images/sauce.png");
 
         DatabaseManager db = new DatabaseManager();
         Set<String> tables = db.getTableNames();
 
+        // create, add category boxes for existing tables
         for (String displayName : displayToTable.keySet()) {
             String tableName = displayToTable.get(displayName);
             if (tables.contains(tableName)) {
