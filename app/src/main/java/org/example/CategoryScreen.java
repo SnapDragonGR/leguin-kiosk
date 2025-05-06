@@ -22,13 +22,12 @@ import org.example.ui.SceneManager;
 public class CategoryScreen {
     private final FlowPane categoryPane;
     private final BorderPane root;
-    private final VBox mainContent;
 
     public CategoryScreen(BorderPane root) {
         this.root = root;
 
         // main content container
-        mainContent = new VBox(20);
+        VBox mainContent = new VBox(20);
         mainContent.setPadding(new Insets(20));
         mainContent.setAlignment(Pos.TOP_CENTER);
 
@@ -125,11 +124,11 @@ public class CategoryScreen {
     }
 
     private void handleCategoryClick(String displayName, String tableName) {
-        ItemScreen items = new ItemScreen(displayName, tableName, root, mainContent);
+        ItemScreen items = new ItemScreen(displayName, tableName, root, categoryPane);
         root.setCenter(items.getView());
     }
 
     public Parent getView() {
-        return mainContent;
+        return categoryPane;
     }
 }
