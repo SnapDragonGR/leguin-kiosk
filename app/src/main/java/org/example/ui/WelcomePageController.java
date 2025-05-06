@@ -21,6 +21,9 @@ public class WelcomePageController {
     @FXML
     private Text copyrightText;
 
+    // flag
+    private boolean isDineIn = true;
+
     @FXML
     public void initialize() {
         // Set initial English Text
@@ -39,16 +42,14 @@ public class WelcomePageController {
 
     @FXML
     private void handleDineIn(ActionEvent event) {
-        // Commented out since Muhammads part aint merged yet
-        // SceneManager.getInstance().goToCategoryScreen();
+        isDineIn = true;
+        SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
     private void handleTakeout(ActionEvent event) {
-        // Leads to category screen as well, but gotta make it look different
-        // at the checkout somehow
-
-        // SceneManager.getInstance().goToCategoryScreen();
+        isDineIn = false;
+        SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
@@ -59,5 +60,9 @@ public class WelcomePageController {
         // Later, this will toggle language and update texts:
         // LanguageManager.getInstance().toggleLanguage();
         // updateTexts();
+    }
+
+    public boolean isDineIn() {
+        return isDineIn;
     }
 }

@@ -142,11 +142,12 @@ public class SceneManager {
                 loadWelcomePage();
                 break;
 
-            /**
+
             case CATEGORY_SCREEN:
                 goToCategoryScreen();
                 break;
 
+                /**
             case ITEM_SCREEN:
                 goToItemScreen();
                 break;
@@ -164,5 +165,14 @@ public class SceneManager {
 
     public String getCurrentScreen() {
         return currentScreen;
+    }
+
+    /**
+     * General method to set any content to the center
+     * of the main container
+     * @param content
+     */
+    public void setContent(Parent content) {
+        mainContainer.setCenter(content);
     }
 }
