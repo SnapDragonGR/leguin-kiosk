@@ -3,8 +3,10 @@ package org.example.ui;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.*;
 import javafx.scene.*;
-//import org.example.CategoryScreen;
-//import org.example.ItemScreen;
+import javafx.scene.layout.BorderPane;
+
+import org.example.CategoryScreen;
+import org.example.ItemScreen;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -14,6 +16,7 @@ public class SceneManager {
     private static SceneManager instance;
 
     private Stage mainStage;
+    private BorderPane mainContainer;
 
     private ArrayList<String> screenHistory = new ArrayList<>();
 
@@ -25,7 +28,9 @@ public class SceneManager {
     private String currentScreen;
 
     // Private constructor for DA SINGLETOOOON
-    private SceneManager() {}
+    private SceneManager() {
+        mainContainer = new BorderPane();
+    }
 
     /**
      * Get the SceneManager instance
@@ -43,6 +48,9 @@ public class SceneManager {
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
 
+        Scene mainScene = new Scene(mainContainer, mainStage.getWidth(), mainStage.getHeight());
+        mainStage.setScene(mainScene);
+
         // dynamic resizing
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
@@ -53,6 +61,7 @@ public class SceneManager {
             mainStage.getScene().setRoot(mainStage.getScene().getRoot()); // force re-layout
         }
     }
+
     /**
      * Load the welcome page (initial screen)
      */
@@ -62,9 +71,7 @@ public class SceneManager {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
             Parent root = loader.load();
 
-            // Create and set the scene
-            Scene scene = new Scene(root, mainStage.getWidth(), mainStage.getHeight());
-            mainStage.setScene(scene);
+            mainContainer.setCenter(root); // set the loaded page to the center of the container
 
             // Update history
             currentScreen = WELCOME_SCREEN;
@@ -78,17 +85,13 @@ public class SceneManager {
     /**
      * Navigate to the category screen (or rather it's draft since it aint merged yet)
      */
-    /**
     public void goToCategoryScreen() {
         try {
 
-            // Initialize category screen
-            CategoryScreen categoryScreen = new CategoryScreen();
+            CategoryScreen categoryScreen = new CategoryScreen(mainContainer);
             Parent root = categoryScreen.getView();
 
-            // Create and set the scene
-            Scene scene = new Scene(root, mainStage.getWidth(), mainStage.getHeight());
-            mainStage.setScene(scene);
+            mainContainer.setCenter(root);
 
             // Update history
             currentScreen = CATEGORY_SCREEN;
@@ -96,7 +99,7 @@ public class SceneManager {
         } catch (Exception e) {
             System.err.println("Error loading category screen: " + e.getMessage());
         }
-    } */
+    }
 
     /**
      * Navigate to item screen (also draft)
