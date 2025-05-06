@@ -22,13 +22,12 @@ import org.example.ui.SceneManager;
 public class CategoryScreen {
     private final FlowPane categoryPane;
     private final BorderPane root;
-    private final VBox mainContent;
 
     public CategoryScreen(BorderPane root) {
         this.root = root;
 
         // main content container
-        mainContent = new VBox(20);
+        VBox mainContent = new VBox(20);
         mainContent.setPadding(new Insets(20));
         mainContent.setAlignment(Pos.TOP_CENTER);
 
@@ -55,6 +54,7 @@ public class CategoryScreen {
         displayToTable.put("Burgers",    "burger");
         displayToTable.put("Drinks",     "drinks");
         displayToTable.put("Fries",      "fries");
+        displayToTable.put("Happy Meal", "meal");
         displayToTable.put("Desserts", "dessert");
         displayToTable.put("Meal", "meal");
         displayToTable.put("Nuggets", "nuggets");
@@ -65,6 +65,7 @@ public class CategoryScreen {
         displayToImage.put("Burgers",    "/images/burgers.png");
         displayToImage.put("Drinks",     "/images/drinks.png");
         displayToImage.put("Fries",      "/images/fries.png");
+        displayToImage.put("Happy Meal", "/images/happy_meal.png");
         displayToImage.put("Desserts", "/images/desserts.png");
         displayToImage.put("Meal", "/images/meal.png");
         displayToImage.put("Nuggets", "/images/nuggets.png");
@@ -123,11 +124,11 @@ public class CategoryScreen {
     }
 
     private void handleCategoryClick(String displayName, String tableName) {
-        ItemScreen items = new ItemScreen(displayName, tableName, root, mainContent);
+        ItemScreen items = new ItemScreen(displayName, tableName, root, categoryPane);
         root.setCenter(items.getView());
     }
 
     public Parent getView() {
-        return mainContent;
+        return categoryPane;
     }
 }
