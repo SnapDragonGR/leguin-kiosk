@@ -5,8 +5,6 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 
-import org.example.Babel;
-
 public class WelcomePageController {
     @FXML
     private Button dineInButton;
@@ -23,38 +21,48 @@ public class WelcomePageController {
     @FXML
     private Text copyrightText;
 
+    // flag
+    private boolean isDineIn = true;
+
     @FXML
     public void initialize() {
-        this.updateText();
+        // Set initial English Text
+        // This will be replaced with Thomas' LanguageManager calls later
+        updateTexts();
     }
 
-    public void updateText() {
-		Babel b = Babel.getInstance();
-        welcomeText.setText(b.T("Welcome to Le Guin’s Burgers!"));
-        dineInButton.setText(b.T("Dine In"));
-        takeOutButton.setText(b.T("Takeout"));
-        languageSwitchButton.setText(
-			b.getLanguage() == Babel.Language.EN ? "Svenska" : "English");
-        copyrightText.setText(b.T("© 2025 Le Guin’s Burgers. All rights reserved."));
+    // Makes it easier to update all texts when language's switched
+    public void updateTexts() {
+        welcomeText.setText("Welcome to Le Guin's Burgers!");
+        dineInButton.setText("Dine In");
+        takeOutButton.setText("Takeout");
+        languageSwitchButton.setText("Svenska"); // Text to switch TO
+        copyrightText.setText("© 2025 Le Guin's Burgers. All rights reserved.");
     }
 
     @FXML
     private void handleDineIn(ActionEvent event) {
-        // Commented out since Muhammads part aint merged yet
-        // SceneManager.getInstance().goToCategoryScreen();
+        isDineIn = true;
+        SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
     private void handleTakeout(ActionEvent event) {
-        // Leads to category screen as well, but gotta make it look different
-        // at the checkout somehow
-
-        // SceneManager.getInstance().goToCategoryScreen();
+        isDineIn = false;
+        SceneManager.getInstance().goToCategoryScreen();
     }
 
     @FXML
-    private void handleLanguageSwitch(ActionEvent event) {
-		Babel.getInstance().toggleLanguage();
-		this.updateText();
+    private void handleLanguageSwtich(ActionEvent event) {
+        // Replace with LanguageManager calls later
+        System.out.println("Language switch button clicked - waiting for LanguageManager implementation");
+
+        // Later, this will toggle language and update texts:
+        // LanguageManager.getInstance().toggleLanguage();
+        // updateTexts();
+    }
+
+    public boolean isDineIn() {
+        return isDineIn;
     }
 }
