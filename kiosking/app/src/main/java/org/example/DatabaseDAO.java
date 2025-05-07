@@ -24,7 +24,8 @@ public class DatabaseDAO {
     return rows;
   }
 
-  public void editProduct(String table, String primaryKey, Object keyValue, Map<String, Object> updatedRow) throws SQLException {
+  public void editProduct(String table, String primaryKey, Object keyValue,
+                          Map<String, Object> updatedRow) throws SQLException {
     StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
     List<Object> values = new ArrayList<>();
 
@@ -46,27 +47,4 @@ public class DatabaseDAO {
       ps.executeUpdate();
     }
   }
-
-  // ✅ NEW METHOD: Insert a product into the database
-  public void addProduct(Map<String, Object> productData) throws SQLException {
-    String sql = "INSERT INTO products (name, swedish_name, price, stock, kids_sized, diet_restrictions, description, swedish_description) " +
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-    try (Connection conn = DBConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-
-      ps.setString(1, (String) productData.get("name"));
-      ps.setString(2, (String) productData.get("swedish_name"));
-      ps.setDouble(3, (double) productData.get("price"));
-      ps.setInt(4, (int) productData.get("stock"));
-      ps.setBoolean(5, (boolean) productData.get("kids_sized"));
-      ps.setString(6, (String) productData.get("diet_restrictions"));
-      ps.setString(7, (String) productData.get("description"));
-      ps.setString(8, (String) productData.get("swedish_description"));
-
-      ps.executeUpdate();
-    }
-  }
 }
-
-
