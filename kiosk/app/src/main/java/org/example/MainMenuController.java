@@ -82,6 +82,33 @@ public class MainMenuController implements Initializable {
             e.printStackTrace();
         }
     }
+    @FXML
+    private void handleAddButton(ActionEvent event) {
+        try {
+            URL fxmlLocation = getClass().getResource("/add_product.fxml");
+            if (fxmlLocation == null) {
+                throw new IOException("FXML file not found at: /add_product.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage addStage = new Stage();
+            addStage.setTitle("Add Product");
+            addStage.setScene(new Scene(root));
+            addStage.initModality(Modality.APPLICATION_MODAL);
+            addStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+            addStage.show();
+
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                    "Could not open add product view",
+                    "Error: " + e.getMessage(),
+                    Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
 
     // Universal alert method
     private void showAlert(String title, String header, String content, Alert.AlertType type) {

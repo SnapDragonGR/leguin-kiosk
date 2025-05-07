@@ -15,7 +15,7 @@ public class EditProductController {
   @FXML private TextField descField;
   @FXML private TextField priceField;
 
-  private final DatabaseDAO dao = new DatabaseDAO();
+  private final DatabaseDAO_1 dao = new DatabaseDAO_1();
 
   @FXML
   private void onUpdateClicked() {

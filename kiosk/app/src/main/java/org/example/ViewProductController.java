@@ -7,7 +7,9 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -61,10 +63,18 @@ public class ViewProductController {
         ObservableList<Product_1> products = FXCollections.observableArrayList();
 
         for (Map<String, Object> row : data) {
-            products.add(new Product_1(
-                    (int) row.get("Product_ID"),
-                    (String) row.get("Product_Name")
-            ));
+            Product_1 product = new Product_1(
+                    (int) row.get("productId"),
+                    (String) row.get("productName"),
+                    (String) row.get("productSwedishName"),
+                    (double) row.get("productPrice"),
+                    (String) row.get("productDietRestriction"),
+                    (int) row.get("productStock"),
+                    (String) row.get("productDescription"),
+                    (String) row.get("productSize"),
+                    (String) row.get("productSwedishDescription")
+            );
+            products.add(product);
         }
 
         productTable.setItems(products);
