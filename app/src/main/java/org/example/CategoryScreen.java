@@ -32,7 +32,6 @@ public class CategoryScreen {
         displayToTable.put("Burgers",    "burger");
         displayToTable.put("Drinks",     "drinks");
         displayToTable.put("Fries",      "fries");
-        displayToTable.put("Happy Meal", "meal");
         displayToTable.put("Desserts", "dessert");
         displayToTable.put("Meal", "meal");
         displayToTable.put("Nuggets", "nuggets");
@@ -43,7 +42,6 @@ public class CategoryScreen {
         displayToImage.put("Burgers",    "/images/burgers.png");
         displayToImage.put("Drinks",     "/images/drinks.png");
         displayToImage.put("Fries",      "/images/fries.png");
-        displayToImage.put("Happy Meal", "/images/happy_meal.png");
         displayToImage.put("Desserts", "/images/desserts.png");
         displayToImage.put("Meal", "/images/meal.png");
         displayToImage.put("Nuggets", "/images/nuggets.png");
