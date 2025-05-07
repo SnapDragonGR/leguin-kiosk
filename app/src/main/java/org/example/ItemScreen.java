@@ -1,11 +1,6 @@
 package org.example;
 
 //import java.awt.TextField;
-import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.List;
 
 import javafx.collections.FXCollections;
@@ -16,6 +11,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
@@ -56,12 +53,70 @@ public class ItemScreen {
         itemPane.setAlignment(Pos.CENTER);
         
         DatabaseManager db = new DatabaseManager();
+        
+        // Load items
+        try {
+            List<Item> items = db.loadObjects(tableName);
+            
+            for (Item item : items) {
+                VBox card = new VBox(5);
+                card.setAlignment(Pos.CENTER);
+                card.setStyle(
+                    "-fx-background-color: white; "
+                  + "-fx-padding: 10; "
+                  + "-fx-border-color: #ddd; "
+                  + "-fx-border-radius: 5; "
+                  + "-fx-background-radius: 5;"
+                );
+
+                // Name
+                Label nameLabel = new Label(item.getName());
+                nameLabel.setStyle("-fx-font-size: 16px;");
+
+                // Price
+                Label priceLabel = new Label(String.format("$%.2f", (double)item.getPrice()));
+                priceLabel.setStyle("-fx-font-size: 14px;");
+
+                // Try to load image
+                try {
+                    Image img = new Image(getClass().getResourceAsStream("/images/" + item.getName() + ".png"));
+                    if (!img.isError()) {
+                        ImageView itemView = new ImageView(img);
+                        itemView.setFitHeight(80);
+                        itemView.setPreserveRatio(true);
+                        nameLabel.setGraphic(itemView);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Image not found for: " + item.getName());
+                }
+
+
+                card.getChildren().addAll(nameLabel, priceLabel);
+
+                // Click handler
+                card.setOnMouseClicked(mouseEvent -> {
+                    redirectToItemPage(item.getName(), tableName, root);
+                });
+
+
+                allItems.add(card);
+            }
+            
+
+            itemPane.getChildren().addAll(allItems);
+
+        } catch (Exception e) {
+            System.out.println("Error loading items: " + e.getMessage());
+            e.printStackTrace();
+        }
 
         // search button, and onClick event
         Button searchButton = new Button("Search");
         searchButton.setOnAction(event -> { 
             String searchText = searchB.getText();  // Get the search text
 
+            // here loadObjects() from dbManager could be used to load all items in table
+            // then filter it for search (like in redirect) --> replace?
             // search db with text in current table
             List<String> searchResults = db.getSearchRes(searchText, tableName);
 
@@ -79,7 +134,7 @@ public class ItemScreen {
                   + "-fx-background-radius: 5;"
                 );
 
-            // button for result (click on search res)
+            // button for result (only shows when search button pressed)
             Label nameLabel = new Label(itemName);
             nameLabel.setStyle("-fx-font-size: 16px;");
 
@@ -90,81 +145,12 @@ public class ItemScreen {
             card.getChildren().addAll(nameLabel, tableNameLabel);
             
             card.setOnMouseClicked(mouseEvent -> {
-                redirectToItemPage(itemName, root);  // load the new page
+                redirectToItemPage(itemName, tableName, root);  // load the new page
             });
 
             itemPane.getChildren().add(card);
           }
         });
-
-        String sql;
-        // Special case for fries since 's' at the end
-        if (tableName.equals("fries")) {
-            //get name and price
-            sql = String.format(
-                "SELECT fries_name AS name, fries_price AS price FROM fries"
-            );
-        } else if (tableName.endsWith("s")) {
-            // Remove 's' from the end for other plural table names
-            String shortenedColumnName = tableName.substring(0, tableName.length() - 1);
-            sql = String.format(
-                "SELECT %1$s_name AS name, %1$s_price AS price FROM %2$s",
-                shortenedColumnName, tableName );
-        } else {
-            // For tables without 's' at the end
-            sql = String.format(
-                "SELECT %1$s_name AS name, %1$s_price AS price FROM %1$s",
-                tableName
-            );
-        }
-
-        // connect to db and get name, price
-        try (Connection conn = db.getConnection();
-            // get name and price
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql)) {
-
-            // go through result
-            while (rs.next()) {
-                String itemName = rs.getString("name");
-                BigDecimal price = rs.getBigDecimal("price");
-
-                // box for item card
-                VBox card = new VBox(5);
-                card.setAlignment(Pos.CENTER);
-                card.setStyle(
-                    "-fx-background-color: white;"
-                  + "-fx-padding: 10;"
-                  + "-fx-border-color: #ddd;"
-                  + "-fx-border-radius: 5;"
-                  + "-fx-background-radius: 5;"
-                );
-
-                // set name
-                Label nameLabel = new Label(itemName);
-                nameLabel.setStyle("-fx-font-size: 16px;");
-
-                // set price
-                Label priceLabel = new Label(String.format("$%.2f", price));
-                priceLabel.setStyle("-fx-font-size: 14px;");
-
-                // add labels to ard
-                card.getChildren().addAll(nameLabel, priceLabel);
-                
-                // onlick --> redirect to itempage
-                card.setOnMouseClicked(mouseEvent -> {
-                    redirectToItemPage(itemName, root);
-                });
-
-                // add to collection of all items
-                allItems.add(card);
-            }
-            // add all item cards to item pane to display
-            itemPane.getChildren().addAll(allItems);
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
 
         // listener for search to constantly update
         // with this the search button could be removed
@@ -180,7 +166,6 @@ public class ItemScreen {
             );
         });
 
-
         view.getChildren().addAll(header, searchB, searchButton, itemPane);
     }
 
@@ -188,21 +173,86 @@ public class ItemScreen {
         return view;
     }
 
-    private void redirectToItemPage(String itemN, BorderPane root) {
+    
+    // add to cart
+    //TODO either optimize db, or do queries to get accurate details
+    private void redirectToItemPage(String itemN, String tableName, BorderPane root) {
         // main container
-        VBox details = new VBox(10);
+        VBox details = new VBox(20);
         details.setPadding(new Insets(20));
-        details.setAlignment(Pos.CENTER);
-
-        // title w item name
-        Label title = new Label("Details for: " + itemN);
-        title.setStyle("-fx-font-size: 24px;");
+        details.setAlignment(Pos.TOP_CENTER);
 
         // back button
         Button back = new Button("← Back");
         back.setOnAction(e -> root.setCenter(view));
+        back.setStyle("-fx-font-size: 14px;");
 
-        details.getChildren().addAll(title, back);
+        // title w item name
+        Label title = new Label("Details for: " + itemN);
+        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+
+        try {
+            // Get all items-objects (in certain table) and find needed object
+            List<Item> items = new DatabaseManager().loadObjects(tableName);
+            Item selectedItem = items.stream()
+                .filter(item -> item.getName().equalsIgnoreCase(itemN.trim()))
+                .findFirst()
+                .orElse(null);
+
+            // if the searched item is found --> set labels
+            if (selectedItem != null) {
+                // Convert int price to double for proper decimal formatting
+                double priceAsDouble = selectedItem.getPrice();
+                Label priceLabel = new Label(String.format("Price: $%.2f", priceAsDouble));
+                priceLabel.setStyle("-fx-font-size: 18px;");
+                
+                Label dietRest = new Label("Diet restrictions: " + selectedItem.getDietRestriction());
+                dietRest.setStyle("-fx-font-size: 18px;");
+
+                Label descrLabel = new Label("Description: " + selectedItem.getDescription());
+                descrLabel.setStyle("-fx-font-size: 18px; -fx-font-family-: 'Arial';");
+                descrLabel.setMaxWidth(400);
+                descrLabel.setWrapText(true);
+                
+                Button addtoCartButton = new Button("Add to cart");
+                addtoCartButton.setOnAction(event ->{ 
+                    System.out.println(selectedItem + " Has been added to cart");
+                });
+
+                //add to cart button pic
+                Image addTcImg = new Image(getClass().getResourceAsStream("/images/Bag.png"));
+                ImageView imgvw = new ImageView(addTcImg);
+                imgvw.setFitHeight(80);
+                imgvw.setPreserveRatio(true);
+
+                addtoCartButton.setGraphic(imgvw);
+
+                // Try to load image of current item
+                try {
+                    Image img = new Image(getClass().getResourceAsStream("/images/" + itemN + ".png"));
+                    if (!img.isError()) {
+                        ImageView itemV = new ImageView(img);
+                        itemV.setFitHeight(80);
+                        itemV.setPreserveRatio(true);
+                        title.setGraphic(itemV);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Image not found for: " + itemN);
+                }
+
+                details.getChildren().addAll(back, title, priceLabel, dietRest, descrLabel, addtoCartButton);
+            } else {
+                Label errorLabel = new Label("Item not found");
+                errorLabel.setStyle("-fx-text-fill: red;");
+                details.getChildren().addAll(back, title, errorLabel);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            Label errorLabel = new Label("Error loading item details");
+            errorLabel.setStyle("-fx-text-fill: red;");
+            details.getChildren().addAll(back, title, errorLabel);
+        }
+
         root.setCenter(details);
     }
 }
