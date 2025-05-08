@@ -32,9 +32,6 @@ public class SceneManager {
         mainContainer = new BorderPane();
     }
 
-    /**
-     * Get the SceneManager instance
-     */
     public static SceneManager getInstance() {
         if (instance == null) {
             instance = new SceneManager();
@@ -42,9 +39,6 @@ public class SceneManager {
         return instance;
     }
 
-    /**
-     * Set the main stage reference
-     */
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
 
@@ -82,9 +76,6 @@ public class SceneManager {
 
     }
 
-    /**
-     * Navigate to the category screen (or rather it's draft since it aint merged yet)
-     */
     public void goToCategoryScreen() {
         try {
 
@@ -101,20 +92,16 @@ public class SceneManager {
         }
     }
 
-    /**
-     * Navigate to item screen (also draft)
-     */
-    /**
-    public void goToItemScreen() {
+    public void goToItemScreen(String displayName, String tableName) {
         try {
+            Parent previousView = (Parent)
+                mainContainer.getCenter();
 
-            // Initialize Item Screen
-            ItemScreen itemScreen = new ItemScreen();
+            // initialize Item Screen
+            ItemScreen itemScreen = new ItemScreen(displayName, tableName, mainContainer, previousView);
             Parent root = itemScreen.getView();
 
-            // Create and set the scene
-            Scene scene = new Scene(root, mainStage.getWidht(), mainStage.getHeight());
-            mainStage.setScene(scene);
+            mainContainer.setCenter(root);
 
             // Update history
             currentScreen = ITEM_SCREEN;
@@ -122,7 +109,7 @@ public class SceneManager {
         } catch (Exception e) {
             System.err.println("Error loading item screen: " + e.getMessage());
         }
-    } */
+    }
 
     public void goBack() {
         // Do nothing if there's nowhere to go back
@@ -147,14 +134,24 @@ public class SceneManager {
                 goToCategoryScreen();
                 break;
 
-                /**
+                // just go back to category if the previous was an item screen
             case ITEM_SCREEN:
-                goToItemScreen();
+                if (screenHistory.size() >= 2) {
+                    String beforePrevious = screenHistory.get(screenHistory.size() - 2);
+                    if (beforePrevious.equals(CATEGORY_SCREEN)) {
+                        goToCategoryScreen();
+                    } else {
+                        goHome(); // fallback
+                    }
+                } else {
+                    goHome();
+                }
                 break;
-                */
+
 
             default:
                 System.out.println("Unknown screen: " + previousScreen);
+                goHome();
         }
     }
 
@@ -167,11 +164,7 @@ public class SceneManager {
         return currentScreen;
     }
 
-    /**
-     * General method to set any content to the center
-     * of the main container
-     * @param content
-     */
+    // general method to set any content to the center of the main container
     public void setContent(Parent content) {
         mainContainer.setCenter(content);
     }
