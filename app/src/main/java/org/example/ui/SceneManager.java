@@ -56,9 +56,6 @@ public class SceneManager {
         }
     }
 
-    /**
-     * Load the welcome page (initial screen)
-     */
     public void loadWelcomePage() {
         try {
 
