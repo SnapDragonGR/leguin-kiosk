@@ -207,6 +207,15 @@ public class ItemScreen {
                 Label dietRest = new Label("Diet restrictions: " + selectedItem.getDietRestriction());
                 dietRest.setStyle("-fx-font-size: 18px;");
 
+                //stock, size
+
+                Label stockLabel = new Label("Stock: " + selectedItem.getStock());
+                stockLabel.setStyle("-fx-font-size: 18px;");
+
+                Label sizeLabel = new Label("Size: " + selectedItem.getSize());
+                sizeLabel.setStyle("-fx-font-size: 18px;");
+
+
                 Label descrLabel = new Label("Description: " + selectedItem.getDescription());
                 descrLabel.setStyle("-fx-font-size: 18px; -fx-font-family-: 'Arial';");
                 descrLabel.setMaxWidth(400);
@@ -238,7 +247,7 @@ public class ItemScreen {
                     System.out.println("Image not found for: " + itemN);
                 }
 
-                details.getChildren().addAll(back, title, priceLabel, dietRest, descrLabel, addtoCartButton);
+                details.getChildren().addAll(back, title, priceLabel, dietRest, sizeLabel, stockLabel, descrLabel, addtoCartButton);
             } else {
                 Label errorLabel = new Label("Item not found");
                 errorLabel.setStyle("-fx-text-fill: red;");
