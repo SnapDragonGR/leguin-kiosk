@@ -1,10 +1,6 @@
 package org.example;
 
-import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+//import java.awt.TextField;
 import java.util.List;
 
 import javafx.collections.FXCollections;
@@ -21,44 +17,40 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Menu system.
+ */
 public class ItemScreen {
     private final VBox view;
-    private final ObservableList<VBox> allItems = FXCollections.observableArrayList();
-    private final String tableName;
-    private final DatabaseManager db = new DatabaseManager();
+    private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
+
 
     public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView) {
-        this.tableName = tableName;
-
         view = new VBox(10);
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.TOP_CENTER);
 
-        // ← Back
+        // back button
         Button back = new Button("← Back");
         back.setOnAction(e -> root.setCenter(previousView));
 
-        // Title
+        // menu button
         Label title = new Label(displayName + " Menu");
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         VBox header = new VBox(5, back, title);
         header.setAlignment(Pos.CENTER_LEFT);
 
-        // Search
+        //search bar settings
         TextField searchB = new TextField();
-        searchB.setPromptText("Search");
+        searchB.setPromptText("Search");  
         searchB.setMaxWidth(250);
-        Button searchButton = new Button("Search");
 
         FlowPane itemPane = new FlowPane();
         itemPane.setPadding(new Insets(20));
         itemPane.setHgap(20);
         itemPane.setVgap(20);
         itemPane.setAlignment(Pos.CENTER);
-
-        // Load all items initially
-        loadAllItems(itemPane, root);
         
         DatabaseManager db = new DatabaseManager();
         
@@ -128,17 +120,7 @@ public class ItemScreen {
             // search db with text in current table
             List<String> searchResults = db.getSearchRes(searchText, tableName);
 
-        // Search handling
-        searchButton.setOnAction(evt -> {
-            String term = searchB.getText();
-            List<String> results = db.getSearchRes(term, tableName);
             itemPane.getChildren().clear();
-            for (String name : results) {
-                itemPane.getChildren().add(createItemCard(name, root));
-            }
-        });
-
-        searchB.textProperty().addListener((obs, o, n) -> {
 
             // show results
             for (String itemName : searchResults) {
@@ -177,8 +159,8 @@ public class ItemScreen {
             itemPane.getChildren().setAll(
                 allItems.stream()
                     .filter(card -> {
-                        Label lbl = (Label) card.getChildren().get(1);
-                        return lbl.getText().toLowerCase().contains(n.toLowerCase());
+                        Label nameLabel = (Label) card.getChildren().get(0);
+                        return nameLabel.getText().toLowerCase().contains(newVal.toLowerCase());
                     })
                     .toList()
             );
@@ -191,89 +173,7 @@ public class ItemScreen {
         return view;
     }
 
-    private void loadAllItems(FlowPane pane, BorderPane root) {
-        String col = columnPrefix();
-        String sql = String.format(
-            "SELECT %1$s_name AS name, %1$s_price AS price, %1$s_image AS image "
-          + "FROM %2$s",
-            col, tableName
-        );
 
-        try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                String name  = rs.getString("name");
-                BigDecimal price = rs.getBigDecimal("price");
-                String imgPath   = rs.getString("image");
-
-                VBox card = buildCard(name, price, imgPath, root);
-                allItems.add(card);
-            }
-            pane.getChildren().addAll(allItems);
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private VBox buildCard(String name, BigDecimal price, String imgPath, BorderPane root) {
-        ImageView iv = new ImageView(loadImage(imgPath));
-        iv.setFitWidth(100);
-        iv.setFitHeight(100);
-
-        Label nameLbl  = new Label(name);
-        nameLbl.setStyle("-fx-font-size: 16px;");
-
-        Label priceLbl = new Label(String.format("$%.2f", price));
-        priceLbl.setStyle("-fx-font-size: 14px;");
-
-        VBox card = new VBox(5, iv, nameLbl, priceLbl);
-        card.setAlignment(Pos.CENTER);
-        card.setStyle(
-            "-fx-background-color: white;"
-          + "-fx-padding: 10;"
-          + "-fx-border-color: #ddd;"
-          + "-fx-border-radius: 5;"
-          + "-fx-background-radius: 5;"
-        );
-        card.setOnMouseClicked(e -> showDetails(name, root));
-        return card;
-    }
-
-    private VBox createItemCard(String itemName, BorderPane root) {
-        // fetch price+image for this single item
-        String col = columnPrefix();
-        String sql = String.format(
-            "SELECT %1$s_price AS price, %1$s_image AS image "
-          + "FROM %2$s "
-          + "WHERE %1$s_name = ?",
-            col, tableName
-        );
-        try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, itemName);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    BigDecimal price = rs.getBigDecimal("price");
-                    String imgPath  = rs.getString("image");
-                    return buildCard(itemName, price, imgPath, root);
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return new VBox(new Label(itemName));
-    }
-
-    private void showDetails(String itemName, BorderPane root) {
-        VBox details = new VBox(10);
-        details.setPadding(new Insets(20));
-        details.setAlignment(Pos.TOP_CENTER);
-    
-    // add to cart
-    //TODO either optimize db, or do queries to get accurate details
     private void redirectToItemPage(String itemN, String tableName, BorderPane root) {
         // main container
         VBox details = new VBox(20);
@@ -351,56 +251,6 @@ public class ItemScreen {
             details.getChildren().addAll(back, title, errorLabel);
         }
 
-        Label title = new Label(itemName);
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
-
-        String col = columnPrefix();
-        String sql = String.format(
-            "SELECT %1$s_image AS image, %1$s_price AS price, %1$s_description AS description "
-          + "FROM %2$s WHERE %1$s_name = ?",
-            col, tableName
-        );
-
-        try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, itemName);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    ImageView iv = new ImageView(loadImage(rs.getString("image")));
-                    iv.setFitWidth(200);
-                    iv.setFitHeight(200);
-
-                    Label priceLbl = new Label(String.format("$%.2f", rs.getBigDecimal("price")));
-                    priceLbl.setStyle("-fx-font-size: 18px;");
-
-                    Label descLbl = new Label(rs.getString("description"));
-                    descLbl.setWrapText(true);
-                    descLbl.setMaxWidth(400);
-
-                    details.getChildren().addAll(back, title, iv, priceLbl, descLbl);
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
         root.setCenter(details);
-    }
-
-    private String columnPrefix() {
-        if (tableName.equals("fries")) return "fries";
-        if (tableName.endsWith("s"))    return tableName.substring(0, tableName.length() - 1);
-        return tableName;
-    }
-
-    private Image loadImage(String path) {
-        try {
-            return new Image(getClass().getResourceAsStream(path));
-        } catch (Exception e) {
-            System.err.println("Could not load image: " + path);
-            return new Image("data:image/png;base64,"
-              + "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMA"
-              + "AQAABQABDQottAAAAABJRU5ErkJggg==");
-        }
     }
 }
