@@ -3,6 +3,8 @@ package org.example.ui;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.text.Text;
 
 public class WelcomePageController {
@@ -14,6 +16,9 @@ public class WelcomePageController {
 
     @FXML
     private Button languageSwitchButton;
+
+    @FXML
+    private Button helpButton;
 
     @FXML
     private Text welcomeText;
@@ -50,6 +55,17 @@ public class WelcomePageController {
     private void handleTakeout(ActionEvent event) {
         isDineIn = false;
         SceneManager.getInstance().goToCategoryScreen();
+    }
+
+    @FXML
+    private void handleRequestHelp(ActionEvent event) {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Help Requested");
+        alert.setHeaderText("Assistance Requested");
+        alert.setContentText("A staff member has been notified and will assist you shortly.");
+        alert.showAndWait();
+
+        System.out.println("Assistance requested by customer at " + java.time.LocalTime.now());
     }
 
     @FXML
