@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS `meal` (
   `meal_stock` INT UNSIGNED NOT NULL,
   `meal_diet_restriction` VARCHAR(50) NULL DEFAULT NULL,
   `meal_image` MEDIUMBLOB NULL,
-  `kids_size_meal` TINYINT(1) NOT NULL,
+  `kids_size_meal` TINYINT NOT NULL,
   PRIMARY KEY (`meal_id`),
   UNIQUE INDEX `meal_ID_UNIQUE` (`meal_id` ASC) VISIBLE,
   UNIQUE INDEX `meal_name_UNIQUE` (`meal_name` ASC) VISIBLE,
@@ -97,10 +97,10 @@ CREATE TABLE IF NOT EXISTS `meal_drink` (
   `meal_drink_count` INT UNSIGNED NOT NULL,
   PRIMARY KEY (`meal_id`, `drink_id`),
   INDEX `drink_ID_idx` (`drink_id` ASC) VISIBLE,
-  CONSTRAINT `drink_ID`
+  CONSTRAINT `drinkIDmeal`
     FOREIGN KEY (`drink_id`)
     REFERENCES `drink` (`drink_id`),
-  CONSTRAINT `mealD_ID`
+  CONSTRAINT `mealDdrink`
     FOREIGN KEY (`meal_id`)
     REFERENCES `meal` (`meal_id`))
 ENGINE = InnoDB
@@ -117,10 +117,10 @@ CREATE TABLE IF NOT EXISTS `meal_fries` (
   `meal_fries_count` INT UNSIGNED NOT NULL,
   PRIMARY KEY (`meal_id`, `fries_id`),
   INDEX `fries_ID_idx` (`fries_id` ASC) VISIBLE,
-  CONSTRAINT `fries_ID`
+  CONSTRAINT `friesIDmeal`
     FOREIGN KEY (`fries_id`)
     REFERENCES `fries` (`fries_id`),
-  CONSTRAINT `meal_ID`
+  CONSTRAINT `mealIDfries`
     FOREIGN KEY (`meal_id`)
     REFERENCES `meal` (`meal_id`))
 ENGINE = InnoDB
@@ -185,7 +185,7 @@ CREATE TABLE IF NOT EXISTS `meat` (
   `meat_stock` INT UNSIGNED NOT NULL,
   `meat_diet_restriction` VARCHAR(50) NULL DEFAULT NULL,
   `meat_image` MEDIUMBLOB NULL,
-  `kids_size_meat` TINYINT(1) NOT NULL,
+  `kids_size_meat` TINYINT NOT NULL,
   PRIMARY KEY (`meat_id`),
   UNIQUE INDEX `meat_id_UNIQUE` (`meat_id` ASC) VISIBLE)
 ENGINE = InnoDB;
@@ -204,7 +204,7 @@ CREATE TABLE IF NOT EXISTS `bread` (
   `bread_stock` INT NOT NULL,
   `bread_diet_restriction` VARCHAR(50) NULL DEFAULT NULL,
   `bread_image` MEDIUMBLOB NULL,
-  `kids_size_bread` TINYINT(1) NOT NULL,
+  `kids_size_bread` TINYINT NOT NULL,
   PRIMARY KEY (`bread_id`),
   UNIQUE INDEX `bread_id_UNIQUE` (`bread_id` ASC) VISIBLE)
 ENGINE = InnoDB;
@@ -223,7 +223,7 @@ CREATE TABLE IF NOT EXISTS `burger` (
   `burger_stock` INT UNSIGNED NOT NULL,
   `burger_diet_restriction` VARCHAR(50) NULL DEFAULT NULL,
   `burger_image` MEDIUMBLOB NULL,
-  `kids_size_burger` TINYINT(1) NOT NULL,
+  `kids_size_burger` TINYINT NOT NULL,
   `bread_id` INT NOT NULL,
   PRIMARY KEY (`burger_id`),
   UNIQUE INDEX `burger_ID_UNIQUE` (`burger_id` ASC) VISIBLE,
@@ -422,7 +422,7 @@ CREATE TABLE IF NOT EXISTS `dessert` (
   `dessert_stock` INT UNSIGNED NOT NULL,
   `dessert_diet_restriction` VARCHAR(50) NULL,
   `dessert_image` MEDIUMBLOB NULL,
-  `kids_size_dessert` TINYINT(1) NOT NULL,
+  `kids_size_dessert` TINYINT NOT NULL,
   PRIMARY KEY (`dessert_id`),
   UNIQUE INDEX `iddessert_UNIQUE` (`dessert_id` ASC) VISIBLE)
 ENGINE = InnoDB;
@@ -450,12 +450,12 @@ CREATE TABLE IF NOT EXISTS `meal_dessert` (
   `meal_dessert_count` INT UNSIGNED NOT NULL,
   PRIMARY KEY (`meal_id`, `dessert_id`),
   INDEX `meal_ID_idx` (`meal_id` ASC) VISIBLE,
-  CONSTRAINT `dessert_ID`
+  CONSTRAINT `dessert_IDmeal`
     FOREIGN KEY (`dessert_id`)
     REFERENCES `dessert` (`dessert_id`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
-  CONSTRAINT `meal_ID`
+  CONSTRAINT `meal_IDdessert`
     FOREIGN KEY (`meal_id`)
     REFERENCES `meal` (`meal_id`)
     ON DELETE NO ACTION
