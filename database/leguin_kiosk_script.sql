@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `drink` (
   `drink_name` VARCHAR(60) NOT NULL,
   `drink_name_swedish` VARCHAR(60) NOT NULL,
   `drink_description` TEXT NOT NULL,
-  `drink_swedish_description` TEXT NOT NULL,
+  `drink_description_swedish` TEXT NOT NULL,
   `drink_price` DECIMAL(6,2) NOT NULL,
   `drink_stock` INT UNSIGNED NOT NULL,
   `drink_diet_restriction` VARCHAR(50) NULL DEFAULT NULL,

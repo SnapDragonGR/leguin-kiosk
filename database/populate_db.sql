@@ -10,7 +10,7 @@ INSERT IGNORE INTO bread (
   bread_price,
   bread_stock,
   bread_diet_restriction,
-  bread_size_kids
+  kids_size_bread
 ) VALUES
   (1, 'Sesame Bun', 'Sesambulle',
    'Soft sesame seed bun', 'Mjuk sesamfröbulle',
@@ -44,11 +44,11 @@ INSERT IGNORE INTO burger (
 INSERT IGNORE INTO fries (
   fries_id,
   fries_name,
-  fries_swedish_name,
+  fries_name_swedish,
   fries_description,
-  fries_swedish_description,
+  fries_description_swedish,
   fries_price,
-  fries_dietRestriction,
+  fries_diet_restriction,
   fries_stock,
   fries_size,
   fries_image
@@ -61,16 +61,16 @@ INSERT IGNORE INTO fries (
    25.00, NULL, 25, 'L', '/images/fries/large_fries.png');
 
 -- 4) Drinks
-INSERT IGNORE INTO drinks (
+INSERT IGNORE INTO drink (
   drink_id,
   drink_name,
-  drink_swedish_name,
+  drink_name_swedish,
   drink_price,
-  drink_dietRestriction,
+  drink_diet_restriction,
   drink_stock,
   drink_description,
   drink_size,
-  drink_swedish_description,
+  drink_description_swedish,
   drink_image
 ) VALUES
   (1, 'Coca-Cola',  'Coca-Cola',
@@ -90,13 +90,13 @@ INSERT IGNORE INTO drinks (
 INSERT IGNORE INTO meal (
   meal_id,
   meal_name,
-  meal_swedish_name,
+  meal_name_swedish,
   meal_description,
-  meal_swedish_description,
-  meal_dietRestriction,
+  meal_description_swedish,
+  meal_diet_restriction,
   meal_price,
   meal_stock,
-  meal_kids,
+  kids_size_meal,
   meal_image
 ) VALUES
   (1, 'Happy Meal',  'Lycklig Måltid',
@@ -104,10 +104,13 @@ INSERT IGNORE INTO meal (
    NULL, 75.00, 15, 1, '/images/meals/happy_meal.png'),
   (2, 'Family Meal', 'Familjemåltid',
    '2 burgers, fries & 2 drinks', '2 burgare, pommes & 2 drycker',
-   NULL, 140.00, 10, 0, '/images/meals/family_meal.png');
+   NULL, 140.00, 10, 0, '/images/meals/family_meal.png'),
+  (3, 'Juggernaut Meal', 'Långtradaremåltid',
+   '5 burgers, cheesy fries, & 4 drinks', '5 burgare, ostiga pommes, 4 drycker',
+   NULL, 69420, 1, 0, '/images/meals/family_meal.png');
 
 -- 6) Nuggets
-INSERT IGNORE INTO nuggets (
+INSERT IGNORE INTO nugget (
   nugget_id,
   nugget_name,
   nugget_name_swedish,
@@ -147,3 +150,17 @@ INSERT IGNORE INTO sauce (
   (3, 'Mayonnaise','Majonnäs',
    'Creamy mayo',         'Krämig majonnäs',
    5.00, 110, NULL, '/images/sauce/mayo.png');
+
+-- 8) Translations
+INSERT IGNORE INTO translations (
+  en_name,
+  sv_name
+) VALUES
+  ('Back', 'Tillbaka'),
+  ('Dine In', 'Ät på plats'),
+  ('Kiosk', 'Kiosken'),
+  ('Search', 'Söka'),
+  ('Takeout', 'Ta med'),
+  ('Welcome to Le Guin’s Burgers!', 'Välkommen till Le Guins Burgarna!'),
+  ('© 2025 Le Guin’s Burgers. All rights reserved.',
+   '© 2025 Le Guins Burgarna. Alla rättigheter förbehållna.');
