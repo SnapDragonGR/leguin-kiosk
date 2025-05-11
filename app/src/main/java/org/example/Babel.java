@@ -48,7 +48,7 @@ class Babel {
 
 	public String T(String fmt, Object... args) {
 		if (this.lang == Language.SV)
-			fmt = map.get(fmt);
+			fmt = map.getOrDefault(fmt, fmt);
 		return String.format(this.lang == Language.SV ? this.svLoc : this.enLoc,
 			fmt, args);
 	}
