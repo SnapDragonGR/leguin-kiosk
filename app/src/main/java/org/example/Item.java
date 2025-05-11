@@ -14,13 +14,20 @@ public class Item {
     private int price;
     private String dietRestriction;
     private int stock;
-    private String size;
     private int count;
 
 
-    public Item(String nID, String nName, String nSwedishName, String nDescription, 
-                String nSwedishDescription, int nPrice, String nDietRestriction, 
-                int nStock, String nSize, int nCount) {
+    public Item(
+		String nID,
+		String nName,
+		String nSwedishName,
+		String nDescription,
+        String nSwedishDescription,
+		int nPrice,
+		String nDietRestriction,
+        int nStock,
+		int nCount
+	) {
         setID(nID);
         setName(nName);
         setSwedishName(nSwedishName);
@@ -29,7 +36,6 @@ public class Item {
         setPrice(nPrice);
         setDietRestriction(nDietRestriction);
         setStock(nStock);
-        setSize(nSize);
         setCount(nCount);
     }
 
@@ -37,12 +43,12 @@ public class Item {
         List<String> tables = new ArrayList<>(Arrays.asList("burgers", "drinks", "fries", "meal", "nuggets", "sauce"));
         List<Item> allItems = new ArrayList<>();
         DatabaseManager db = new DatabaseManager();
-        
+
         for (String table : tables) {
             List<Item> tableItems = db.loadObjects(table);
             allItems.addAll(tableItems);
         }
-        
+
         return allItems;
     }
 
@@ -118,15 +124,6 @@ public class Item {
 
     public int getStock() {
         return stock;
-    }
-
-    // Size
-    private void setSize(String nSize) {
-        this.size = nSize;
-    }
-
-    public String getSize() {
-        return size;
     }
 
     // Count

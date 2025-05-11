@@ -29,23 +29,23 @@ public class CategoryScreen {
 
         // items
         Map<String, String> displayToTable = new LinkedHashMap<>();
-        displayToTable.put("Burgers",    "burger");
-        displayToTable.put("Drinks",     "drinks");
-        displayToTable.put("Fries",      "fries");
+        displayToTable.put("Burgers",  "burger");
+        displayToTable.put("Drinks",   "drinks");
+        displayToTable.put("Fries",    "fries");
         displayToTable.put("Desserts", "dessert");
-        displayToTable.put("Meal", "meal");
-        displayToTable.put("Nuggets", "nuggets");
-        displayToTable.put("Sauce", "sauce");
+        displayToTable.put("Meal",     "meal");
+        displayToTable.put("Nuggets",  "nuggets");
+        displayToTable.put("Sauce",    "sauce");
 
         // item pictures
         Map<String, String> displayToImage = new LinkedHashMap<>();
-        displayToImage.put("Burgers",    "/images/burgers.png");
-        displayToImage.put("Drinks",     "/images/drinks.png");
-        displayToImage.put("Fries",      "/images/fries.png");
+        displayToImage.put("Burgers",  "/images/burgers.png");
+        displayToImage.put("Drinks",   "/images/drinks.png");
+        displayToImage.put("Fries",    "/images/fries.png");
         displayToImage.put("Desserts", "/images/desserts.png");
-        displayToImage.put("Meal", "/images/meal.png");
-        displayToImage.put("Nuggets", "/images/nuggets.png");
-        displayToImage.put("Sauce", "/images/sauce.png");
+        displayToImage.put("Meal",     "/images/meal.png");
+        displayToImage.put("Nuggets",  "/images/nuggets.png");
+        displayToImage.put("Sauce",    "/images/sauce.png");
 
         DatabaseManager db = new DatabaseManager();
         Set<String> tables = db.getTableNames();

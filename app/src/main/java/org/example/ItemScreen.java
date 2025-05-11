@@ -17,6 +17,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
+import org.example.Babel;
+
 /**
  * Menu system.
  */
@@ -30,12 +32,14 @@ public class ItemScreen {
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.TOP_CENTER);
 
+		Babel b = Babel.getInstance();
+
         // back button
-        Button back = new Button("← Back");
+        Button back = new Button(b.T("Back"));
         back.setOnAction(e -> root.setCenter(previousView));
 
         // menu button
-        Label title = new Label(displayName + " Menu");
+        Label title = new Label(displayName + " Menu"); // TODO(Thomas): Translate
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         VBox header = new VBox(5, back, title);
@@ -43,7 +47,7 @@ public class ItemScreen {
 
         //search bar settings
         TextField searchB = new TextField();
-        searchB.setPromptText("Search");  
+        searchB.setPromptText(b.T("Search"));
         searchB.setMaxWidth(250);
 
         FlowPane itemPane = new FlowPane();
@@ -51,13 +55,13 @@ public class ItemScreen {
         itemPane.setHgap(20);
         itemPane.setVgap(20);
         itemPane.setAlignment(Pos.CENTER);
-        
+
         DatabaseManager db = new DatabaseManager();
-        
+
         // Load items
         try {
             List<Item> items = db.loadObjects(tableName);
-            
+
             for (Item item : items) {
                 VBox card = new VBox(5);
                 card.setAlignment(Pos.CENTER);
@@ -74,7 +78,7 @@ public class ItemScreen {
                 nameLabel.setStyle("-fx-font-size: 16px;");
 
                 // Price
-                Label priceLabel = new Label(String.format("$%.2f", (double)item.getPrice()));
+				Label priceLabel = new Label(b.T("%,d kr", item.getPrice()));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
                 // Try to load image
@@ -101,7 +105,7 @@ public class ItemScreen {
 
                 allItems.add(card);
             }
-            
+
 
             itemPane.getChildren().addAll(allItems);
 
@@ -111,8 +115,8 @@ public class ItemScreen {
         }
 
         // search button, and onClick event
-        Button searchButton = new Button("Search");
-        searchButton.setOnAction(event -> { 
+        Button searchButton = new Button(b.T("Search"));
+        searchButton.setOnAction(event -> {
             String searchText = searchB.getText();  // Get the search text
 
             // here loadObjects() from dbManager could be used to load all items in table
@@ -135,15 +139,17 @@ public class ItemScreen {
                 );
 
             // button for result (only shows when search button pressed)
+			// TODO(Thomas): Translate
             Label nameLabel = new Label(itemName);
             nameLabel.setStyle("-fx-font-size: 16px;");
 
             // show table name (for debug-can be removed later)
+			// TODO(Thomas): Translate
             Label tableNameLabel = new Label("Table: " + tableName);  // table name
             tableNameLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
 
             card.getChildren().addAll(nameLabel, tableNameLabel);
-            
+
             card.setOnMouseClicked(mouseEvent -> {
                 redirectToItemPage(itemName, tableName, root);  // load the new page
             });
@@ -175,17 +181,20 @@ public class ItemScreen {
 
 
     private void redirectToItemPage(String itemN, String tableName, BorderPane root) {
+		Babel b = Babel.getInstance();
+
         // main container
         VBox details = new VBox(20);
         details.setPadding(new Insets(20));
         details.setAlignment(Pos.TOP_CENTER);
 
         // back button
-        Button back = new Button("← Back");
+        Button back = new Button(b.T("Back"));
         back.setOnAction(e -> root.setCenter(view));
         back.setStyle("-fx-font-size: 14px;");
 
         // title w item name
+		// TODO(Thomas): Translate
         Label title = new Label("Details for: " + itemN);
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
@@ -203,7 +212,7 @@ public class ItemScreen {
                 double priceAsDouble = selectedItem.getPrice();
                 Label priceLabel = new Label(String.format("Price: $%.2f", priceAsDouble));
                 priceLabel.setStyle("-fx-font-size: 18px;");
-                
+
                 Label dietRest = new Label("Diet restrictions: " + selectedItem.getDietRestriction());
                 dietRest.setStyle("-fx-font-size: 18px;");
 
@@ -212,17 +221,14 @@ public class ItemScreen {
                 Label stockLabel = new Label("Stock: " + selectedItem.getStock());
                 stockLabel.setStyle("-fx-font-size: 18px;");
 
-                Label sizeLabel = new Label("Size: " + selectedItem.getSize());
-                sizeLabel.setStyle("-fx-font-size: 18px;");
-
 
                 Label descrLabel = new Label("Description: " + selectedItem.getDescription());
                 descrLabel.setStyle("-fx-font-size: 18px; -fx-font-family-: 'Arial';");
                 descrLabel.setMaxWidth(400);
                 descrLabel.setWrapText(true);
-                
+
                 Button addtoCartButton = new Button("Add to cart");
-                addtoCartButton.setOnAction(event ->{ 
+                addtoCartButton.setOnAction(event ->{
                     System.out.println(selectedItem + " Has been added to cart");
                 });
 
@@ -247,7 +253,7 @@ public class ItemScreen {
                     System.out.println("Image not found for: " + itemN);
                 }
 
-                details.getChildren().addAll(back, title, priceLabel, dietRest, sizeLabel, stockLabel, descrLabel, addtoCartButton);
+                details.getChildren().addAll(back, title, priceLabel, dietRest, stockLabel, descrLabel, addtoCartButton);
             } else {
                 Label errorLabel = new Label("Item not found");
                 errorLabel.setStyle("-fx-text-fill: red;");
