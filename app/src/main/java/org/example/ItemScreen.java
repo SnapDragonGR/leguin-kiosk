@@ -39,7 +39,7 @@ public class ItemScreen {
         back.setOnAction(e -> root.setCenter(previousView));
 
         // menu button
-        Label title = new Label(displayName + " Menu"); // TODO(Thomas): Translate
+        Label title = new Label(b.T(displayName + " Menu"));
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         VBox header = new VBox(5, back, title);

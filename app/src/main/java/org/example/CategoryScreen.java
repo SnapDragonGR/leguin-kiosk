@@ -1,7 +1,7 @@
 package org.example;
 
 import java.io.InputStream;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Pair;
 
 public class CategoryScreen {
     private final FlowPane categoryPane;
@@ -28,17 +29,17 @@ public class CategoryScreen {
         categoryPane.setAlignment(Pos.CENTER);
 
         // items
-        Map<String, String> displayToTable = new LinkedHashMap<>();
-        displayToTable.put("Burgers",  "burger");
-        displayToTable.put("Drinks",   "drinks");
-        displayToTable.put("Fries",    "fries");
-        displayToTable.put("Desserts", "dessert");
-        displayToTable.put("Meal",     "meal");
-        displayToTable.put("Nuggets",  "nuggets");
-        displayToTable.put("Sauce",    "sauce");
+        Map<String, Pair<String, String>> displayToTable = new HashMap<>();
+        displayToTable.put("Burgers",  new Pair<>("Burger",  "burger"));
+        displayToTable.put("Drinks",   new Pair<>("Drinks",  "drinks"));
+        displayToTable.put("Fries",    new Pair<>("Fries",   "fries"));
+        displayToTable.put("Desserts", new Pair<>("Dessert", "dessert"));
+        displayToTable.put("Meal",     new Pair<>("Meal",    "meal"));
+        displayToTable.put("Nuggets",  new Pair<>("Nuggets", "nuggets"));
+        displayToTable.put("Sauce",    new Pair<>("Sauce",   "sauce"));
 
         // item pictures
-        Map<String, String> displayToImage = new LinkedHashMap<>();
+        Map<String, String> displayToImage = new HashMap<>();
         displayToImage.put("Burgers",  "/images/burgers.png");
         displayToImage.put("Drinks",   "/images/drinks.png");
         displayToImage.put("Fries",    "/images/fries.png");
@@ -52,16 +53,23 @@ public class CategoryScreen {
 
         // create, add category boxes for existing tables
         for (String displayName : displayToTable.keySet()) {
-            String tableName = displayToTable.get(displayName);
-            if (tables.contains(tableName)) {
+			Pair<String, String> p = displayToTable.get(displayName);
+            if (tables.contains(p.getValue())) {
                 categoryPane.getChildren().add(
-                    createCategoryBox(displayName, tableName, displayToImage.get(displayName))
+                    createCategoryBox(
+						displayName,
+						p.getKey(),
+						p.getValue(),
+						displayToImage.get(displayName)
+					)
                 );
             }
         }
     }
 
-    private VBox createCategoryBox(String displayName, String tableName, String resourcePath) {
+    private VBox createCategoryBox(String displayName, String titleName,
+	                               String tableName, String resourcePath)
+	{
         Image img = loadImage(resourcePath);
         ImageView iv = new ImageView(img);
         iv.setFitWidth(200);
@@ -78,7 +86,7 @@ public class CategoryScreen {
           + "-fx-background-radius: 8;"
           + "-fx-padding: 10;"
         );
-        box.setOnMouseClicked(e -> handleCategoryClick(displayName, tableName));
+        box.setOnMouseClicked(e -> handleCategoryClick(titleName, tableName));
         return box;
     }
 
@@ -93,8 +101,8 @@ public class CategoryScreen {
         return new Image(is);
     }
 
-    private void handleCategoryClick(String displayName, String tableName) {
-        ItemScreen items = new ItemScreen(displayName, tableName, root, categoryPane);
+    private void handleCategoryClick(String titleName, String tableName) {
+        ItemScreen items = new ItemScreen(titleName, tableName, root, categoryPane);
         root.setCenter(items.getView());
     }
 

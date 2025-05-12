@@ -162,5 +162,12 @@ INSERT IGNORE INTO translations (
   ('Search', 'Söka'),
   ('Takeout', 'Ta med'),
   ('Welcome to Le Guin’s Burgers!', 'Välkommen till Le Guins Burgarna!'),
+  ('Burger Menu', 'Burgarmeny'),
+  ('Drinks Menu', 'Dryckesmeny'),
+  ('Fries Menu', 'Pommesmeny'),
+  ('Dessert Menu', 'Dessertmeny'),
+  ('Meal Menu', 'Måltidsmeny'),
+  ('Nuggets Menu', 'Nuggetsmeny'),
+  ('Sauce Menu', 'Såsmeny'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
    '© 2025 Le Guins Burgarna. Alla rättigheter förbehållna.');
