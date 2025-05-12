@@ -31,11 +31,11 @@ public class CategoryScreen {
         // items
         Map<String, Pair<String, String>> displayToTable = new HashMap<>();
         displayToTable.put("Burgers",  new Pair<>("Burger",  "burger"));
-        displayToTable.put("Drinks",   new Pair<>("Drinks",  "drinks"));
+        displayToTable.put("Drinks",   new Pair<>("Drinks",  "drink"));
         displayToTable.put("Fries",    new Pair<>("Fries",   "fries"));
         displayToTable.put("Desserts", new Pair<>("Dessert", "dessert"));
         displayToTable.put("Meal",     new Pair<>("Meal",    "meal"));
-        displayToTable.put("Nuggets",  new Pair<>("Nuggets", "nuggets"));
+        displayToTable.put("Nuggets",  new Pair<>("Nuggets", "nugget"));
         displayToTable.put("Sauce",    new Pair<>("Sauce",   "sauce"));
 
         // item pictures
