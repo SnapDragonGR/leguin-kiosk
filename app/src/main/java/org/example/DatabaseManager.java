@@ -1,5 +1,7 @@
 package org.example;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.sql.Blob;
@@ -106,6 +108,46 @@ public class DatabaseManager {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }
+    }
+
+    // call this from admin panel to save pic in db
+    public void saveItemPicToDb(String itemName, String tableName, String filepath) {
+        // Update query to set image field for specific item
+        String query = String.format(
+            "UPDATE %s SET %s_image = ? WHERE %s_name = ?",
+            tableName, tableName, tableName
+        );
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            File givenFile = new File(filepath);
+
+            if (!givenFile.exists()) {
+                System.out.println("Error: File not found: " + filepath);
+                return;
+            }
+
+            try (FileInputStream fin = new FileInputStream(givenFile)) {
+                // Set the image data as a binary stream
+                stmt.setBinaryStream(1, fin, givenFile.length());
+                // Set the item name to identify which record to update
+                stmt.setString(2, itemName);
+
+                int rowsAffected = stmt.executeUpdate();
+                if (rowsAffected > 0) {
+                    System.out.println("Successfully updated image for " + itemName);
+                } else {
+                    System.out.println("No item found with name: " + itemName);
+                }
+            } catch (IOException e) {
+                System.out.println("Error reading image file: " + e.getMessage());
+            }
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+            System.out.println("Failed query was: " + query);
+            e.printStackTrace();
         }
     }
 
