@@ -40,7 +40,7 @@ public class Item {
     }
 
     public static List<Item> loadItems() {
-        List<String> tables = new ArrayList<>(Arrays.asList("burgers", "drinks", "fries", "meal", "nuggets", "sauce"));
+        List<String> tables = new ArrayList<>(Arrays.asList("burger", "drink", "fries", "meal", "nugget", "sauce"));
         List<Item> allItems = new ArrayList<>();
         DatabaseManager db = new DatabaseManager();
 
