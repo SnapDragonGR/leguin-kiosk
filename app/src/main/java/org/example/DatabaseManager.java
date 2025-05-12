@@ -1,8 +1,18 @@
 package org.example;
 
-import java.io.*;
-import java.sql.*;
-import java.util.*;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.sql.Blob;
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class DatabaseManager {
     private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
@@ -38,29 +48,16 @@ public class DatabaseManager {
 
     public List<String> getSearchRes(String searchText, String tableName) {
         List<String> results = new ArrayList<>();
-        String columnName = "";  // Default column
+        String columnName = "";
 
-        // set names for query in current table
+
         if (tableName.equals("burger")) {
-            columnName = "burger_name";  //burger
+            columnName = "burger_name";
         } else if (tableName.equals("fries")) {
             columnName = "fries_name";
-        } else if (tableName.equals("drinks")) {
+        } else if (tableName.equals("drink")) {
             columnName = "drink_name";
         }
-
-        /* Logic for searching in swedish
-        if (Babel.getLanguage == en)
-        normal query....
-        else
-            if (tableName.equals("burger in swedish")) {
-                columnName = "burger_name_swedish";  //burger
-            } else if (tableName.equals("fries in swedish")) {
-                columnName = "fries_swedish_name";
-            } else if (tableName.equals("drinks in swedish")) {
-                columnName = "drink_swedish_name";
-            }
-        */
 
         String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
 
@@ -113,31 +110,25 @@ public class DatabaseManager {
     }
 
     // load everything from 1 table and create object
-    // TODO standardize db so everything loads
+    // TODO in drinks change "drink_swedish_description" to "drink_description_swedish"
     public List<Item> loadObjects(String tableName) {
         List<Item> items = new ArrayList<>();
-        String prefix;
+        String prefix = tableName;
 
-        if (tableName.equals("fries")) {
-            prefix = "fries";
-        } else if (tableName.endsWith("s")) {
-            prefix = tableName.substring(0, tableName.length() - 1);
-        } else {
-            prefix = tableName;
-        }
+        // use description_swedish for all tables
+        String swedishDescCol = "description_swedish";
 
-        // change when db fixed
         String query = String.format(
             "SELECT %1$s_id as id, " +
             "%1$s_name as name, " +
             "%1$s_name_swedish as swedish_name, " +
             "%1$s_description as description, " +
-            "%1$s_description_swedish as swedish_desc, " +
+            "%1$s_%2$s as swedish_desc, " +
             "%1$s_price as price, " +
             "%1$s_diet_restriction as diet_restriction, " +
             "%1$s_stock as stock " +
-            "FROM %2$s",
-            prefix, tableName
+            "FROM %3$s",
+            prefix, swedishDescCol, tableName
         );
 
         try (Connection conn = getConnection();
