@@ -18,6 +18,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
 import org.example.Babel;
+import org.example.ui.SceneManager;
 
 /**
  * Menu system.
@@ -25,14 +26,19 @@ import org.example.Babel;
 public class ItemScreen {
     private final VBox view;
     private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
-
+    private final String tableName;
+    private final String displayName;
+    private final BorderPane root;
 
     public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView) {
         view = new VBox(10);
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.TOP_CENTER);
+        this.tableName = tableName;
+        this.displayName = displayName;
+        this.root = root;
 
-		Babel b = Babel.getInstance();
+        Babel b = Babel.getInstance();
 
         // back button
         Button back = new Button(b.T("Back"));
@@ -67,10 +73,10 @@ public class ItemScreen {
                 card.setAlignment(Pos.CENTER);
                 card.setStyle(
                     "-fx-background-color: white; "
-                  + "-fx-padding: 10; "
-                  + "-fx-border-color: #ddd; "
-                  + "-fx-border-radius: 5; "
-                  + "-fx-background-radius: 5;"
+                        + "-fx-padding: 10; "
+                        + "-fx-border-color: #ddd; "
+                        + "-fx-border-radius: 5; "
+                        + "-fx-background-radius: 5;"
                 );
 
                 // Name
@@ -78,7 +84,7 @@ public class ItemScreen {
                 nameLabel.setStyle("-fx-font-size: 16px;");
 
                 // Price
-				Label priceLabel = new Label(b.T("%,d kr", item.getPrice()));
+                Label priceLabel = new Label(b.T("%,d kr", item.getPrice()));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
                 // Try to load image
@@ -132,30 +138,30 @@ public class ItemScreen {
                 card.setAlignment(Pos.CENTER);
                 card.setStyle(
                     "-fx-background-color: white; "
-                  + "-fx-padding: 10; "
-                  + "-fx-border-color: #ddd; "
-                  + "-fx-border-radius: 5; "
-                  + "-fx-background-radius: 5;"
+                        + "-fx-padding: 10; "
+                        + "-fx-border-color: #ddd; "
+                        + "-fx-border-radius: 5; "
+                        + "-fx-background-radius: 5;"
                 );
 
-            // button for result (only shows when search button pressed)
-			// TODO(Thomas): Translate
-            Label nameLabel = new Label(itemName);
-            nameLabel.setStyle("-fx-font-size: 16px;");
+                // button for result (only shows when search button pressed)
+                // TODO(Thomas): Translate
+                Label nameLabel = new Label(itemName);
+                nameLabel.setStyle("-fx-font-size: 16px;");
 
-            // show table name (for debug-can be removed later)
-			// TODO(Thomas): Translate
-            Label tableNameLabel = new Label("Table: " + tableName);  // table name
-            tableNameLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
+                // show table name (for debug-can be removed later)
+                // TODO(Thomas): Translate
+                Label tableNameLabel = new Label("Table: " + tableName);  // table name
+                tableNameLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
 
-            card.getChildren().addAll(nameLabel, tableNameLabel);
+                card.getChildren().addAll(nameLabel, tableNameLabel);
 
-            card.setOnMouseClicked(mouseEvent -> {
-                redirectToItemPage(itemName, tableName, root);  // load the new page
-            });
+                card.setOnMouseClicked(mouseEvent -> {
+                    redirectToItemPage(itemName, tableName, root);  // load the new page
+                });
 
-            itemPane.getChildren().add(card);
-          }
+                itemPane.getChildren().add(card);
+            }
         });
 
         // listener for search to constantly update
@@ -179,9 +185,13 @@ public class ItemScreen {
         return view;
     }
 
+    private VBox createItemDetailsView(String itemName) {
+        return new VBox();
+    }
+
 
     private void redirectToItemPage(String itemN, String tableName, BorderPane root) {
-		Babel b = Babel.getInstance();
+        Babel b = Babel.getInstance();
 
         // main container
         VBox details = new VBox(20);
@@ -190,11 +200,11 @@ public class ItemScreen {
 
         // back button
         Button back = new Button(b.T("Back"));
-        back.setOnAction(e -> root.setCenter(view));
-        back.setStyle("-fx-font-size: 14px;");
+        back.setOnAction(e -> SceneManager.getInstance().goBack());
+        back.setStyle("-fx-font-sie: 14px;");
 
         // title w item name
-		// TODO(Thomas): Translate
+        // TODO(Thomas): Translate
         Label title = new Label("Details for: " + itemN);
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
@@ -266,6 +276,6 @@ public class ItemScreen {
             details.getChildren().addAll(back, title, errorLabel);
         }
 
-        root.setCenter(details);
+        SceneManager.getInstance().setContent(details);
     }
 }
