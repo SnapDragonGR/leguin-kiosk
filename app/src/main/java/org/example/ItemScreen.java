@@ -1,5 +1,5 @@
 package org.example;
-
+import org.example.cart;
 //import java.awt.TextField;
 import java.util.List;
 
@@ -23,7 +23,12 @@ import javafx.scene.layout.VBox;
 public class ItemScreen {
     private final VBox view;
     private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
-
+    private final cart cart = new cart();
+    
+    
+    public cart getCart(){
+        return cart;
+    }
 
     public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView) {
         view = new VBox(10);
@@ -77,6 +82,12 @@ public class ItemScreen {
                 Label priceLabel = new Label(String.format("$%.2f", (double)item.getPrice()));
                 priceLabel.setStyle("-fx-font-size: 14px;");
 
+                Button plusButton = new Button("+");
+                plusButton.setStyle("-fx-font-size: 14px;");
+                plusButton.setOnAction(event -> {
+                    cart.addItem(item);
+                    System.out.println(item.getName()+ "has been added to the cart");
+                });
                 // Try to load image
                 try {
                     Image img = new Image(getClass().getResourceAsStream("/images/" + item.getName() + ".png"));
@@ -91,7 +102,7 @@ public class ItemScreen {
                 }
 
 
-                card.getChildren().addAll(nameLabel, priceLabel);
+                card.getChildren().addAll(nameLabel, priceLabel, plusButton);
 
                 // Click handler
                 card.setOnMouseClicked(mouseEvent -> {
