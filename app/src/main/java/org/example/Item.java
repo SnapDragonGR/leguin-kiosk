@@ -127,7 +127,7 @@ public class Item {
     }
 
     // Count
-    private void setCount(int nCount) {
+    public void setCount(int nCount) {
         this.count = nCount;
     }
 
