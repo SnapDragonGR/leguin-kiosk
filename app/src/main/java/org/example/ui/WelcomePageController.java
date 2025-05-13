@@ -69,7 +69,7 @@ public class WelcomePageController {
     }
 
     @FXML
-    private void handleLanguageSwtich(ActionEvent event) {
+    private void handleLanguageSwitch(ActionEvent event) {
         // Replace with LanguageManager calls later
         System.out.println("Language switch button clicked - waiting for LanguageManager implementation");
 

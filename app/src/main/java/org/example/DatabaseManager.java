@@ -7,7 +7,7 @@ import java.util.*;
 public class DatabaseManager {
     private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
     private final String user     = "root";
-    private final String password = "";
+    private final String password = "2005clEb";
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);

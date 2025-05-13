@@ -14,24 +14,25 @@ import javafx.geometry.Rectangle2D;
 
 import org.example.Babel;
 import org.example.DatabaseManager;
+import org.example.ui.SceneManager;
 
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
+
+        SceneManager.getInstance().setMainStage(primaryStage);
 		Babel b = Babel.getInstance();
 
 		// FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
 		// Parent root = loader.load();
 
-		BorderPane root = new BorderPane();
-		MainMenu header = new MainMenu();
-		root.setTop(header.getView());
-		root.setCenter(new CategoryScreen(root).getView());
+		primaryStage.setTitle(b.T("Kiosk"));
 
-        Scene scene = new Scene(root, 1920, 1080);
-        primaryStage.setScene(scene);
-        primaryStage.setTitle(b.T("Kiosk"));
-        primaryStage.show();
+    primaryStage.setWidth(1920);
+    primaryStage.setHeight(1080);
+    primaryStage.show();
+
+    SceneManager.getInstance().loadWelcomePage();
     }
 
     public static void main(String[] args) {

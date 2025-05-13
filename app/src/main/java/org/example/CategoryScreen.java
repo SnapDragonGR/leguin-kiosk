@@ -125,8 +125,7 @@ public class CategoryScreen {
     }
 
     private void handleCategoryClick(String displayName, String tableName) {
-        ItemScreen items = new ItemScreen(displayName, tableName, root, mainContent);
-        root.setCenter(items.getView());
+        SceneManager.getInstance().goToItemScreen(displayName, tableName);
     }
 
     public Parent getView() {
