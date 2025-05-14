@@ -5,8 +5,6 @@ import javafx.stage.*;
 import javafx.scene.*;
 import javafx.scene.layout.BorderPane;
 
-import org.example.ItemScreen;
-
 import java.io.IOException;
 import java.util.ArrayList;
 
