@@ -58,32 +58,27 @@ public class SceneManager {
 
     public void loadWelcomePage() {
         try {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
             Parent root = loader.load();
-
-            mainContainer.setCenter(root); // set the loaded page to the center of the container
-
-            // Update history
+            mainContainer.setCenter(root);
+            
+            // update history only after successful load
             currentScreen = WELCOME_SCREEN;
-            screenHistory.add(WELCOME_SCREEN);
+            updateHistory(WELCOME_SCREEN);
         } catch (IOException e) {
             System.err.println("Error loading the screen" + e.getMessage());
         }
-
     }
 
     public void goToCategoryScreen() {
         try {
-
             CategoryScreen categoryScreen = new CategoryScreen(mainContainer);
             Parent root = categoryScreen.getView();
-
             mainContainer.setCenter(root);
-
-            // Update history
+            
+            // Update history only after successful load
             currentScreen = CATEGORY_SCREEN;
-            screenHistory.add(CATEGORY_SCREEN);
+            updateHistory(CATEGORY_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading category screen: " + e.getMessage());
         }
@@ -91,20 +86,23 @@ public class SceneManager {
 
     public void goToItemScreen(String displayName, String tableName) {
         try {
-            Parent previousView = (Parent)
-                mainContainer.getCenter();
-
-            // initialize Item Screen
+            Parent previousView = (Parent) mainContainer.getCenter();
             ItemScreen itemScreen = new ItemScreen(displayName, tableName, mainContainer, previousView);
             Parent root = itemScreen.getView();
-
             mainContainer.setCenter(root);
-
-            // Update history
+            
+            // Update history only after successful load
             currentScreen = ITEM_SCREEN;
-            screenHistory.add(ITEM_SCREEN);
+            updateHistory(ITEM_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading item screen: " + e.getMessage());
+        }
+    }
+
+    private void updateHistory(String screen) {
+        // don't add if it's the same as the last screen
+        if (screenHistory.isEmpty() || !screenHistory.get(screenHistory.size() - 1).equals(screen)) {
+            screenHistory.add(screen);
         }
     }
 
@@ -126,25 +124,16 @@ public class SceneManager {
                 loadWelcomePage();
                 break;
 
-
             case CATEGORY_SCREEN:
                 goToCategoryScreen();
                 break;
 
-                // just go back to category if the previous was an item screen
             case ITEM_SCREEN:
-                if (screenHistory.size() >= 2) {
-                    String beforePrevious = screenHistory.get(screenHistory.size() - 2);
-                    if (beforePrevious.equals(CATEGORY_SCREEN)) {
-                        goToCategoryScreen();
-                    } else {
-                        goHome(); // fallback
-                    }
-                } else {
-                    goHome();
-                }
+                // Reconstruct the previous item screen state
+                // This would require storing additional state information
+                // For now, fallback to category screen
+                goToCategoryScreen();
                 break;
-
 
             default:
                 System.out.println("Unknown screen: " + previousScreen);

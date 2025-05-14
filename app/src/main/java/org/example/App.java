@@ -19,8 +19,7 @@ import org.example.ui.SceneManager;
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
-
-        SceneManager.getInstance().setMainStage(primaryStage);
+      SceneManager.getInstance().setMainStage(primaryStage);
 		Babel b = Babel.getInstance();
 
 		// FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
