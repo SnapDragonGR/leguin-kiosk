@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #E5E5E5;"
+      xmlns="https://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.ui.CategoryPageController">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40" />
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Button fx:id="homeButton"
+                onAction="#handleHome"
+                style="-fx-font-size: 24px; -fx-padding: 10 20; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 10;"
+                text="Home" />
+
+            <Text fx:id="titleText"
+                  style="-fx-font-size: 36px; -fx-fill: #333333;"
+                  text="Menu Categories" />
+    </HBox>
+
+</VBox>
