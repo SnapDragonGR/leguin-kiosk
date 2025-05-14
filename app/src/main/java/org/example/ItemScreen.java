@@ -1,10 +1,13 @@
 package org.example;
-import org.example.cart;
-//import java.awt.TextField;
+import java.io.IOException;
 import java.util.List;
-
-import javafx.collections.FXCollections;
+import javafx.scene.control.Label;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+import javafx.animation.PauseTransition;
+import javafx.collections.FXCollections;  // For FXMLLoader
 import javafx.collections.ObservableList;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -16,8 +19,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
-
-import org.example.Babel;
 
 /**
  * Menu system.
@@ -38,7 +39,6 @@ public class ItemScreen {
         view.setAlignment(Pos.TOP_CENTER);
 
 		Babel b = Babel.getInstance();
-
         // back button
         Button back = new Button(b.T("Back"));
         back.setOnAction(e -> root.setCenter(previousView));
@@ -46,6 +46,8 @@ public class ItemScreen {
         // menu button
         Label title = new Label(b.T(displayName + " Menu"));
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        
+        Label itemAdded = new Label();
 
         VBox header = new VBox(5, back, title);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -90,6 +92,13 @@ public class ItemScreen {
                 plusButton.setStyle("-fx-font-size: 14px;");
                 plusButton.setOnAction(event -> {
                     cart.addItem(item);
+                    itemAdded.setText(item.getName() + " added to cart!");
+                    itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px;");
+    
+                    // Fade out after 1 seconds
+                    PauseTransition pause = new PauseTransition(javafx.util.Duration.seconds(1));
+                    pause.setOnFinished(e -> itemAdded.setText(""));
+                    pause.play();
                     System.out.println(item.getName()+ "has been added to the cart");
                 });
                 // Try to load image
@@ -106,7 +115,7 @@ public class ItemScreen {
                 }
 
 
-                card.getChildren().addAll(nameLabel, priceLabel, plusButton);
+                card.getChildren().addAll(nameLabel, priceLabel, plusButton );
 
                 // Click handler
                 card.setOnMouseClicked(mouseEvent -> {
@@ -129,7 +138,6 @@ public class ItemScreen {
         Button searchButton = new Button(b.T("Search"));
         searchButton.setOnAction(event -> {
             String searchText = searchB.getText();  // Get the search text
-
             // here loadObjects() from dbManager could be used to load all items in table
             // then filter it for search (like in redirect) --> replace?
             // search db with text in current table
@@ -183,7 +191,7 @@ public class ItemScreen {
             );
         });
 
-        view.getChildren().addAll(header, searchB, searchButton, itemPane);
+        view.getChildren().addAll(header, searchB, searchButton, itemPane,itemAdded);
     }
 
     public Parent getView() {
@@ -204,6 +212,7 @@ public class ItemScreen {
         back.setOnAction(e -> root.setCenter(view));
         back.setStyle("-fx-font-size: 14px;");
 
+        Label itemAdded = new Label();
         // title w item name
 		// TODO(Thomas): Translate
         Label title = new Label("Details for: " + itemN);
@@ -240,9 +249,39 @@ public class ItemScreen {
 
                 Button addtoCartButton = new Button("Add to cart");
                 addtoCartButton.setOnAction(event ->{
-                    System.out.println(selectedItem + " Has been added to cart");
-                });
+                     System.out.println(selectedItem + " Has been added to cart");
+                    cart.addItem(selectedItem);
+                    
+                    itemAdded.setText(selectedItem.getName() + " added to cart!");
+                    itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px;");
+                    itemAdded.setVisible(true);  // Make the label visible
 
+                    
+                    PauseTransition pause = new PauseTransition(javafx.util.Duration.seconds(1));
+                    pause.setOnFinished(e -> itemAdded.setVisible(false));  // Hide the label after 1 seconds
+                    pause.play();
+                    System.out.println(selectedItem.getName() + " has been added to the cart");
+
+                });
+                
+                Button gotoCartButton = new Button("Cart");
+                gotoCartButton.setOnAction(event ->{
+                    try {
+                            // Load the FXML file
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/checkout_cart.fxml"));
+                            Parent cartView = loader.load();
+                            
+                            // Get the controller and set the cart
+                            cart_controller_class controller = loader.getController();
+                            controller.setCart(cart);
+                            controller.setRootAndPreviousView(root, view);
+                            // Set the cart view as the center of the root
+                            root.setCenter(cartView);
+                        } catch (IOException e) {
+                            System.out.println("Failed to load cart view: " + e.getMessage());
+                            e.printStackTrace();
+                        }
+                    });
                 //add to cart button pic
                 Image addTcImg = new Image(getClass().getResourceAsStream("/images/Bag.png"));
                 ImageView imgvw = new ImageView(addTcImg);
@@ -264,7 +303,7 @@ public class ItemScreen {
                     System.out.println("Image not found for: " + itemN);
                 }
 
-                details.getChildren().addAll(back, title, priceLabel, dietRest, stockLabel, descrLabel, addtoCartButton);
+                details.getChildren().addAll(back, title, priceLabel, dietRest, stockLabel, descrLabel, addtoCartButton, gotoCartButton,itemAdded);
             } else {
                 Label errorLabel = new Label("Item not found");
                 errorLabel.setStyle("-fx-text-fill: red;");

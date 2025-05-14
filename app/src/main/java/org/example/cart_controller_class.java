@@ -1,13 +1,14 @@
 package org.example;
 import java.util.List;
-import org.example.cart;
-import org.example.Item;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -32,9 +33,24 @@ public class cart_controller_class {
     private Button final_price;
     @FXML
     private Button modify;
-
+    @FXML
+    private Button back;
+    
     private cart cart;
+    private BorderPane root;
+    private Parent previousView;
 
+    public void setRootAndPreviousView(BorderPane root, Parent previousView) {
+    this.root = root;
+    this.previousView = previousView;
+
+    // Set the back button action programmatically
+    back.setOnAction(event -> {
+        if (this.root != null && this.previousView != null) {
+            root.setCenter(previousView);
+        }
+    });
+}
 
     public void setCart(cart cart){
         this.cart = cart;
@@ -51,7 +67,7 @@ public class cart_controller_class {
             HBox row = new HBox(10); 
 
             Button nameButton = new Button(item.getName());
-            nameButton.setPrefWidth(150);
+            nameButton.setPrefWidth(300);
             nameButton.setMouseTransparent(true); 
             Button removeBtn = new Button("-");
             
@@ -59,8 +75,7 @@ public class cart_controller_class {
             quantityBtn.setMouseTransparent(true);
 
             Button addBtn = new Button("+");
-
-            Button priceBtn = new Button(String.valueOf(item.getPrice()));
+            Button priceBtn = new Button(String.valueOf(item.getCount() * item.getPrice()));
             priceBtn.setMouseTransparent(true);
             updateFinalPrice(); 
             addBtn.setOnAction(e -> {
