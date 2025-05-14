@@ -157,6 +157,7 @@ INSERT IGNORE INTO translations (
   sv_name
 ) VALUES
   ('Back', 'Tillbaka'),
+  ('Home', 'Hem'),
   ('Dine In', 'Ät på plats'),
   ('Kiosk', 'Kiosken'),
   ('Search', 'Söka'),
@@ -169,5 +170,16 @@ INSERT IGNORE INTO translations (
   ('Meal Menu', 'Måltidsmeny'),
   ('Nuggets Menu', 'Nuggetsmeny'),
   ('Sauce Menu', 'Såsmeny'),
+  ('Burgers', 'Burgare'),
+  ('Drinks', 'Drycker'),
+  ('Fries', 'Pommes'),
+  ('Desserts', 'Efterrätter'),
+  ('Meals', 'Måltider'),
+  ('Nuggets', 'Nuggets'),
+  ('Sauces', 'Såser'),
+  ('Menu Categories', 'Menykategorier'),
+  ('Help Requested', 'Hjälp begärd'),
+  ('A staff member has been notified and will assist you shortly.',
+   'En medarbetare har blivit informerad och kommer att hjälpa dig inom kort.'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
    '© 2025 Le Guins Burgarna. Alla rättigheter förbehållna.');
