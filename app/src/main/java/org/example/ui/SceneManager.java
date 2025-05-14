@@ -131,12 +131,13 @@ public class SceneManager {
 
     public void goToItemScreen(String displayName, String tableName) {
         try {
-            Parent previousView = (Parent) mainContainer.getCenter();
-            ItemScreen itemScreen = new ItemScreen(displayName, tableName, mainContainer, previousView);
-            Parent root = itemScreen.getView();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemPage.fxml"));
+            Parent root = loader.load();
+            ItemPageController controller = loader.getController();
+            controller.setupScreen(displayName, tableName);
             mainContainer.setCenter(root);
             
-            // Update history only after successful load
+            // Update history only after successfuly loaded
             currentScreen = ITEM_SCREEN;
             updateHistory(ITEM_SCREEN);
         } catch (Exception e) {
