@@ -11,6 +11,53 @@ import org.example.ItemScreen;
 import java.io.IOException;
 import java.util.ArrayList;
 
+
+/**
+ * Quick Guide: Using SceneManager
+ *
+ * Getting Started
+ * 1. Get the SceneManager instance anywhere in your code:
+ *     SceneManager manager = SceneManager.getInstance();
+ *
+ *     Basic Navigation
+ *     To create new screens:
+ *
+ * 1. Create a new screen class (like `YourNewScreen.java`)
+ * 2. Make sure it returns a `Parent` object (usually VBox or BorderPane)
+ * 3. Add navigation methods
+ *
+ *   Navigation Commands:
+ * - Go to home: `manager.goHome()`
+ * - Go back: `manager.goBack()`
+ * - Set custom content: `manager.setContent(yourParentNode)`
+ *
+ *   Example: Adding a Back Button
+ *
+ *   Button backButton = new Button("Back"); backButton.setOnAction(e -> SceneManager.getInstance().goBack());
+ *
+ *   Example: Creating a New Screen
+ *
+ *   public class YourNewScreen { private VBox view;  // MAIN CONTAINER
+ *
+ *   public YourNewScreen() {
+ *     view = new VBox(10);
+ *     // Add your content here
+ *
+ *     // Add navigation
+ *     Button backButton = new Button("Back");
+ *     backButton.setOnAction(e -> SceneManager.getInstance().goBack());
+ *
+ *     view.getChildren().add(backButton);
+ * }
+ *
+ * public Parent getView() {
+ *     return view;
+ *   }
+ * }
+ *
+ * That's it! The SceneManager will handle screen history and navigation automatically.
+ */
+
 public class SceneManager {
     // SINGLETOOON instance
     private static SceneManager instance;
