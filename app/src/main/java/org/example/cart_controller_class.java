@@ -44,7 +44,7 @@ public class cart_controller_class {
     this.root = root;
     this.previousView = previousView;
 
-    // Set the back button action programmatically
+    // Set the back button 
     back.setOnAction(event -> {
         if (this.root != null && this.previousView != null) {
             root.setCenter(previousView);
@@ -69,15 +69,18 @@ public class cart_controller_class {
             Button nameButton = new Button(item.getName());
             nameButton.setPrefWidth(300);
             nameButton.setMouseTransparent(true); 
+            //remove an already existing item
             Button removeBtn = new Button("-");
             
             Button quantityBtn = new Button(String.valueOf(item.getCount()));
             quantityBtn.setMouseTransparent(true);
 
+            //adding an already existing item
             Button addBtn = new Button("+");
             Button priceBtn = new Button(String.valueOf(item.getCount() * item.getPrice()));
             priceBtn.setMouseTransparent(true);
             updateFinalPrice(); 
+            //updates the price  of the item and the final price off all items according to the amount bought
             addBtn.setOnAction(e -> {
                 int quantity = item.getCount();
                 quantity++; 
@@ -87,12 +90,13 @@ public class cart_controller_class {
                 updateFinalPrice(); 
             });
 
-            
+            //updates the price of the item and the final price off all items according to the amount bought
             removeBtn.setOnAction(e -> {
                 int quantity = Integer.parseInt(quantityBtn.getText());
                 if(quantity>0){                
                     quantity--;
                     item.setCount(quantity);
+                    //removes an item if the quantity is 0
                     if(quantity == 0){
                         cart.getItems().remove(item);
                         loadItemsFromCart(); 
@@ -111,6 +115,7 @@ public class cart_controller_class {
         
         updateFinalPrice();
     }
+    //updates the final price every time the quantity is changed
     private void updateFinalPrice() {
         double total = 0.0;
     
@@ -130,7 +135,7 @@ public class cart_controller_class {
         final_price.setText("Total: " + String.format("%.2f", total));  
     
 
-}
+}   //needs to be updated when coupons are available
     @FXML
     private void enter_coupon(ActionEvent event) {
         coupon_text.setVisible(true);
@@ -143,6 +148,7 @@ public class cart_controller_class {
     private void modify(ActionEvent event) {
         System.out.println("Customer wants to modify order");
     }
+    //saves the couponcode that has been inserted in a variable
     @FXML
 private void handleCouponEnter(javafx.scene.input.KeyEvent event) {
     if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {

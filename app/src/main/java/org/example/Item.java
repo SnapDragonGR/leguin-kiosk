@@ -3,7 +3,7 @@ package org.example;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+import java.util.Objects;
 
 public class Item {
     private String ID;
@@ -126,7 +126,7 @@ public class Item {
         return stock;
     }
 
-    // Count
+    // Count set to public as the value doesnt come from the DB
     public void setCount(int nCount) {
         this.count = nCount;
     }
@@ -136,7 +136,18 @@ public class Item {
     }
 
     //#endregion
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Item item = (Item) o;
+        return ID.equals(item.ID) && name.equals(item.name);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(ID, name);
+    }
     @Override
     public String toString() {
         return name;

@@ -19,9 +19,11 @@ import javafx.util.Pair;
 public class CategoryScreen {
     private final FlowPane categoryPane;
     private final BorderPane root;
+    private final cart sharedCart;
 
-    public CategoryScreen(BorderPane root) {
+    public CategoryScreen(BorderPane root, cart sharedCart) {
         this.root = root;
+        this.sharedCart = sharedCart;
         categoryPane = new FlowPane();
         categoryPane.setPadding(new Insets(20));
         categoryPane.setHgap(30);
@@ -102,7 +104,7 @@ public class CategoryScreen {
     }
 
     private void handleCategoryClick(String titleName, String tableName) {
-        ItemScreen items = new ItemScreen(titleName, tableName, root, categoryPane);
+        ItemScreen items = new ItemScreen(titleName, tableName, root, categoryPane, sharedCart);
         root.setCenter(items.getView());
     }
 

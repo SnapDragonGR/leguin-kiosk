@@ -26,30 +26,22 @@ import javafx.scene.layout.VBox;
 public class ItemScreen {
     private final VBox view;
     private final ObservableList<VBox> allItems = FXCollections.observableArrayList(); //vbox for searchB
-    private final cart cart = new cart();
-    
-    
-    public cart getCart(){
-        return cart;
-    }
+    private cart cart;
 
-    public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView) {
+    public ItemScreen(String displayName, String tableName, BorderPane root, Parent previousView,cart cart) {
         view = new VBox(10);
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.TOP_CENTER);
-
+        this.cart = cart;
 		Babel b = Babel.getInstance();
-        // back button
-        Button back = new Button(b.T("Back"));
-        back.setOnAction(e -> root.setCenter(previousView));
-
+            
         // menu button
         Label title = new Label(b.T(displayName + " Menu"));
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
         
         Label itemAdded = new Label();
 
-        VBox header = new VBox(5, back, title);
+        VBox header = new VBox(5,  title);
         header.setAlignment(Pos.CENTER_LEFT);
 
         //search bar settings
@@ -91,7 +83,7 @@ public class ItemScreen {
                 Button plusButton = new Button("+");
                 plusButton.setStyle("-fx-font-size: 14px;");
                 plusButton.setOnAction(event -> {
-                    cart.addItem(item);
+                    this.cart.addItem(item);
                     itemAdded.setText(item.getName() + " added to cart!");
                     itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px;");
     
@@ -115,7 +107,7 @@ public class ItemScreen {
                 }
 
 
-                card.getChildren().addAll(nameLabel, priceLabel, plusButton );
+                card.getChildren().addAll(nameLabel, priceLabel, plusButton);
 
                 // Click handler
                 card.setOnMouseClicked(mouseEvent -> {
@@ -133,7 +125,15 @@ public class ItemScreen {
             System.out.println("Error loading items: " + e.getMessage());
             e.printStackTrace();
         }
-
+        // back button
+        Button back = new Button(b.T("Back"));
+        back.setOnAction(e -> root.setCenter(previousView));
+        Button goToCart = new Button("Cart");
+        goToCart.setStyle("-fx-font-size: 16px; -fx-padding: 10 20 10 20;");
+        goToCart.setOnAction(event -> {
+            goToCartScreen(root, view);
+            });
+        
         // search button, and onClick event
         Button searchButton = new Button(b.T("Search"));
         searchButton.setOnAction(event -> {
@@ -191,7 +191,7 @@ public class ItemScreen {
             );
         });
 
-        view.getChildren().addAll(header, searchB, searchButton, itemPane,itemAdded);
+        view.getChildren().addAll(header, searchB, searchButton, itemPane,itemAdded,goToCart ,back);
     }
 
     public Parent getView() {
@@ -250,7 +250,7 @@ public class ItemScreen {
                 Button addtoCartButton = new Button("Add to cart");
                 addtoCartButton.setOnAction(event ->{
                      System.out.println(selectedItem + " Has been added to cart");
-                    cart.addItem(selectedItem);
+                    this.cart.addItem(selectedItem);
                     
                     itemAdded.setText(selectedItem.getName() + " added to cart!");
                     itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px;");
@@ -266,21 +266,7 @@ public class ItemScreen {
                 
                 Button gotoCartButton = new Button("Cart");
                 gotoCartButton.setOnAction(event ->{
-                    try {
-                            // Load the FXML file
-                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/checkout_cart.fxml"));
-                            Parent cartView = loader.load();
-                            
-                            // Get the controller and set the cart
-                            cart_controller_class controller = loader.getController();
-                            controller.setCart(cart);
-                            controller.setRootAndPreviousView(root, view);
-                            // Set the cart view as the center of the root
-                            root.setCenter(cartView);
-                        } catch (IOException e) {
-                            System.out.println("Failed to load cart view: " + e.getMessage());
-                            e.printStackTrace();
-                        }
+                    goToCartScreen(root, view);
                     });
                 //add to cart button pic
                 Image addTcImg = new Image(getClass().getResourceAsStream("/images/Bag.png"));
@@ -318,4 +304,19 @@ public class ItemScreen {
 
         root.setCenter(details);
     }
+    private void goToCartScreen(BorderPane root, Parent currentView) {
+    try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/checkout_cart.fxml"));
+        Parent cartView = loader.load();
+
+        cart_controller_class controller = loader.getController();
+        controller.setCart(cart);
+        controller.setRootAndPreviousView(root, currentView);
+
+        root.setCenter(cartView);
+    } catch (IOException e) {
+        System.out.println("Failed to load cart view: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
 }
