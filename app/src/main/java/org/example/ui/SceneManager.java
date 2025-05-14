@@ -5,7 +5,6 @@ import javafx.stage.*;
 import javafx.scene.*;
 import javafx.scene.layout.BorderPane;
 
-import org.example.CategoryScreen;
 import org.example.ItemScreen;
 
 import java.io.IOException;
@@ -119,11 +118,10 @@ public class SceneManager {
 
     public void goToCategoryScreen() {
         try {
-            CategoryScreen categoryScreen = new CategoryScreen(mainContainer);
-            Parent root = categoryScreen.getView();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CategoryPage.fxml"));
+            Parent root = loader.load();
             mainContainer.setCenter(root);
-            
-            // Update history only after successful load
+
             currentScreen = CATEGORY_SCREEN;
             updateHistory(CATEGORY_SCREEN);
         } catch (Exception e) {

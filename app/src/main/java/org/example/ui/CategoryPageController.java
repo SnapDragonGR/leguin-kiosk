@@ -28,14 +28,12 @@ public class CategoryPageController {
   }
 
   public void handleHome() {
-    System.out.println("Home button clicked");
-    //SceneManager.getInstance().goHome();
+    SceneManager.getInstance().goHome();
   }
 
   @FXML
   private void handleBack() {
-    System.out.println("Back button clicked");
-    //SceneManager.getInstance().goBack();
+    SceneManager.getInstance().goBack();
   }
 
   private void loadCategories() {
@@ -113,8 +111,7 @@ public class CategoryPageController {
   }
 
   private void handleCategoryClick(String titleName, String tableName) {
-    System.out.println("Category clicked: " + titleName + " (" + tableName + ")");
-    //SceneManager.getInstance().goToItemScreen(titleName, tableName);
+    SceneManager.getInstance().goToItemScreen(titleName, tableName);
   }
 
   private Image loadImage(String path) {
