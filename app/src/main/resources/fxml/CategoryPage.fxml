@@ -14,7 +14,6 @@
     <top>
         <Text fx:id="titleText"
               style="-fx-font-size: 48px; -fx-fill: #333333;"
-              text="Menu Categories"
               BorderPane.alignment="CENTER">
             <BorderPane.margin>
                 <Insets top="20" bottom="20"/>
@@ -47,11 +46,11 @@
         <Button fx:id="backButton"
                 onAction="#handleBack"
                 style="-fx-font-size: 28px; -fx-padding: 15 30; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;"
-                text="← Back" />
+				/>
         <Button fx:id="homeButton"
                 onAction="#handleHome"
                 style="-fx-font-size: 28px; -fx-padding: 15 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;"
-                text="Home"/>
+                />
     </HBox>
     </bottom>
 </BorderPane>

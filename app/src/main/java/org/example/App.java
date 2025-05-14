@@ -19,19 +19,15 @@ import org.example.ui.SceneManager;
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
-      SceneManager.getInstance().setMainStage(primaryStage);
+		SceneManager.getInstance().setMainStage(primaryStage);
 		Babel b = Babel.getInstance();
 
-		// FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
-		// Parent root = loader.load();
-
 		primaryStage.setTitle(b.T("Kiosk"));
+		primaryStage.setWidth(1920);
+		primaryStage.setHeight(1080);
+		primaryStage.show();
 
-    primaryStage.setWidth(1920);
-    primaryStage.setHeight(1080);
-    primaryStage.show();
-
-    SceneManager.getInstance().loadWelcomePage();
+		SceneManager.getInstance().loadWelcomePage();
     }
 
     public static void main(String[] args) {

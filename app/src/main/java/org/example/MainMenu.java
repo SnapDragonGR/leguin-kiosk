@@ -6,21 +6,25 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+import org.example.Babel;
+
 public class MainMenu {
     private final VBox view;
 
     public MainMenu() {
+		Babel b = Babel.getInstance();
+
         view = new VBox(10);
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.CENTER);
 
-        Label title = new Label("Main Menu");
+        Label title = new Label(b.T("Main Menu"));
         title.setStyle(
             "-fx-background-color: #4285F4;"
-          + "-fx-text-fill: white;"
-          + "-fx-font-size: 36px;"
-          + "-fx-padding: 20px;"
-          + "-fx-background-radius: 10;"
+			+ "-fx-text-fill: white;"
+			+ "-fx-font-size: 36px;"
+			+ "-fx-padding: 20px;"
+			+ "-fx-background-radius: 10;"
         );
 
         DatabaseManager db = new DatabaseManager();
