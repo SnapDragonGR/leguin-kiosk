@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.*?>
 
 <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #E5E5E5;"
-      xmlns="https://javafx.com/javafx/17"
+      xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.ui.CategoryPageController">
 
@@ -29,4 +26,22 @@
                   text="Menu Categories" />
     </HBox>
 
+    <!-- Categories grid -->
+    <FlowPane fx:id="categoryPane"
+              alignment="CENTER"
+              hgap="30"
+              vgap="30"
+              style="-fx-background-color: transparent;">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20" />
+        </padding>
+    </FlowPane>
+
+    <!-- Back button -->
+    <HBox alignment="CENTER_LEFT">
+        <Button fx:id="backButton"
+                onAction="#handleBack"
+                style="-fx-font-size: 20px; -fx-padding: 18 20; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10;"
+                text="← Back" />
+    </HBox>
 </VBox>
