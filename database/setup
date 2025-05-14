@@ -1,0 +1,15 @@
+#!/bin/sh
+
+cd "${0%/*}"
+
+readonly DB="${LEGUIN_DB:-mydb}"
+readonly USER="${LEGUIN_USER:-root}"
+readonly PASSWD="${LEGUIN_PASSWD}"
+
+mariadb -uthomas -p69 <<EOF
+DROP DATABASE \`$DB\`;
+CREATE DATABASE \`$DB\`;
+USE \`$DB\`;
+SOURCE create-tables.sql;
+SOURCE populate-db.sql;
+EOF
