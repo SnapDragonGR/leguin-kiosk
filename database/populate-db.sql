@@ -1,12 +1,9 @@
-USE mydb;
-
--- 1) Buns
 INSERT IGNORE INTO bread (
   bread_id,
   bread_name,
   bread_name_swedish,
   bread_description,
-  bread_description_swedish,  -- correct name
+  bread_description_swedish,
   bread_price,
   bread_stock,
   bread_diet_restriction,
@@ -16,7 +13,6 @@ INSERT IGNORE INTO bread (
    'Soft sesame seed bun', 'Mjuk sesamfröbulle',
    5.00, 100, NULL, 0);
 
--- 2) Burgers
 INSERT IGNORE INTO burger (
   burger_id,
   bread_id,
@@ -31,16 +27,15 @@ INSERT IGNORE INTO burger (
   burger_image
 ) VALUES
   (1, 1, 'Classic Burger', 'Klassisk Burgare',
-   'Beef patty, lettuce, tomato', 'Nötkött, sallad, tomat',
+   'Beef patty, lettuce, and tomato', 'Nötkött, sallad, och tomat',
    50.00, 20, NULL, 0, '/images/burgers/classic_burger.png'),
   (2, 1, 'Cheese Burger', 'Ostburgare',
-   'Beef & cheddar', 'Nötkött & cheddar',
+   'Beef and cheddar', 'Nötkött och cheddar',
    55.00, 15, NULL, 0, '/images/burgers/cheese_burger.png'),
   (3, 1, 'Bacon Burger', 'Baconburgare',
-   'Beef, bacon & BBQ', 'Nötkött, bacon & BBQ',
+  'Beef, bacon, and BBQ sauce', 'Nötkött, bacon, och BBQ-sås',
    60.00, 10, NULL, 0, '/images/burgers/bacon_burger.png');
 
--- 3) Fries
 INSERT IGNORE INTO fries (
   fries_id,
   fries_name,
@@ -60,7 +55,6 @@ INSERT IGNORE INTO fries (
    'Bigger portion', 'Större portion',
    25.00, NULL, 25, 'L', '/images/fries/large_fries.png');
 
--- 4) Drinks
 INSERT IGNORE INTO drink (
   drink_id,
   drink_name,
@@ -75,18 +69,17 @@ INSERT IGNORE INTO drink (
 ) VALUES
   (1, 'Coca-Cola',  'Coca-Cola',
    15.00, NULL, 50,
-   'Classic Coke', '330', 'Klassisk Coke',
+   'Classic Coke', '330 ml', 'Klassisk Coke',
    '/images/drinks/coca_cola.png'),
-  (2, 'Fanta',      'Fanta',
+  (2, 'Fanta',     'Fanta',
    14.00, NULL, 40,
-   'Orange soda', '330', 'Apelsinsoda',
+   'Orange soda', '330 ml', 'Apelsinsoda',
    '/images/drinks/fanta.png'),
   (3, 'Sprite',     'Sprite',
    14.00, NULL, 45,
-   'Lemon-lime soda', '330', 'Citron-lime soda',
+   'Lemon-lime soda', '330 ml', 'Citron-lime soda',
    '/images/drinks/sprite.png');
 
--- 5) Meals
 INSERT IGNORE INTO meal (
   meal_id,
   meal_name,
@@ -100,16 +93,15 @@ INSERT IGNORE INTO meal (
   meal_image
 ) VALUES
   (1, 'Happy Meal',  'Lycklig Måltid',
-   'Burger, fries & drink', 'Burgare, pommes & dryck',
+   'Burger, fries, and a drink', 'Burgare, pommes, och en dryck',
    NULL, 75.00, 15, 1, '/images/meals/happy_meal.png'),
   (2, 'Family Meal', 'Familjemåltid',
-   '2 burgers, fries & 2 drinks', '2 burgare, pommes & 2 drycker',
+   '2 burgers, fries, and 2 drinks', '2 burgare, pommes, och 2 drycker',
    NULL, 140.00, 10, 0, '/images/meals/family_meal.png'),
   (3, 'Juggernaut Meal', 'Långtradaremåltid',
-   '5 burgers, cheesy fries, & 4 drinks', '5 burgare, ostiga pommes, 4 drycker',
+   '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, and 4 drycker',
    NULL, 69420, 1, 0, '/images/meals/family_meal.png');
 
--- 6) Nuggets
 INSERT IGNORE INTO nugget (
   nugget_id,
   nugget_name,
@@ -126,10 +118,9 @@ INSERT IGNORE INTO nugget (
    'Breaded chicken pieces', 'Panerade kycklingbitar',
    30.00, 40, NULL, '6-pack', '/images/nuggets/chicken_nuggets.png'),
   (2, 'Spicy Nuggets',   'Starka Nuggets',
-   'Hot & crispy', 'Starka och krispiga',
+   'Hot and crispy', 'Starka och krispiga',
    32.00, 35, NULL, '6-pack', '/images/nuggets/spicy_nuggets.png');
 
--- 7) Sauces
 INSERT IGNORE INTO sauce (
   sauce_id,
   sauce_name,
@@ -151,7 +142,6 @@ INSERT IGNORE INTO sauce (
    'Creamy mayo',         'Krämig majonnäs',
    5.00, 110, NULL, '/images/sauce/mayo.png');
 
--- 8) Translations
 INSERT IGNORE INTO translations (
   en_name,
   sv_name
@@ -162,7 +152,8 @@ INSERT IGNORE INTO translations (
   ('Kiosk', 'Kiosken'),
   ('Search', 'Söka'),
   ('Takeout', 'Ta med'),
-  ('Welcome to Le Guin’s Burgers!', 'Välkommen till Le Guins Burgarna!'),
+  ('Welcome to Le Guin’s Burgers!',
+   'Välkommen till Le Guins Burgare!'),
   ('Burger Menu', 'Burgarmeny'),
   ('Drinks Menu', 'Dryckesmeny'),
   ('Fries Menu', 'Pommesmeny'),
@@ -182,4 +173,4 @@ INSERT IGNORE INTO translations (
   ('A staff member has been notified and will assist you shortly.',
    'En medarbetare har blivit informerad och kommer att hjälpa dig inom kort.'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
-   '© 2025 Le Guins Burgarna. Alla rättigheter förbehållna.');
+   '© 2025 Le Guins Burgare. Alla rättigheter förbehållna.');
