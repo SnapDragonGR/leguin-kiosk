@@ -105,7 +105,7 @@ public class SceneManager {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
             Parent root = loader.load();
             mainContainer.setCenter(root);
-            
+
             // update history only after successful load
             currentScreen = WELCOME_SCREEN;
             updateHistory(WELCOME_SCREEN);
@@ -134,7 +134,7 @@ public class SceneManager {
             ItemPageController controller = loader.getController();
             controller.setupScreen(displayName, tableName);
             mainContainer.setCenter(root);
-            
+
             // Update history only after successfuly loaded
             currentScreen = ITEM_SCREEN;
             updateHistory(ITEM_SCREEN);

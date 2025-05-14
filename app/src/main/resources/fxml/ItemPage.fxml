@@ -28,8 +28,6 @@
                     <TextField fx:id="searchField" promptText="Search"
                                style="-fx-font-size: 16px;"
                                prefWidth="250"/>
-                    <Button fx:id="searchButton" onAction="#handleSearch"
-                            style="-fx-font-size: 16px;"/>
                 </HBox>
             </VBox>
 
@@ -55,12 +53,11 @@
 
             <Button fx:id="backButton" onAction="#handleBack"
                     style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #2196F3; -fx-text-fill: white;"
-                    text="← Back"/>
+                    />
 
             <Button fx:id="homeButton" onAction="#handleHome"
                     style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #FF9800; -fx-text-fill: white;"
-                    text="Home"/>
+                    />
         </HBox>
     </bottom>
 </BorderPane>
-

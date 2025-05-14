@@ -1,5 +1,7 @@
 package org.example.ui;
 
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -8,9 +10,8 @@ import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import org.example.*;
 
-import java.util.List;
+import org.example.*;
 
 public class ItemPageController {
     @FXML private BorderPane mainContainer;
@@ -21,28 +22,30 @@ public class ItemPageController {
     @FXML private Button backButton;
     @FXML private Button homeButton;
 
-    private final ObservableList<VBox> allItems = FXCollections.observableArrayList();
     private String tableName;
     private String displayName;
+	private final Babel b = Babel.getInstance();
     private final DatabaseManager db = new DatabaseManager();
+    private final ObservableList<VBox> allItems = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
         setupSearchListener();
+		updateTexts();
     }
 
     public void setupScreen(String displayName, String tableName) {
         this.displayName = displayName;
         this.tableName = tableName;
-        titleLabel.setText(displayName + " Menu");
+        titleLabel.setText(b.T(displayName + " Menu"));
         loadItems();
     }
 
-    private void setupDefaultTexts() {
-        searchButton.setText("Search");
-        searchField.setPromptText("Search");
-        backButton.setText("← Back");
-        homeButton.setText("Home");
+    private void updateTexts() {
+        searchButton.setText(b.T("Search"));
+        searchField.setPromptText(b.T("Search"));
+        backButton.setText(b.T("Back"));
+        homeButton.setText(b.T("Home"));
     }
 
     private void setupSearchListener() {
@@ -50,9 +53,11 @@ public class ItemPageController {
             itemPane.getChildren().setAll(
                 allItems.stream()
                     .filter(card -> {
-                        Label nameLabel = (Label) card.getChildren().get(0);
-                        return nameLabel.getText().toLowerCase()
-                            .contains(newVal.toLowerCase());
+                        Label nameLabel = (Label)card.getChildren().get(0);
+                    return nameLabel
+						.getText()
+						.toLowerCase()
+                        .contains(newVal.toLowerCase());
                     })
                     .toList()
             );
@@ -86,10 +91,10 @@ public class ItemPageController {
         Label nameLabel = new Label(item.getName());
         nameLabel.setStyle("-fx-font-size: 16px;");
 
-        Label priceLabel = new Label(String.format("%d kr", item.getPrice()));
+        Label priceLabel = new Label(b.T("%,d kr", item.price));
         priceLabel.setStyle("-fx-font-size: 14px;");
 
-        tryLoadItemImage(item.getName(), nameLabel);
+        tryLoadItemImage(item.getEnglishName(), nameLabel);
         card.getChildren().addAll(nameLabel, priceLabel);
         card.setOnMouseClicked(e -> showItemDetails(item));
 
@@ -98,7 +103,8 @@ public class ItemPageController {
 
     private void tryLoadItemImage(String itemName, Label nameLabel) {
         try {
-            Image img = new Image(getClass().getResourceAsStream("/images/" + itemName + ".png"));
+            Image img = new Image(
+				getClass().getResourceAsStream("/images/" + itemName + ".png"));
             if (!img.isError()) {
                 ImageView itemView = new ImageView(img);
                 itemView.setFitHeight(80);
@@ -108,13 +114,6 @@ public class ItemPageController {
         } catch (Exception e) {
             System.out.println("Image not found for: " + itemName);
         }
-    }
-
-    @FXML
-    private void handleSearch() {
-        String searchText = searchField.getText();
-        List<String> searchResults = db.getSearchRes(searchText, tableName);
-        displaySearchResults(searchResults);
     }
 
     private void displaySearchResults(List<String> searchResults) {
@@ -173,29 +172,29 @@ public class ItemPageController {
         details.setPadding(new Insets(20));
         details.setAlignment(Pos.TOP_CENTER);
 
-        Label title = new Label("Details for: " + item.getName());
+		Label title = new Label(b.T("Details for ‘%s’", item.getName()));
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
-        Label priceLabel = new Label(String.format("Price: %.2f kr", (double)item.getPrice()));
-        Label dietLabel = new Label("Diet restrictions: " + item.getDietRestriction());
-        Label stockLabel = new Label("Stock: " + item.getStock());
-        Label descLabel = new Label("Description: " + item.getDescription());
+        Label priceLabel = new Label(b.T("Price: %,d kr", item.price));
+        Label dietLabel = new Label(b.T("Dietary Restrictions: %s", item.dietRestriction));
+        Label stockLabel = new Label(b.T("Stock: %,d", item.stock));
+        Label descLabel = new Label(b.T("Description: %s", item.getDescription()));
 
         priceLabel.setStyle("-fx-font-size: 18px;");
         dietLabel.setStyle("-fx-font-size: 18px;");
         stockLabel.setStyle("-fx-font-size: 18px;");
         descLabel.setStyle("-fx-font-size: 18px;");
-        
+
         descLabel.setMaxWidth(400);
         descLabel.setWrapText(true);
 
-        Button addToCartBtn = new Button("Add to cart");
+        Button addToCartBtn = new Button(b.T("Add to cart"));
         addToCartBtn.setOnAction(e -> System.out.println(item + " added to cart"));
 
         tryLoadItemImage(item.getName(), title);
         tryLoadCartImage(addToCartBtn);
 
-        details.getChildren().addAll(title, priceLabel, dietLabel, 
+        details.getChildren().addAll(title, priceLabel, dietLabel,
             stockLabel, descLabel, addToCartBtn);
 
         SceneManager.getInstance().setContent(details);

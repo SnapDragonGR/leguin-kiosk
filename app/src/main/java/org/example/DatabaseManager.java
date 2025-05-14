@@ -42,53 +42,6 @@ public class DatabaseManager {
         return tables;
     }
 
-    public List<String> getSearchRes(String searchText, String tableName) {
-        List<String> results = new ArrayList<>();
-        String columnName = "";  // Default column
-
-        // set names for query in current table
-        if (tableName.equals("burger")) {
-            columnName = "burger_name";  //burger
-        } else if (tableName.equals("fries")) {
-            columnName = "fries_name";
-        } else if (tableName.equals("drinks")) {
-            columnName = "drink_name";
-        }
-
-        /* Logic for searching in swedish
-        if (Babel.getLanguage == en)
-        normal query....
-        else
-            if (tableName.equals("burger in swedish")) {
-                columnName = "burger_name_swedish";  //burger
-            } else if (tableName.equals("fries in swedish")) {
-                columnName = "fries_swedish_name";
-            } else if (tableName.equals("drinks in swedish")) {
-                columnName = "drink_swedish_name";
-            }
-        */
-
-        String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
-
-        // get the connection
-        try (Connection conn = getConnection();
-            PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            // Search text with wildcard
-            stmt.setString(1, "%" + searchText + "%");
-            ResultSet rs = stmt.executeQuery();
-
-            // get results
-            while (rs.next()) {
-                results.add(rs.getString(columnName));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();  // db errors
-        }
-
-        return results;
-    }
-
     // Load pictures for items from database and save it to local directory as png
     // Pictures stored as BLOB in db
     public void loadItemPics(String tableName, String columName, String itemID) {
