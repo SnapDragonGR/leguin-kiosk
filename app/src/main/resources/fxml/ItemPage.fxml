@@ -26,8 +26,35 @@
         <TextField fx:id="searchField" promptText="Search"
                    style="-fx-font-size: 24px; -fx-padding: 10 20;"
                    prefWidth="400"/>
-        <Button fx:id="searchButton" text="Search" onAciton="#handleSearch"
+        <Button fx:id="searchButton" text="Search" onAction="#handleSearch"
+                style="-fx-font-size: 24px; -fx-padding: 10 20; -fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+    </HBox>
 
+    <!-- items grid -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent;">
+        <FlowPane fx:id="itemPane" hgap="30" vgap="30" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </FlowPane>
+    </ScrollPane>
+
+    <!-- navigation footer -->
+    <HBox alignment="CENTER" spacing="40" style="-fx-background-color: #D7D7D7;">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20" />
+        </padding>
+
+        <Button fx:id="backButton" onAction="#handleBack"
+                style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #2196F3; -fx-text-fill: white;"
+                text="← Back">
+        </Button>
+
+        <Button fx:id="homeButton" onAction="#handleHome"
+                style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #FF9800; -fx-text-fill: white;"
+                text="Home">
+        </Button>
     </HBox>
 </VBox>
 
