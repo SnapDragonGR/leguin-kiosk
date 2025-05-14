@@ -79,7 +79,6 @@ public class cart_controller_class {
             Button addBtn = new Button("+");
             Button priceBtn = new Button(String.valueOf(item.getCount() * item.getPrice()));
             priceBtn.setMouseTransparent(true);
-            updateFinalPrice(); 
             //updates the price  of the item and the final price off all items according to the amount bought
             addBtn.setOnAction(e -> {
                 int quantity = item.getCount();
@@ -132,7 +131,7 @@ public class cart_controller_class {
         }
     
        
-        final_price.setText("Total: " + String.format("%.2f", total));  
+        final_price.setText("Total: " + String.format("%.2f", total) + " kr" );  
     
 
 }   //needs to be updated when coupons are available
