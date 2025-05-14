@@ -18,8 +18,9 @@ public class App extends Application {
 
 		BorderPane root = new BorderPane();
 		MainMenu header = new MainMenu();
+		cart sharedCart = new cart();
 		root.setTop(header.getView());
-		root.setCenter(new CategoryScreen(root).getView());
+		root.setCenter(new CategoryScreen(root,sharedCart).getView());
 
         Scene scene = new Scene(root, 1920, 1080);
         primaryStage.setScene(scene);

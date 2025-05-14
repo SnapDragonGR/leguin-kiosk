@@ -136,6 +136,7 @@ public class Item {
     }
 
     //#endregion
+    //needed as some objects coudnt be added to the cart list otherwise as they coudnt be found
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
