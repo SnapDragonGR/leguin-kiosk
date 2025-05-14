@@ -19,6 +19,6 @@ public class cart {
         cart_items.add(item);
     }
      public List<Item> getItems() {
-        return new ArrayList<>(cart_items); 
+        return cart_items; 
     }
 }

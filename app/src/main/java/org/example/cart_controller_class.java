@@ -79,8 +79,9 @@ public class cart_controller_class {
             priceBtn.setMouseTransparent(true);
             updateFinalPrice(); 
             addBtn.setOnAction(e -> {
-                int quantity = Integer.parseInt(quantityBtn.getText());
+                int quantity = item.getCount();
                 quantity++; 
+                item.setCount(quantity);
                 quantityBtn.setText(String.valueOf(quantity)); 
                 priceBtn.setText(String.valueOf( quantity * item.getPrice())); 
                 updateFinalPrice(); 
@@ -90,10 +91,18 @@ public class cart_controller_class {
             removeBtn.setOnAction(e -> {
                 int quantity = Integer.parseInt(quantityBtn.getText());
                 if(quantity>0){                
-                    quantity--; 
-                    quantityBtn.setText(String.valueOf(quantity)); 
-                    priceBtn.setText(String.valueOf( quantity * item.getPrice())); 
-                    updateFinalPrice(); }
+                    quantity--;
+                    item.setCount(quantity);
+                    if(quantity == 0){
+                        cart.getItems().remove(item);
+                        loadItemsFromCart(); 
+                    }else{
+                        quantityBtn.setText(String.valueOf(quantity));
+                        priceBtn.setText(String.valueOf( quantity * item.getPrice())); 
+                        updateFinalPrice(); }
+
+                    }
+                   
             });
 
             row.getChildren().addAll(nameButton, removeBtn, quantityBtn, addBtn, priceBtn);
