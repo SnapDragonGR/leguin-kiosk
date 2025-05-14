@@ -5,9 +5,13 @@ import java.sql.*;
 import java.util.*;
 
 public class DatabaseManager {
-    private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
-    private final String user     = "root";
-    private final String password = "2005clEb";
+    private final String url = "jdbc:mysql://127.0.0.1:3306/mydb";
+    private final String user = Optional
+		.ofNullable(System.getenv("LEGUIN_USER"))
+		.orElse("root");
+    private final String password = Optional
+		.ofNullable(System.getenv("LEGUIN_PASSWD"))
+		.orElse("");
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
