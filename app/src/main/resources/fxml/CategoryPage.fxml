@@ -5,35 +5,35 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #E5E5E5;"
+<VBox alignment="TOP_CENTER" spacing="30.0" style="-fx-background-color: #E5E5E5;"
       xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.ui.CategoryPageController">
 
     <padding>
-        <Insets top="40" right="40" bottom="40" left="40" />
+        <Insets top="20" right="40" bottom="20" left="40" />
     </padding>
 
     <!-- Header -->
-    <HBox alignment="CENTER_LEFT" spacing="20.0">
+    <HBox alignment="CENTER_LEFT" spacing="30.0">
         <Button fx:id="homeButton"
                 onAction="#handleHome"
-                style="-fx-font-size: 24px; -fx-padding: 10 20; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 10;"
+                style="-fx-font-size: 32px; -fx-padding: 15 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;"
                 text="Home" />
 
             <Text fx:id="titleText"
-                  style="-fx-font-size: 36px; -fx-fill: #333333;"
+                  style="-fx-font-size: 48px; -fx-fill: #333333;"
                   text="Menu Categories" />
     </HBox>
 
     <!-- Categories grid -->
     <FlowPane fx:id="categoryPane"
               alignment="CENTER"
-              hgap="30"
-              vgap="30"
+              hgap="40"
+              vgap="40"
               style="-fx-background-color: transparent;">
         <padding>
-            <Insets top="20" right="20" bottom="20" left="20" />
+            <Insets top="30" right="30" bottom="30" left="30" />
         </padding>
     </FlowPane>
 
@@ -41,7 +41,7 @@
     <HBox alignment="CENTER_LEFT">
         <Button fx:id="backButton"
                 onAction="#handleBack"
-                style="-fx-font-size: 20px; -fx-padding: 18 20; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10;"
+                style="-fx-font-size: 28px; -fx-padding: 15 30; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;"
                 text="← Back" />
     </HBox>
 </VBox>

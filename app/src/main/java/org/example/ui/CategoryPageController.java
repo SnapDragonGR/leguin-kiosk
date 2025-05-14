@@ -24,15 +24,17 @@ public class CategoryPageController {
 
   @FXML
   public void initialize() {
-    //loadCategories();
+    loadCategories();
   }
 
   public void handleHome() {
+    System.out.println("Home button clicked");
     //SceneManager.getInstance().goHome();
   }
 
   @FXML
   private void handleBack() {
+    System.out.println("Back button clicked");
     //SceneManager.getInstance().goBack();
   }
 
@@ -76,25 +78,53 @@ public class CategoryPageController {
   private VBox createCategoryBox(String displayName, String titleName, String tableName, String resourcePath) {
     Image img = loadImage(resourcePath);
     ImageView iv = new ImageView(img);
-    iv.setFitWidth(200);
-    iv.setFitHeight(200);
+    iv.setFitWidth(300);
+    iv.setFitHeight(300);
 
     Label label = new Label(displayName);
-    label.setStyle("-fx-font-size: 18px;");
+    label.setStyle("-fx-font-size: 28px; -fx-font-weight: bold;");
 
-    VBox box = new VBox(10, iv, label);
+    VBox box = new VBox(15, iv, label);
     box.setAlignment(Pos.CENTER);
     box.setStyle(
             "-fx-cursor: hand;" +
             "-fx-background-color: #f0f0f0;" +
-            "-fx-background-radius: 8;" +
-            "-fx-padding: 10;"
+            "-fx-background-radius: 15;" +
+            "-fx-padding: 20;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
+            "-fx-min-width: 350;" +
+            "-fx-min-height: 400;"
     );
+    box.setOnMouseEntered(e ->
+        box.setStyle(box.getStyle() +
+            "-fx-background-color: #f8f8f8;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
+        )
+    );
+    box.setOnMouseExited(e ->
+        box.setStyle(box.getStyle().replace("-fx-background-color: #f8f8f8;", "-fx-background-color: white;")
+            .replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")
+        )
+    );
+
     box.setOnMouseClicked(e -> handleCategoryClick(titleName, tableName));
     return box;
+
   }
 
   private void handleCategoryClick(String titleName, String tableName) {
+    System.out.println("Category clicked: " + titleName + " (" + tableName + ")");
     //SceneManager.getInstance().goToItemScreen(titleName, tableName);
+  }
+
+  private Image loadImage(String path) {
+    InputStream is = getClass().getResourceAsStream(path);
+    if  (is == null) {
+      System.err.println("Could not find image: " + path);
+      return new Image("data:image/png;base64," +
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMA" +
+          "AQAABQABDQottAAAAABJRU5ErkJggg==");
+    }
+    return new Image(is);
   }
 }
