@@ -4,7 +4,7 @@ A self-service kiosk developed by:
 
 - Abhinav Singh
 - Gleb Razumnyi — Глеб Разумный
-- Levente Lasso
+- Levente Lassó
 - Moritz Maresch
 - Muhammad Ahmed
 - Nirmit Chandel
