@@ -5,13 +5,15 @@ import java.sql.*;
 import java.util.*;
 
 public class DatabaseManager {
-    private final String url = "jdbc:mysql://127.0.0.1:3306/mydb";
-    private final String user = Optional
-		.ofNullable(System.getenv("LEGUIN_USER"))
-		.orElse("root");
-    private final String password = Optional
-		.ofNullable(System.getenv("LEGUIN_PASSWD"))
-		.orElse("");
+    private final String
+		url = String.format("jdbc:mysql://127.0.0.1:3306/%s",
+			getenvOr("LEGUIN_DB", "mydb")),
+		user = getenvOr("LEGUIN_USER", "root"),
+		password = getenvOr("LEGUIN_PASSWD", "");
+
+	private String getenvOr(String envvar, String dflt) {
+		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);
+	}
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
