@@ -71,19 +71,46 @@ public class DatabaseManager {
         }
     }
 
+	public void saveItemPicToDB(String itemName, String tableName, String filepath) {
+		String query = String.format(
+			"UPDATE %s SET %s_image = ? WHERE %s_name = ?",
+			tableName, tableName, tableName
+		);
+
+		try (Connection conn = getConnection();
+		     PreparedStatement stmt = conn.prepareStatement(query)) {
+			File givenFile = new File(filepath);
+			if (!givenFile.exists()) {
+				System.err.println("File not found: " + filepath);
+				return;
+			}
+
+            try (FileInputStream fin = new FileInputStream(givenFile)) {
+                // Set the image data as a binary stream
+                stmt.setBinaryStream(1, fin, givenFile.length());
+                // Set the item name to identify which record to update
+                stmt.setString(2, itemName);
+
+                int rowsAffected = stmt.executeUpdate();
+                if (rowsAffected > 0) {
+                    System.err.println("Successfully updated image for: " + itemName);
+                } else {
+                    System.err.println("No item found with name: " + itemName);
+                }
+            } catch (IOException e) {
+                System.err.println("Error reading image file: " + e.getMessage());
+            }
+		} catch (SQLException e) {
+			System.err.println("Database error: " + e.getMessage());
+			System.err.println("Failed query: " + query);
+			e.printStackTrace();
+		}
+	}
+
     // load everything from 1 table and create object
     // TODO standardize db so everything loads
     public List<Item> loadObjects(String tableName) {
         List<Item> items = new ArrayList<>();
-        String prefix;
-
-        if (tableName.equals("fries")) {
-            prefix = "fries";
-        } else if (tableName.endsWith("s")) {
-            prefix = tableName.substring(0, tableName.length() - 1);
-        } else {
-            prefix = tableName;
-        }
 
         // change when db fixed
         String query = String.format(
@@ -95,8 +122,8 @@ public class DatabaseManager {
             "%1$s_price as price, " +
             "%1$s_diet_restriction as diet_restriction, " +
             "%1$s_stock as stock " +
-            "FROM %2$s",
-            prefix, tableName
+            "FROM %1$s",
+            tableName
         );
 
         try (Connection conn = getConnection();

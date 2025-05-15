@@ -53,11 +53,11 @@ public class CategoryPageController {
 	private void loadCategories() {
 		Map<String, Pair<String, String>> displayToTable = new HashMap<>();
 		displayToTable.put("Burgers",  new Pair<>("Burger",  "burger"));
-		displayToTable.put("Drinks",   new Pair<>("Drinks",  "drinks"));
+		displayToTable.put("Drinks",   new Pair<>("Drinks",  "drink"));
 		displayToTable.put("Fries",    new Pair<>("Fries",   "fries"));
 		displayToTable.put("Desserts", new Pair<>("Dessert", "dessert"));
 		displayToTable.put("Meals",    new Pair<>("Meal",    "meal"));
-		displayToTable.put("Nuggets",  new Pair<>("Nuggets", "nuggets"));
+		displayToTable.put("Nuggets",  new Pair<>("Nuggets", "nugget"));
 		displayToTable.put("Sauces",   new Pair<>("Sauce",   "sauce"));
 
 		Map<String, String> displayToImage = new HashMap<>();

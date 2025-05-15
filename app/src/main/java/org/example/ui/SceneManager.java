@@ -8,7 +8,6 @@ import javafx.scene.layout.BorderPane;
 import java.io.IOException;
 import java.util.ArrayList;
 
-
 /**
  * Quick Guide: Using SceneManager
  *

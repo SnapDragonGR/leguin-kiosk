@@ -2,14 +2,14 @@ package org.example.ui;
 
 import java.util.List;
 
-import javafx.fxml.FXML;
+import javafx.animation.*;
+import javafx.collections.*;
+import javafx.fxml.*;
+import javafx.geometry.*;
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
 import javafx.scene.image.*;
-import javafx.geometry.Pos;
-import javafx.geometry.Insets;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.scene.layout.*;
+import javafx.util.Duration;
 
 import org.example.*;
 
@@ -187,13 +187,23 @@ public class ItemPageController {
         descLabel.setWrapText(true);
 
         Button addToCartBtn = new Button(b.T("Add to cart"));
-        addToCartBtn.setOnAction(e -> System.out.println(item + " added to cart"));
+		Label itemAdded = new Label();
+
+        addToCartBtn.setOnAction(e -> {
+			Cart.getInstance().addItem(item);
+			itemAdded.setText(b.T("%s added to cart!", item.getName()));
+			itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px");
+
+			PauseTransition pause = new PauseTransition(Duration.seconds(1));
+			pause.setOnFinished(e1 -> itemAdded.setText(""));
+			pause.play();
+		});
 
         tryLoadItemImage(item.getName(), title);
         tryLoadCartImage(addToCartBtn);
 
         details.getChildren().addAll(title, priceLabel, dietLabel,
-            stockLabel, descLabel, addToCartBtn);
+            stockLabel, descLabel, addToCartBtn, itemAdded);
 
         SceneManager.getInstance().setContent(details);
     }

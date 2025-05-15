@@ -34,7 +34,7 @@ public class Item {
 
     public static List<Item> loadItems() {
         List<String> tables = new ArrayList<>(Arrays.asList(
-			"burgers", "drinks", "fries", "meal", "nuggets", "sauce"));
+			"burger", "drink", "fries", "meal", "nugget", "sauce"));
         List<Item> allItems = new ArrayList<>();
         DatabaseManager db = new DatabaseManager();
 
@@ -61,4 +61,23 @@ public class Item {
 		return b.getLanguage() == Babel.Language.EN
 			? this.description : this.swedishDescription;
     }
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || this.getClass() != o.getClass())
+			return false;
+		return this.ID.equals(((Item)o).ID);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(this.ID, this.name);
+	}
+
+	@Override
+	public String toString() {
+		return this.name;
+	}
 }
