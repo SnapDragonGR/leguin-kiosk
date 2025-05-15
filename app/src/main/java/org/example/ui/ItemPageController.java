@@ -17,7 +17,6 @@ public class ItemPageController {
     @FXML private BorderPane mainContainer;
     @FXML private Label titleLabel;
     @FXML private TextField searchField;
-    @FXML private Button searchButton;
     @FXML private FlowPane itemPane;
     @FXML private Button backButton;
     @FXML private Button homeButton;
@@ -42,7 +41,6 @@ public class ItemPageController {
     }
 
     private void updateTexts() {
-        searchButton.setText(b.T("Search"));
         searchField.setPromptText(b.T("Search"));
         backButton.setText(b.T("Back"));
         homeButton.setText(b.T("Home"));
