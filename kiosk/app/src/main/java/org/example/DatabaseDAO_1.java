@@ -51,8 +51,8 @@ public class DatabaseDAO_1 {
 
     public void addProduct(String tableName, Product_1 product) {
 
-        String sql = "INSERT INTO " + tableName + " (productId, productName, productSwedishName, productPrice, productDietRestriction, productStock, productDescription, productSize, productSwedishDescription) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO " + tableName + " (productName, productSwedishName, productPrice, productDietRestriction, productStock, productDescription, productSize, productSwedishDescription) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 
         try (Connection conn = DBConnection_1.getConnection();

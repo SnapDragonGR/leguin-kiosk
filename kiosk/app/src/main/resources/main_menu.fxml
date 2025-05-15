@@ -3,11 +3,12 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.MainMenuController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.MainMenuController">
     <children>
         <VBox alignment="CENTER" layoutX="150.0" layoutY="70.0" prefHeight="260.0" prefWidth="300.0" spacing="30.0">
             <children>
@@ -18,10 +19,17 @@
                 </Label>
                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
                     <children>
-                        <Button fx:id="viewButton" mnemonicParsing="false" onAction="#handleViewButton" prefHeight="40.0" prefWidth="120.0" text="View" />
-                        <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="40.0" prefWidth="120.0" text="Edit" />
+                        <Button fx:id="addButton" mnemonicParsing="false" onAction="#handleAddButton" prefHeight="40.0" prefWidth="120.0" text="Add" />
                     </children>
                 </HBox>
+            <BorderPane prefHeight="200.0" prefWidth="200.0">
+               <center>
+                        <Button fx:id="viewButton" mnemonicParsing="false" onAction="#handleViewButton" prefHeight="40.0" prefWidth="120.0" text="View" BorderPane.alignment="CENTER" />
+               </center>
+               <top>
+                        <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="40.0" prefWidth="120.0" text="Edit" BorderPane.alignment="CENTER" />
+               </top>
+            </BorderPane>
             </children>
         </VBox>
     </children>
