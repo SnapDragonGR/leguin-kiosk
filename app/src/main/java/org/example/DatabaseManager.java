@@ -1,23 +1,19 @@
 package org.example;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.sql.Blob;
-import java.sql.Connection;
-import java.sql.DatabaseMetaData;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.io.*;
+import java.sql.*;
+import java.util.*;
 
 public class DatabaseManager {
-    private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
-    private final String user     = "root";
-    private final String password = "";
+    private final String
+		url = String.format("jdbc:mysql://127.0.0.1:3306/%s",
+			getenvOr("LEGUIN_DB", "mydb")),
+		user = getenvOr("LEGUIN_USER", "root"),
+		password = getenvOr("LEGUIN_PASSWD", "");
+
+	private String getenvOr(String envvar, String dflt) {
+		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);
+	}
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
@@ -46,102 +42,15 @@ public class DatabaseManager {
         return tables;
     }
 
-    // get all fields of an item
-    // uneccesary for now - delete?
-    /*
-    public List<String> getAllItemDetails(String itemName, String tableName) {
-        List<String> results = new ArrayList<>();
-
-        // get column
-        String nameColumn;
-        if (tableName.equals("fries")) {
-            nameColumn = "fries_name";
-        } else if (tableName.endsWith("s")) {
-            //plural tables remove s (drinks -> drink_name)
-            String prefix = tableName.substring(0, tableName.length() - 1);
-            nameColumn = prefix + "_name";
-        } else {
-            // single tables burger -> burger_name
-            nameColumn = tableName + "_name";
-        }
-
-        String query = "SELECT * FROM " + tableName + " WHERE " + nameColumn + " = ?";
-
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-            
-            stmt.setString(1, itemName);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                int columnCount = rs.getMetaData().getColumnCount();
-                for (int i = 1; i <= columnCount; i++) {
-                    results.add(rs.getString(i));
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return results;
-    } */
-
-    public List<String> getSearchRes(String searchText, String tableName) {
-        List<String> results = new ArrayList<>();
-        String columnName = "";  // Default column
-    
-        // set names for query in current table
-        if (tableName.equals("burger")) {
-            columnName = "burger_name";  //burger
-        } else if (tableName.equals("fries")) {
-            columnName = "fries_name";
-        } else if (tableName.equals("drinks")) {
-            columnName = "drink_name";
-        }
-
-        /* Logic for searching in swedish
-        if (Babel.getLanguage == en)
-        normal query....
-        else 
-            if (tableName.equals("burger in swedish")) {
-                columnName = "burger_name_swedish";  //burger
-            } else if (tableName.equals("fries in swedish")) {
-                columnName = "fries_swedish_name";
-            } else if (tableName.equals("drinks in swedish")) {
-                columnName = "drink_swedish_name";
-            }
-        */
-    
-        String query = "SELECT " + columnName + " FROM " + tableName + " WHERE " + columnName + " LIKE ?";
-        
-        // get the connection
-        try (Connection conn = getConnection(); 
-            PreparedStatement stmt = conn.prepareStatement(query)) {
-             
-            // Search text with wildcard
-            stmt.setString(1, "%" + searchText + "%");  
-            ResultSet rs = stmt.executeQuery();
-            
-            // get results
-            while (rs.next()) {
-                results.add(rs.getString(columnName));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();  // db errors
-        }
-        
-        return results;
-    }
-
     // Load pictures for items from database and save it to local directory as png
     // Pictures stored as BLOB in db
     public void loadItemPics(String tableName, String columName, String itemID) {
         String qry = "SELECT Pic FROM " + tableName + " WHERE " + tableName + "_id = " + itemID;
 
         try (Connection conn = getConnection();
-            PreparedStatement ps = conn.prepareStatement(qry); 
+            PreparedStatement ps = conn.prepareStatement(qry);
             ResultSet rs = ps.executeQuery()) {
-            
+
             if (rs.next()) {
                 String filename = "src/main/resources/images/test.png"; // save image on local disk as
                 //String filename = "src/main/resources/images/" + itemN + ".png";
@@ -162,33 +71,59 @@ public class DatabaseManager {
         }
     }
 
+	public void saveItemPicToDB(String itemName, String tableName, String filepath) {
+		String query = String.format(
+			"UPDATE %s SET %s_image = ? WHERE %s_name = ?",
+			tableName, tableName, tableName
+		);
+
+		try (Connection conn = getConnection();
+		     PreparedStatement stmt = conn.prepareStatement(query)) {
+			File givenFile = new File(filepath);
+			if (!givenFile.exists()) {
+				System.err.println("File not found: " + filepath);
+				return;
+			}
+
+            try (FileInputStream fin = new FileInputStream(givenFile)) {
+                // Set the image data as a binary stream
+                stmt.setBinaryStream(1, fin, givenFile.length());
+                // Set the item name to identify which record to update
+                stmt.setString(2, itemName);
+
+                int rowsAffected = stmt.executeUpdate();
+                if (rowsAffected > 0) {
+                    System.err.println("Successfully updated image for: " + itemName);
+                } else {
+                    System.err.println("No item found with name: " + itemName);
+                }
+            } catch (IOException e) {
+                System.err.println("Error reading image file: " + e.getMessage());
+            }
+		} catch (SQLException e) {
+			System.err.println("Database error: " + e.getMessage());
+			System.err.println("Failed query: " + query);
+			e.printStackTrace();
+		}
+	}
+
     // load everything from 1 table and create object
     // TODO standardize db so everything loads
     public List<Item> loadObjects(String tableName) {
         List<Item> items = new ArrayList<>();
-        String prefix;
-        
-        if (tableName.equals("fries")) {
-            prefix = "fries";
-        } else if (tableName.endsWith("s")) {
-            prefix = tableName.substring(0, tableName.length() - 1);
-        } else {
-            prefix = tableName;
-        }
-        
+
         // change when db fixed
         String query = String.format(
             "SELECT %1$s_id as id, " +
             "%1$s_name as name, " +
-            "%1$s_swedish_name as swedish_name, " +
+            "%1$s_name_swedish as swedish_name, " +
             "%1$s_description as description, " +
-            "%1$s_swedish_description as swedish_desc, " +
+            "%1$s_description_swedish as swedish_desc, " +
             "%1$s_price as price, " +
-            "%1$s_dietRestriction as diet_restriction, " +
-            "%1$s_stock as stock, " +
-            "%1$s_size as size " +
-            "FROM %2$s",
-            prefix, tableName
+            "%1$s_diet_restriction as diet_restriction, " +
+            "%1$s_stock as stock " +
+            "FROM %1$s",
+            tableName
         );
 
         try (Connection conn = getConnection();
@@ -204,11 +139,10 @@ public class DatabaseManager {
                 int price = rs.getInt("price");
                 String dietRestriction = rs.getString("diet_restriction");
                 int stock = rs.getInt("stock");
-                String size = rs.getString("size");
 
                 Item item = new Item(id, name, swedishName, description,
                                    swedishDesc, price, dietRestriction,
-                                   stock, size, 0);
+                                   stock, 0);
                 items.add(item);
             }
         } catch (SQLException e) {

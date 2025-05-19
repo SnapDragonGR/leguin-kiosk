@@ -1,5 +1,6 @@
 package org.example;
 
+import java.io.*;
 import java.sql.*;
 
 import javafx.application.Application;
@@ -12,28 +13,31 @@ import javafx.stage.Stage;
 import javafx.geometry.Rectangle2D;
 
 import org.example.Babel;
+import org.example.DatabaseManager;
+import org.example.ui.SceneManager;
 
 public class App extends Application {
-
     @Override
-    public void start(Stage primaryStage) {
-        BorderPane root = new BorderPane();
+    public void start(Stage primaryStage) throws IOException {
+		SceneManager.getInstance().setMainStage(primaryStage);
+		Babel b = Babel.getInstance();
 
-        // Top: Main menu header (with DB status)
-        MainMenu header = new MainMenu();
-        root.setTop(header.getView());
+		primaryStage.setTitle(b.T("Kiosk"));
+		primaryStage.setWidth(1920);
+		primaryStage.setHeight(1080);
+		primaryStage.show();
 
-
-        CategoryScreen categories = new CategoryScreen(root);
-        root.setCenter(categories.getView());
-
-        Scene scene = new Scene(root, 1920, 1080);
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Kiosk");
-        primaryStage.show();
+		SceneManager.getInstance().loadWelcomePage();
     }
 
     public static void main(String[] args) {
+		try {
+			Babel.getInstance().initialize(
+				(new DatabaseManager()).getConnection());
+		} catch (SQLException e) {
+			System.err.println("Failed to initialize Babel");
+			System.exit(1);
+		}
         launch(args);
     }
 }

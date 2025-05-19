@@ -3,17 +3,17 @@ package org.example;
 import java.sql.*;
 import java.util.*;
 
-enum Language {
-	EN,
-	SV,
-}
-
-class Babel {
+public class Babel {
 	private Language lang;
 	private HashMap<String, String> map;
 	private Locale enLoc = new Locale("en", "UK");
 	private Locale svLoc = new Locale("sv", "SE");
 	private static Babel me = null;
+
+	public enum Language {
+		EN,
+		SV,
+	}
 
 	private Babel(Language lang) {
 		this.lang = lang;
@@ -32,7 +32,7 @@ class Babel {
 		try {
 			this.map = new HashMap<>(69);
 			while (rs.next())
-				this.map.put(rs.getString("en"), rs.getString("sv"));
+				this.map.put(rs.getString("en_name"), rs.getString("sv_name"));
 		} finally {
 			rs.close();
 		}
@@ -48,7 +48,7 @@ class Babel {
 
 	public String T(String fmt, Object... args) {
 		if (this.lang == Language.SV)
-			fmt = map.get(fmt);
+			fmt = map.getOrDefault(fmt, fmt);
 		return String.format(this.lang == Language.SV ? this.svLoc : this.enLoc,
 			fmt, args);
 	}
