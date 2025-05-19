@@ -208,4 +208,11 @@ public class AddProductController implements Initializable {
         sizeOptionsStage.initOwner(((Node)event.getSource()).getScene().getWindow());
         sizeOptionsStage.showAndWait();
     }
+
+    // select picture
+    @FXML
+    private void handleFileClick(ActionEvent event) {
+        System.out.println("success");
+
+    }
 }
