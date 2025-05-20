@@ -228,6 +228,40 @@ public class DatabaseDAO_1 {
             attributeMap.put(tableName + "_id", product.getProductId());
         }
     }
+
+    public void updateProductData(String table, String primaryKey, Object keyValue,
+                                  Map<String, Object> updatedRow) throws SQLException {
+        StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
+        List<Object> values = new ArrayList<>();
+
+        for (Map.Entry<String, Object> entry : updatedRow.entrySet()) {
+            if (!entry.getKey().equals(primaryKey)) {
+                sql.append(entry.getKey()).append(" = ?, ");
+                values.add(entry.getValue());
+            }
+        }
+        sql.setLength(sql.length() - 2); // remove trailing comma
+        sql.append(" WHERE ").append(primaryKey).append(" = ?");
+        values.add(keyValue);
+
+        try (Connection conn = DBConnection_1.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < values.size(); i++) {
+                ps.setObject(i + 1, values.get(i));
+            }
+            ps.executeUpdate();
+        }
+    }
+
+    public void deleteProduct(String table, String primaryKey, Object keyValue) throws SQLException {
+        String sql = "DELETE FROM " + table + " WHERE " + primaryKey + " = ?";
+
+        try (Connection conn = DBConnection_1.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setObject(1, keyValue);
+            ps.executeUpdate();
+        }
+    }
 }
 
 

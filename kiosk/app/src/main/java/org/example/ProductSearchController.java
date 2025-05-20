@@ -46,7 +46,7 @@ public class ProductSearchController implements Initializable {
   @FXML private Button editButton;
   @FXML private Button deleteButton;
 
-  private DatabaseDAO databaseDAO;
+  private DatabaseDAO_1 databaseDAO;
   private ObservableList<ProductItem> allProducts;
   private ObservableList<ProductItem> filteredProducts;
   private String currentTableName;
@@ -90,7 +90,7 @@ public class ProductSearchController implements Initializable {
 
   @Override
   public void initialize(URL url, ResourceBundle rb) {
-    databaseDAO = new DatabaseDAO();
+    databaseDAO = new DatabaseDAO_1();
 
     // Set up table columns
     idColumn.setCellValueFactory(cellData -> cellData.getValue().id.asObject());

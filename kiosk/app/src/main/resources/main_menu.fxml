@@ -21,17 +21,18 @@
                     </font>
                 </Label>
                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
-                    <children>
+               <children>
                         <Button fx:id="addButton" mnemonicParsing="false" onAction="#handleAddButton" prefHeight="40.0" prefWidth="120.0" text="Add" />
-                    </children>
+               </children>
                 </HBox>
             <BorderPane prefHeight="200.0" prefWidth="200.0">
-               <bottom>
+               <top>
                         <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="40.0" prefWidth="120.0" text="Edit" BorderPane.alignment="CENTER" />
-               </bottom>
+               </top>
+               <center>
+                        <Button fx:id="viewButton" mnemonicParsing="false" onAction="#handleViewButton" prefHeight="40.0" prefWidth="120.0" text="View" BorderPane.alignment="CENTER" />
+               </center>
             </BorderPane>
-                  <Button fx:id="viewButton" mnemonicParsing="false" onAction="#handleViewButton" prefHeight="40.0" prefWidth="120.0" text="View" />
-            <Button fx:id="dynamicButton" mnemonicParsing="false" onAction="#openDynamicProductForm" prefHeight="40.0" prefWidth="120.0" text="Dynamic" />
             </children>
         </VBox>
       <MenuBar layoutY="2.0" prefHeight="28.0" prefWidth="600.0">

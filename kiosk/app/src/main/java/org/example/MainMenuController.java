@@ -55,33 +55,6 @@ public class MainMenuController implements Initializable {
                     Alert.AlertType.ERROR);
         }
     }
-
-    @FXML
-    private void handleEditButton(ActionEvent event) {
-        try {
-            URL fxmlLocation = getClass().getResource("/product_edit.fxml");
-            if (fxmlLocation == null) {
-                throw new IOException("FXML file not found at: /product_edit.fxml");
-            }
-
-            FXMLLoader loader = new FXMLLoader(fxmlLocation);
-            Parent root = loader.load();
-
-            Stage editStage = new Stage();
-            editStage.setTitle("Edit Product");
-            editStage.setScene(new Scene(root));
-            editStage.initModality(Modality.APPLICATION_MODAL);
-            editStage.initOwner(((Node)event.getSource()).getScene().getWindow());
-            editStage.show();
-
-        } catch (IOException e) {
-            showAlert("FXML Error",
-                    "Could not open edit view",
-                    "Error: " + e.getMessage(),
-                    Alert.AlertType.ERROR);
-            e.printStackTrace();
-        }
-    }
     @FXML
     private void handleAddButton(ActionEvent event) {
         try {
@@ -135,5 +108,32 @@ public class MainMenuController implements Initializable {
         alert.setHeaderText(header);
         alert.setContentText(content);
         alert.showAndWait();
+    }
+    @FXML
+    private void handleEditButton(ActionEvent event) {
+        try {
+            // Changed to open search window instead of direct edit
+            URL fxmlLocation = getClass().getResource("/product_search.fxml");
+            if (fxmlLocation == null) {
+                throw new IOException("FXML file not found at: /product_search.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlLocation);
+            Parent root = loader.load();
+
+            Stage searchStage = new Stage();
+            searchStage.setTitle("Search Products");
+            searchStage.setScene(new Scene(root));
+            searchStage.initModality(Modality.APPLICATION_MODAL);
+            searchStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+            searchStage.show();
+
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                    "Could not open search view",
+                    "Error: " + e.getMessage(),
+                    Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
     }
 }
