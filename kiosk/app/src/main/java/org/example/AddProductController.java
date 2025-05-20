@@ -208,4 +208,94 @@ public class AddProductController implements Initializable {
         sizeOptionsStage.initOwner(((Node)event.getSource()).getScene().getWindow());
         sizeOptionsStage.showAndWait();
     }
+
+    private void handlePreviewProduct(ActionEvent event) {
+        try {
+            // Check if all fields are filled
+            if (isAnyFieldEmpty()) {
+                showAlert("Input Error", "All fields are required for preview.", Alert.AlertType.ERROR);
+                return;
+            }
+
+            // Retrieve field values
+            String name = nameField.getText().trim();
+            String swName = swNameField.getText().trim();
+            String category = categoryField.getValue();
+            double price;
+            int stock;
+
+            try {
+                price = Double.parseDouble(priceField.getText().trim());
+            } catch (NumberFormatException e) {
+                showAlert("Input Error", "Please enter a valid number for price.", Alert.AlertType.ERROR);
+                return;
+            }
+
+            try {
+                stock = Integer.parseInt(stockField.getText().trim());
+            } catch (NumberFormatException e) {
+                showAlert("Input Error", "Please enter a valid number for stock.", Alert.AlertType.ERROR);
+                return;
+            }
+
+            String diet = dietField.getText().trim();
+            String desc = descField.getText().trim();
+            String size = sizeField.getText().trim();
+            String swDesc = swDescField.getText().trim();
+
+            // Create a preview dialog
+            Stage previewStage = new Stage();
+            previewStage.setTitle("Product Preview");
+            previewStage.initModality(Modality.WINDOW_MODAL);
+            previewStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            VBox previewBox = new VBox(10);
+            previewBox.setPadding(new Insets(20));
+
+            // Add product details to the preview
+            previewBox.getChildren().addAll(
+                    new Label("Category: " + category),
+                    new Label("Name: " + name),
+                    new Label("Swedish Name: " + swName),
+                    new Label("Price: $" + String.format("%.2f", price)),
+                    new Label("Diet Restriction: " + diet),
+                    new Label("Stock: " + stock),
+                    new Label("Size: " + size),
+                    new Label("Description: " + desc),
+                    new Label("Swedish Description: " + swDesc)
+            );
+
+            // Add confirmation buttons
+            Button confirmButton = new Button("Confirm & Add");
+            confirmButton.setOnAction(e -> {
+                try {
+                    // Add the product to the database
+                    dao.addProduct(category, new Product_1(0, name, swName, price, diet, stock, desc, size, swDesc));
+                    showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
+                    clearFields();
+                    previewStage.close();
+                } catch (Exception ex) {
+                    showAlert("Error", "Failed to add product: " + ex.getMessage(), Alert.AlertType.ERROR);
+                    ex.printStackTrace();
+                }
+            });
+
+            Button cancelButton = new Button("Cancel");
+            cancelButton.setOnAction(e -> previewStage.close());
+
+            // Layout for buttons
+            javafx.scene.layout.HBox buttonBox = new javafx.scene.layout.HBox(10);
+            buttonBox.getChildren().addAll(confirmButton, cancelButton);
+            buttonBox.setPadding(new Insets(10, 0, 0, 0));
+            previewBox.getChildren().add(buttonBox);
+
+            Scene previewScene = new Scene(previewBox, 400, 450);
+            previewStage.setScene(previewScene);
+            previewStage.showAndWait();
+        } catch (Exception e) {
+            showAlert("Error", "Failed to preview product: " + e.getMessage(), Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
 }

@@ -10,8 +10,18 @@ public class Product_1 {
     private String productDescription;
     private String productSize;
     private String productSwedishDescription;
-
+    private boolean isKidsSize;
+    private int breadId;
     // Default constructor
+
+
+    public Product_1() {
+        this.productId = 0;
+        this.productStock = 0;
+        this.productPrice = 0.0;
+        this.isKidsSize = false;
+        this.breadId = 0;
+    }
 
     public Product_1(int id, String name, String swName, double price, String diet, int stock, String desc, String size, String swDesc) {
         this.productId = id;
@@ -23,6 +33,7 @@ public class Product_1 {
         this.productDescription = desc;
         this.productSize = size;
         this.productSwedishDescription = swDesc;
+        this.isKidsSize = false;
     }
 
     // Getters and Setters
@@ -96,6 +107,20 @@ public class Product_1 {
 
     public void setProductSwedishDescription(String productSwedishDescription) {
         this.productSwedishDescription = productSwedishDescription;
+    }
+
+    public void setKidsSize(boolean ans){
+        this.isKidsSize = ans;
+    }
+
+    public boolean isKidsSize(){
+        return isKidsSize;
+    }
+    public int getBreadId() {
+        return breadId;
+    }
+    public void setBreadId(int breadId) {
+        this.breadId = breadId;
     }
 }
 

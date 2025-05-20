@@ -109,6 +109,24 @@ public class MainMenuController implements Initializable {
         }
     }
 
+    @FXML
+    private void openDynamicProductForm(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/dynamic_add_product.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Dynamic Product Form");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+            stage.show();
+        } catch (IOException e) {
+            showAlert("Error", "Could not open dynamic form: ", e.getMessage(), Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
 
     // Universal alert method
     private void showAlert(String title, String header, String content, Alert.AlertType type) {

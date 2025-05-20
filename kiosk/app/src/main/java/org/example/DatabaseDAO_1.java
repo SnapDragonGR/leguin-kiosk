@@ -49,29 +49,183 @@ public class DatabaseDAO_1 {
         }
     }
 
-    public void addProduct(String tableName, Product_1 product) {
+    public int addProduct(String tableName, Product_1 product) {
+        int generatedId = -1;
 
-        String sql = "INSERT INTO " + tableName + " (productName, productSwedishName, productPrice, productDietRestriction, productStock, productDescription, productSize, productSwedishDescription) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = DBConnection_1.getConnection()) {
+            // Get column metadata for the target table
+            List<String> tableColumns = getTableColumns(conn, tableName);
 
+            if (tableColumns.isEmpty()) {
+                throw new SQLException("Table " + tableName + " has no columns or does not exist");
+            }
 
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement stmnt = conn.prepareStatement(sql)) {
+            // Build SQL query with actual table columns
+            StringBuilder columnsStr = new StringBuilder();
+            StringBuilder valuesStr = new StringBuilder();
 
-            stmnt.setString(1, product.getProductName());
-            stmnt.setString(2, product.getProductSwedishName());
-            stmnt.setDouble(3, product.getProductPrice());
-            stmnt.setString(4, product.getProductDietRestriction());
-            stmnt.setInt(5, product.getProductStock());
-            stmnt.setString(6, product.getProductDescription());
-            stmnt.setString(7, product.getProductSize());
-            stmnt.setString(8, product.getProductSwedishDescription());
+            // Map columns to product attributes - using the specific table prefix pattern
+            Map<String, Object> productValues = new HashMap<>();
+            mapProductAttributes(tableName, product, productValues);
 
-            int rowsAffected = stmnt.executeUpdate();
-            System.out.println("Inserted " + rowsAffected + " row(s) into table: " + tableName);
+            List<String> matchedColumns = new ArrayList<>();
+            List<Object> paramValues = new ArrayList<>();
 
+            // Find which product attributes exist in the table
+            for (String column : tableColumns) {
+                // Skip auto-increment ID columns
+                if (column.equals(tableName + "_id")) {
+                    continue;
+                }
+
+                // Handle foreign key references appropriately
+                if (column.endsWith("_id") && !column.startsWith(tableName)) {
+                    // For foreign keys, check if we have a related ID to set
+                    if (productValues.containsKey(column)) {
+                        matchedColumns.add(column);
+                        paramValues.add(productValues.get(column));
+                    }
+                    continue;
+                }
+
+                // Skip image columns unless explicitly provided
+                if (column.contains("image") && !productValues.containsKey(column)) {
+                    continue;
+                }
+
+                // Direct lookup for exact column matches based on table name
+                if (productValues.containsKey(column)) {
+                    matchedColumns.add(column);
+                    paramValues.add(productValues.get(column));
+                }
+            }
+
+            // Only proceed if we have columns to insert
+            if (matchedColumns.isEmpty()) {
+                throw new SQLException("No matching columns found for table: " + tableName);
+            }
+
+            // Build the SQL statement
+            for (int i = 0; i < matchedColumns.size(); i++) {
+                columnsStr.append(matchedColumns.get(i));
+                valuesStr.append("?");
+
+                if (i < matchedColumns.size() - 1) {
+                    columnsStr.append(", ");
+                    valuesStr.append(", ");
+                }
+            }
+
+            // Final SQL statement with RETURN_GENERATED_KEYS
+            String sql = "INSERT INTO " + tableName + " (" + columnsStr + ") VALUES (" + valuesStr + ")";
+            System.out.println("Executing SQL: " + sql);
+
+            // Execute the prepared statement and get generated keys
+            try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                for (int i = 0; i < paramValues.size(); i++) {
+                    setParameterValue(stmt, i + 1, paramValues.get(i));
+                }
+
+                int rowsAffected = stmt.executeUpdate();
+                System.out.println("Inserted " + rowsAffected + " row(s) into table: " + tableName);
+
+                // Get the generated ID
+                if (rowsAffected > 0) {
+                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+                        if (generatedKeys.next()) {
+                            generatedId = generatedKeys.getInt(1);
+                        }
+                    }
+                }
+            }
         } catch (SQLException e) {
             System.out.println("Error inserting product: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        return generatedId;
+    }
+
+    /**
+     * Helper method to set parameter values with proper type handling
+     */
+    private void setParameterValue(PreparedStatement stmt, int paramIndex, Object value) throws SQLException {
+        if (value == null) {
+            stmt.setNull(paramIndex, Types.NULL);
+        } else if (value instanceof Integer) {
+            stmt.setInt(paramIndex, (Integer) value);
+        } else if (value instanceof Double) {
+            stmt.setDouble(paramIndex, (Double) value);
+        } else if (value instanceof Boolean) {
+            // For handling kids_size and similar boolean flags
+            stmt.setBoolean(paramIndex, (Boolean) value);
+        } else if (value instanceof Byte[]) {
+            // For image data
+            stmt.setBytes(paramIndex, (byte[]) value);
+        } else {
+            stmt.setString(paramIndex, value.toString());
+        }
+    }
+
+    /**
+     * Gets all column names for a specific table
+     */
+    public List<String> getTableColumns(Connection conn, String tableName) throws SQLException {
+        List<String> columns = new ArrayList<>();
+
+        // Get column metadata
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT * FROM " + tableName + " LIMIT 0")) {
+
+            ResultSetMetaData meta = rs.getMetaData();
+            int columnCount = meta.getColumnCount();
+
+            for (int i = 1; i <= columnCount; i++) {
+                columns.add(meta.getColumnName(i));
+            }
+        }
+
+        return columns;
+    }
+
+    /**
+     * Maps product attributes to a Map for flexible column matching
+     * Enhanced to be smarter about table-specific naming
+     */
+    private void mapProductAttributes(String tableName, Product_1 product, Map<String, Object> attributeMap) {
+        // Start with basic mapping using the table prefix
+        // For example, if tableName is "burger", we map to burger_name, burger_price, etc.
+        attributeMap.put(tableName + "_name", product.getProductName());
+        attributeMap.put(tableName + "_name_swedish", product.getProductSwedishName());
+        attributeMap.put(tableName + "_price", product.getProductPrice());
+        attributeMap.put(tableName + "_diet_restriction", product.getProductDietRestriction());
+        attributeMap.put(tableName + "_stock", product.getProductStock());
+        attributeMap.put(tableName + "_description", product.getProductDescription());
+        attributeMap.put(tableName + "_description_swedish", product.getProductSwedishDescription());
+
+        // Handle size field for appropriate tables
+        if (Arrays.asList("drink", "fries", "nugget").contains(tableName)) {
+            attributeMap.put(tableName + "_size", product.getProductSize());
+        }
+
+        // Handle kids_size fields for appropriate tables
+        if (Arrays.asList("burger", "bread", "meat", "dessert", "meal").contains(tableName)) {
+            // Convert the product's kids_size indicator to a proper TINYINT
+            int kidsSize = product.isKidsSize() ? 1 : 0;
+            attributeMap.put("kids_size_" + tableName, kidsSize);
+        }
+
+        // Handle specific foreign keys if provided
+        // For example, burger has bread_id as a foreign key
+        if (tableName.equals("burger") && product.getBreadId() > 0) {
+            attributeMap.put("bread_id", product.getBreadId());
+        }
+
+        // Add any other relationship mappings that might be needed
+
+        // Only add product ID if it's explicitly set (not default 0)
+        if (product.getProductId() > 0) {
+            attributeMap.put(tableName + "_id", product.getProductId());
         }
     }
 }
