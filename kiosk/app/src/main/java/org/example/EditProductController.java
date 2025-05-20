@@ -4,9 +4,18 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.Node;
+import javafx.stage.Stage;
+import javafx.stage.FileChooser;
+import javafx.event.ActionEvent;
+
+import java.io.File;
+import javafx.scene.control.Label;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+
+
 
 public class EditProductController {
 
@@ -14,8 +23,12 @@ public class EditProductController {
   @FXML private TextField nameField;
   @FXML private TextField descField;
   @FXML private TextField priceField;
+  @FXML private Label selectedFileLabel;
+
 
   private final DatabaseDAO_1 dao = new DatabaseDAO_1();
+  private File currentImageFile = null;
+
 
   @FXML
   private void onUpdateClicked() {
@@ -43,6 +56,13 @@ public class EditProductController {
       // 4. Execute update (void method)
       dao.editProduct("products", "id", id, updatedData);
 
+      if (currentImageFile != null) {
+        // databasController.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+        //DatabaseManager dbm = new DatabaseManager();
+        //dbm.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+        
+    }
+
       // 5. If we get here, assume success
       showAlert("Success", "Product updated successfully");
       clearFields();
@@ -60,7 +80,15 @@ public class EditProductController {
     nameField.clear();
     descField.clear();
     priceField.clear();
+    currentImageFile = null;
+    selectedFileLabel.setText("No file selected");
   }
+
+  @FXML
+    private void handleClearFields(ActionEvent event) {
+        clearFields();
+    }
+
 
   private void showAlert(String title, String message) {
     Alert alert = new Alert(AlertType.INFORMATION);
@@ -69,4 +97,38 @@ public class EditProductController {
     alert.setContentText(message);
     alert.showAndWait();
   }
+
+  @FXML
+    private void handleFileClick(ActionEvent event) {
+        selectedFileLabel.setText("No file selected");
+        final FileChooser fileChooser = new FileChooser();
+        
+        fileChooser.setTitle("Select image");
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        );
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        
+        File selectedFile = fileChooser.showOpenDialog(stage);
+        
+        if (selectedFile != null) {
+            // Check max size 50mb
+            if (selectedFile.length() > 50_000_000 ) {
+                //showAlert("Error", "File is too large. Maximum size is 50MB.", Alert.AlertType.ERROR);
+                //return;
+                throw new IllegalArgumentException("Error file to large");
+            }
+            
+            // Update the current image file
+            currentImageFile = selectedFile;
+            
+            // show selected file
+            selectedFileLabel.setText("Selected: " + selectedFile.getName());
+            System.out.println("Selected file: " + selectedFile.getAbsolutePath());
+            //return selectedFile.getAbsolutePath();
+        }
+
+    }
+
 }
