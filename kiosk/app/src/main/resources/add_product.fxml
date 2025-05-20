@@ -120,6 +120,7 @@
                      </font>
                   </Label>
                   <Button fx:id="selectFileBtn" mnemonicParsing="false" onAction="#handleFileClick" prefHeight="25.0" prefWidth="370.0" text="Select Picture" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                  <Label fx:id="selectedFileLabel" text="No file selected" GridPane.columnIndex="1" GridPane.rowIndex="10" />
                     </children>
                 </GridPane>
             <HBox prefHeight="100.0" prefWidth="200.0" />
