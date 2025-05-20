@@ -41,8 +41,10 @@ public class AddProductController implements Initializable {
     @FXML private TextField sizeField;
     @FXML private TextField swDescField;
     @FXML private ChoiceBox<String> categoryField;
+    @FXML private Label selectedFileLabel;
 
     private final DatabaseDAO_1 dao = new DatabaseDAO_1();
+    private File currentImageFile = null;
 
     // Product categories
     private final ObservableList<String> categories = FXCollections.observableArrayList(
@@ -160,6 +162,8 @@ public class AddProductController implements Initializable {
         descField.clear();
         swDescField.clear();
         categoryField.setValue("burger"); // Reset to default category
+        currentImageFile = null;
+        selectedFileLabel.setText("No file selected");
     }
 
     @FXML
@@ -215,7 +219,6 @@ public class AddProductController implements Initializable {
     // select picture
     @FXML
     private void handleFileClick(ActionEvent event) {
-        //System.out.println("success");
         final FileChooser fileChooser = new FileChooser();
         
         fileChooser.setTitle("Select image");
@@ -224,11 +227,22 @@ public class AddProductController implements Initializable {
         );
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
+        
         File selectedFile = fileChooser.showOpenDialog(stage);
-
+        
         if (selectedFile != null) {
-            System.out.println(selectedFile.getAbsolutePath());
+            // Check file size (e.g., max 50MB)
+            if (selectedFile.length() > 50 000 000 ) {
+                showAlert("Error", "File is too large. Maximum size is 50MB.", Alert.AlertType.ERROR);
+                return;
+            }
+            
+            // Update the current image file
+            currentImageFile = selectedFile;
+            
+            // show selected file
+            selectedFileLabel.setText("Selected: " + selectedFile.getName());
+            System.out.println("Selected file: " + selectedFile.getAbsolutePath());
         }
 
     }
