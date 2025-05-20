@@ -120,6 +120,8 @@ public class AddProductController implements Initializable {
 
             if (currentImageFile != null) {
                 // databasController.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+                DatabaseManager dbm = new DatabaseManager();
+                dbm.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
                 
             }
 
