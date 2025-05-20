@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.CheckoutController">
+    <children>
+        <VBox spacing="15" alignment="CENTER" prefWidth="600" prefHeight="400" layoutX="100" layoutY="50">
+            <Label fx:id="totalLabel" text="Total: 0 kr" style="-fx-font-size: 18px;"/>
+            <Label fx:id="orderLabel" text="Order #: 1234"/>
+            <Label fx:id="timeLabel" text="Estimated Time: 10 min"/>
+            <Label text="Choose Payment Method:"/>
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="cashButton" text="Cash" />
+                <Button fx:id="cardButton" text="Card" />
+            </HBox>
+
+            <Label fx:id="thanksLabel" text="" style="-fx-font-size: 16px; -fx-text-fill: green;"/>
+        </VBox>
+    </children>
+</AnchorPane>

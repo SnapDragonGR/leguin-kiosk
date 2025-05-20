@@ -25,18 +25,24 @@ public class Babel {
 		return Babel.me;
 	}
 
-	public void initialize(Connection conn) throws SQLException {
-		ResultSet rs = conn
-			.createStatement()
-			.executeQuery("SELECT * FROM translations");
-		try {
-			this.map = new HashMap<>(69);
-			while (rs.next())
-				this.map.put(rs.getString("en_name"), rs.getString("sv_name"));
-		} finally {
-			rs.close();
-		}
-	}
+public void initialize(Connection conn) {
+    try {
+        ResultSet rs = conn.createStatement().executeQuery("SELECT * FROM translations");
+        try {
+            this.map = new HashMap<>(69);
+            while (rs.next())
+                this.map.put(rs.getString("en_name"), rs.getString("sv_name"));
+        } finally {
+            rs.close();
+        }
+    } catch (SQLException e) {
+        System.err.println("Error initializing Babel: " + e.getMessage());
+        e.printStackTrace();
+    } catch (Exception e) {
+        System.err.println("Unexpected error in Babel.initialize: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
 
 	public Language getLanguage() {
 		return this.lang;

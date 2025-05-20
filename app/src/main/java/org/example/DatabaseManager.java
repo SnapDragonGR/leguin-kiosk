@@ -17,9 +17,9 @@ import java.util.List;
 import java.util.Set;
 
 public class DatabaseManager {
-    private final String url      = "jdbc:mysql://127.0.0.1:3306/leguin_kiosk";
+    private final String url      = "jdbc:mysql://127.0.0.1:3306/mydb";
     private final String user     = "root";
-    private final String password = "newpassword";
+    private final String password = "";
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
