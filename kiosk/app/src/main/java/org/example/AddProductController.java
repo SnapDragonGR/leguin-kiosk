@@ -118,6 +118,11 @@ public class AddProductController implements Initializable {
             // Add the product to the database
             dao.addProduct(category, new Product_1(0, name, swName, price, diet, stock, desc, size, swDesc));
 
+            if (currentImageFile != null) {
+                // databasController.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+                
+            }
+
             showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
             clearFields(); // Clear the fields after successful addition
 
@@ -231,10 +236,11 @@ public class AddProductController implements Initializable {
         File selectedFile = fileChooser.showOpenDialog(stage);
         
         if (selectedFile != null) {
-            // Check file size (e.g., max 50MB)
-            if (selectedFile.length() > 50 000 000 ) {
+            // Check max size 50mb
+            if (selectedFile.length() > 50_000_000 ) {
                 showAlert("Error", "File is too large. Maximum size is 50MB.", Alert.AlertType.ERROR);
-                return;
+                //return;
+                throw new IllegalArgumentException("Error file to large");
             }
             
             // Update the current image file
@@ -243,6 +249,7 @@ public class AddProductController implements Initializable {
             // show selected file
             selectedFileLabel.setText("Selected: " + selectedFile.getName());
             System.out.println("Selected file: " + selectedFile.getAbsolutePath());
+            //return selectedFile.getAbsolutePath();
         }
 
     }
