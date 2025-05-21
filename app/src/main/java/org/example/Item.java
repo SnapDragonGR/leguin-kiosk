@@ -1,13 +1,14 @@
 package org.example;
 
-import java.util.*;
-
-import org.example.Babel;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 public class Item {
     public int price, stock, count;
     public String ID, dietRestriction;
-	private String name, description, swedishName, swedishDescription;
+	private String name, description, swedishName, swedishDescription, tableName;
 	private final Babel b = Babel.getInstance();
 
     public Item(
@@ -19,7 +20,8 @@ public class Item {
 		int price,
 		String dietRestriction,
         int stock,
-		int count
+		int count,
+		String tableName
 	) {
         this.ID                 = ID;
         this.name               = name;
@@ -30,6 +32,7 @@ public class Item {
         this.dietRestriction    = dietRestriction;
         this.stock              = stock;
         this.count              = count;
+		this.tableName			= tableName;
     }
 
     public static List<Item> loadItems() {
@@ -46,6 +49,10 @@ public class Item {
         return allItems;
     }
 
+	public boolean hasPicture() {
+		return getClass().getResource("/images/" + this.name + ".png") != null;
+	}
+
     // #regionregion set-get
 
     public String getName() {
@@ -61,6 +68,8 @@ public class Item {
 		return b.getLanguage() == Babel.Language.EN
 			? this.description : this.swedishDescription;
     }
+
+	public String getTableName() {return tableName;}
 
 	@Override
 	public boolean equals(Object o) {
