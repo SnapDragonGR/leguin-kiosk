@@ -1,8 +1,21 @@
 package org.example;
 
-import java.io.*;
-import java.sql.*;
-import java.util.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.sql.Blob;
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 public class DatabaseManager {
     private final String
@@ -44,32 +57,32 @@ public class DatabaseManager {
 
     // Load pictures for items from database and save it to local directory as png
     // Pictures stored as BLOB in db
-    public void loadItemPics(String tableName, String columName, String itemID) {
-        String qry = "SELECT Pic FROM " + tableName + " WHERE " + tableName + "_id = " + itemID;
+    public void loadItemPics(String tableName, String itemName) {
+        //String qry = "SELECT Pic FROM " + tableName + " WHERE " + tableName + "_id = " + itemID;
+        String qry = "SELECT " + itemName + "_image" + "FROM " + tableName
+            + " WHERE " + itemName + "_name = " + itemName;
 
-        try (Connection conn = getConnection();
-            PreparedStatement ps = conn.prepareStatement(qry);
-            ResultSet rs = ps.executeQuery()) {
-
-            if (rs.next()) {
-                String filename = "src/main/resources/images/test.png"; // save image on local disk as
-                //String filename = "src/main/resources/images/" + itemN + ".png";
-
-                try (FileOutputStream fs = new FileOutputStream(filename)) {
-                    Blob blob = rs.getBlob("Data"); // get BLOB of item (essentialy the bytes of img)
-                    int length = (int) blob.length(); // no. of bytes in blob
-
-                    byte[] bf = blob.getBytes(1, length); // get binary data from blob, save it in array
-
-                    fs.write(bf, 0, length);  // write file on outp stream, create image in filesystem
-                } catch (IOException e) {
-                    System.out.println(e);
-                }
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
+            try (Connection conn = getConnection();
+            PreparedStatement ps = conn.prepareStatement(qry)) {
+           ps.setString(1, itemName);
+           ResultSet rs = ps.executeQuery();
+           if (rs.next()) {
+               Blob blob = rs.getBlob(tableName + "_image");
+               if (blob != null) {
+                   String filename = "src/main/resources/images/" + itemName + ".png";
+                   try (FileOutputStream fs = new FileOutputStream(filename)) {
+                       byte[] bf = blob.getBytes(1, (int) blob.length());
+                       fs.write(bf);
+                       System.out.println("Saved image for " + itemName);
+                   } catch (IOException e) {
+                       System.out.println(e);
+                   }
+               }
+           }
+       } catch (SQLException e) {
+           System.out.println(e);
+       }
+   }
 
 	public void saveItemPicToDB(String itemName, String tableName, String filepath) {
 		String query = String.format(
@@ -142,7 +155,7 @@ public class DatabaseManager {
 
                 Item item = new Item(id, name, swedishName, description,
                                    swedishDesc, price, dietRestriction,
-                                   stock, 0);
+                                   stock, 0, tableName);
                 items.add(item);
             }
         } catch (SQLException e) {
