@@ -49,6 +49,7 @@ public class Item {
         return allItems;
     }
 
+	// checks whether item has picture
 	public boolean hasPicture() {
 		return getClass().getResource("/images/" + this.name + ".png") != null;
 	}
