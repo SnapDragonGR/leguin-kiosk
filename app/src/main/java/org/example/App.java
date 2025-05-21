@@ -36,6 +36,7 @@ public class App extends Application {
         launch(args);
     }
 
+	// checks whether items have picture, if not tries to load them
 	public static void checkAllItemPictures() {
 		DatabaseManager db = new DatabaseManager();
 		List<Item> items =  Item.loadItems();
