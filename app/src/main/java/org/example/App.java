@@ -1,20 +1,13 @@
 package org.example;
 
-import java.io.*;
-import java.sql.*;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+import org.example.ui.SceneManager;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.geometry.Rectangle2D;
-
-import org.example.Babel;
-import org.example.DatabaseManager;
-import org.example.ui.SceneManager;
 
 public class App extends Application {
     @Override
@@ -38,6 +31,25 @@ public class App extends Application {
 			System.err.println("Failed to initialize Babel");
 			System.exit(1);
 		}
+
+		checkAllItemPictures();
         launch(args);
     }
+
+	public static void checkAllItemPictures() {
+		DatabaseManager db = new DatabaseManager();
+		List<Item> items =  Item.loadItems();
+		boolean itmsHavePic = true;
+		for (Item itm : items) {
+			if (!itm.hasPicture()) {
+				System.out.println("Misisng picture for: " + itm.getEnglishName());
+				db.loadItemPics(itm.getTableName(), itm.getEnglishName());
+				itmsHavePic = false;
+			}
+		}
+		if (itmsHavePic) {
+			System.out.println("All items have their picture");
+		}
+
+	}
 }
