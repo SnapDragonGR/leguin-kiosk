@@ -118,10 +118,11 @@ public class AddProductController implements Initializable {
             // Add the product to the database
             dao.addProduct(category, new Product_1(0, name, swName, price, diet, stock, desc, size, swDesc));
 
+            // save pic to db
             if (currentImageFile != null) {
                 // databasController.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
-                DatabaseManager dbm = new DatabaseManager();
-                dbm.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+                //DatabaseManager dbm = new DatabaseManager();
+                //dbm.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
                 
             }
 
