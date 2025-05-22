@@ -1,5 +1,7 @@
 package org.example.ui;
 
+import java.io.InputStream;
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -9,12 +11,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
-import org.example.Babel;
-import org.example.DatabaseManager;
-import org.example.Item;
 
-import java.io.InputStream;
-import java.util.List;
+import org.example.*;
 
 public class ItemPageController {
     private final Babel b = Babel.getInstance();
@@ -45,7 +43,7 @@ public class ItemPageController {
     public void setupScreen(String title, String table) {
         this.tableName = table;
         titleLabel.setText(b.T(title));
-        
+
         DatabaseManager db = new DatabaseManager();
         items = db.loadObjects(table);
         displayItems(items);
@@ -54,9 +52,12 @@ public class ItemPageController {
     private void setupSearch() {
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             if (items != null) {
-                List<Item> filtered = items.stream()
-                    .filter(item -> item.getName().toLowerCase()
-                        .contains(newValue.toLowerCase()))
+                List<Item> filtered = items
+					.stream()
+                    .filter(item -> item
+						.getName()
+						.toLowerCase()
+						.contains(newValue.toLowerCase()))
                     .toList();
                 displayItems(filtered);
             }
@@ -67,13 +68,13 @@ public class ItemPageController {
         VBox card = new VBox(15);
         card.setAlignment(Pos.CENTER);
         card.setStyle(
-            "-fx-cursor: hand;" +
-            "-fx-background-color: #f0f0f0;" +
-            "-fx-background-radius: 15;" +
-            "-fx-padding: 20;" +
-            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
-            "-fx-min-width: 250;" +
-            "-fx-min-height: 300;"
+            "-fx-cursor: hand;"
+            + "-fx-background-color: #f0f0f0;"
+            + "-fx-background-radius: 15;"
+            + "-fx-padding: 20;"
+            + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);"
+            + "-fx-min-width: 250;"
+            + "-fx-min-height: 300;"
         );
 
         ImageView imageView = new ImageView();
@@ -91,20 +92,17 @@ public class ItemPageController {
 
         card.getChildren().addAll(imageView, nameLabel, priceLabel);
 
-        // hover effects
-        card.setOnMouseEntered(e -> 
-            card.setStyle(card.getStyle() +
-                "-fx-background-color: #f8f8f8;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
-            )
-        );
-        
-        card.setOnMouseExited(e -> 
+        // Hover effects
+        card.setOnMouseEntered(e ->
+            card.setStyle(
+				card.getStyle()
+				+ "-fx-background-color: #f8f8f8;"
+				+ "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"));
+
+        card.setOnMouseExited(e ->
             card.setStyle(card.getStyle()
-                .replace("-fx-background-color: #f8f8f8;", "-fx-background-color: #f0f0f0;")
-                .replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")
-            )
-        );
+				.replace("-fx-background-color: #f8f8f8;", "-fx-background-color: #f0f0f0;")
+				.replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")));
 
         card.setOnMouseClicked(e -> showItemDetails(item));
         return card;

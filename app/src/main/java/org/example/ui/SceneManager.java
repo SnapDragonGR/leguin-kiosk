@@ -66,12 +66,15 @@ public class SceneManager {
     private ArrayList<String> screenHistory = new ArrayList<>();
 
     // Screen identifiers
-    public final String WELCOME_SCREEN = "welcome";
-    public final String CATEGORY_SCREEN = "category";
-    public final String ITEM_SCREEN = "item";
-
-    private String currentScreen;
+    private static final String CATEGORY_SCREEN = "category";
     private static final String ITEM_DETAILS_SCREEN = "itemDetails";
+    private static final String ITEM_SCREEN = "item";
+    private static final String WELCOME_SCREEN = "welcome";
+
+	// Saved fields for going back to old screens
+	private String displayNameSave, tableNameSave;
+
+    private String currentScreen = WELCOME_SCREEN;
 
     // Private constructor for DA SINGLETOOOON
     private SceneManager() {
@@ -109,7 +112,6 @@ public class SceneManager {
             mainContainer.setCenter(root);
 
             // update history only after successful load
-            currentScreen = WELCOME_SCREEN;
             updateHistory(WELCOME_SCREEN);
         } catch (IOException e) {
             System.err.println("Error loading the screen" + e.getMessage());
@@ -122,7 +124,6 @@ public class SceneManager {
             Parent root = loader.load();
             mainContainer.setCenter(root);
 
-            currentScreen = CATEGORY_SCREEN;
             updateHistory(CATEGORY_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading category screen: " + e.getMessage());
@@ -137,8 +138,8 @@ public class SceneManager {
             controller.setupScreen(displayName, tableName);
             mainContainer.setCenter(root);
 
-            // Update history only after successfuly loaded
-            currentScreen = ITEM_SCREEN;
+			displayNameSave = displayName;
+			tableNameSave = tableName;
             updateHistory(ITEM_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading item screen: " + e.getMessage());
@@ -153,8 +154,7 @@ public class SceneManager {
             controller.setItem(item);
             mainContainer.setCenter(root);
 
-            currentScreen = ITEM_DETAILS_SCREEN; // Add this constant to your class
-            updateHistory(currentScreen);
+            updateHistory(ITEM_DETAILS_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading item details screen: " + e.getMessage());
             e.printStackTrace();
@@ -163,44 +163,38 @@ public class SceneManager {
 
 
     private void updateHistory(String screen) {
-        // don't add if it's the same as the last screen
-        if (screenHistory.isEmpty() || !screenHistory.get(screenHistory.size() - 1).equals(screen)) {
-            screenHistory.add(screen);
-        }
+		if (currentScreen.equals(screen))
+			return;
+		screenHistory.add(currentScreen);
+		currentScreen = screen;
     }
 
     public void goBack() {
-        // Do nothing if there's nowhere to go back
-        if (screenHistory.size() <= 1) {
-            return;
-        }
+		if (screenHistory.isEmpty())
+			return;
 
-        // Remove current screen from history
-        screenHistory.remove(screenHistory.size() - 1);
+		String prev = currentScreen =
+		  screenHistory.remove(screenHistory.size() - 1);
 
-        // Get the previous screen
-        String previousScreen = screenHistory.get(screenHistory.size() - 1);
-
-        // Navigate based on screen name
-        switch (previousScreen) {
-            case WELCOME_SCREEN:
-                loadWelcomePage();
-                break;
-
-            case CATEGORY_SCREEN:
-                goToCategoryScreen();
-                break;
-
-            case ITEM_SCREEN:
-                // Reconstruct the previous item screen state
-                // This would require storing additional state information
-                // For now, fallback to category screen
-                goToCategoryScreen();
-                break;
-
-            default:
-                System.out.println("Unknown screen: " + previousScreen);
-                goHome();
+        switch (prev) {
+		case WELCOME_SCREEN:
+			loadWelcomePage();
+			break;
+		case CATEGORY_SCREEN:
+			goToCategoryScreen();
+			break;
+		case ITEM_SCREEN:
+			goToItemScreen(displayNameSave, tableNameSave);
+			break;
+		case ITEM_DETAILS_SCREEN:
+			// TODO: Reconstruct the previous item screen state.  This would
+			// require storing additional state information.  For now fallback
+			// to category screen.
+			System.err.println("Not implemented");
+			return;
+		default:
+			System.err.println("Unknown screen " + prev);
+			goHome();
         }
     }
 
@@ -209,11 +203,6 @@ public class SceneManager {
         loadWelcomePage();
     }
 
-    public String getCurrentScreen() {
-        return currentScreen;
-    }
-
-    // general method to set any content to the center of the main container
     public void setContent(Parent content) {
         mainContainer.setCenter(content);
     }
