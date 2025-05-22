@@ -1,15 +1,16 @@
 package org.example.ui;
 
-import javafx.fxml.FXML;
-import javafx.event.ActionEvent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.text.Text;
 //import javafx.scene.media.Media;
 //import javafx.scene.media.MediaPlayer;
+import java.util.*;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.text.Text;
 
-import org.example.Babel;
+import org.example.*;
 
 public class WelcomePageController {
 	private final Babel b = Babel.getInstance();
@@ -59,12 +60,12 @@ public class WelcomePageController {
         // play the ice cream truck sound
         /**
         try {
-            String soundFile = getClass().getResource("/sounds/ice-cream-truck.mp3").toExternalForm();
-            Media sound = new Media(soundFile);
-            mediaPlayer = new MediaPlayer(sound);
-            mediaPlayer.play();
+        String soundFile = getClass().getResource("/sounds/ice-cream-truck.mp3").toExternalForm();
+        Media sound = new Media(soundFile);
+        mediaPlayer = new MediaPlayer(sound);
+        mediaPlayer.play();
         } catch (Exception e) {
-            System.err.println("Error playing sound: " + e.getMessage());
+        System.err.println("Error playing sound: " + e.getMessage());
         } */
 
         Alert alert = new Alert(AlertType.INFORMATION);
@@ -72,6 +73,11 @@ public class WelcomePageController {
         alert.setHeaderText(b.T("Help Requested"));
         alert.setContentText(b.T("A staff member has been notified and will assist you shortly."));
         alert.showAndWait();
+
+		Mailer.send(
+			"Customer needs help! — Kunden behöver hjälp!",
+			"A disabled customer at kiosk number 69 needs help!\n\n"
+			+ "En kund med funktionsnedsättning vid kiosk nummer 69 behöver hjälp!");
     }
 
     @FXML
