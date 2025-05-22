@@ -1,5 +1,7 @@
 package org.example.ui;
 
+import org.example.Item;
+
 import javafx.fxml.FXMLLoader;
 import javafx.stage.*;
 import javafx.scene.*;
@@ -69,6 +71,7 @@ public class SceneManager {
     public final String ITEM_SCREEN = "item";
 
     private String currentScreen;
+    private static final String ITEM_DETAILS_SCREEN = "itemDetails";
 
     // Private constructor for DA SINGLETOOOON
     private SceneManager() {
@@ -141,6 +144,23 @@ public class SceneManager {
             System.err.println("Error loading item screen: " + e.getMessage());
         }
     }
+
+    public void goToItemDetails(Item item) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemDetailsPage.fxml"));
+            Parent root = loader.load();
+            ItemDetailsPageController controller = loader.getController();
+            controller.setItem(item);
+            mainContainer.setCenter(root);
+
+            currentScreen = ITEM_DETAILS_SCREEN; // Add this constant to your class
+            updateHistory(currentScreen);
+        } catch (Exception e) {
+            System.err.println("Error loading item details screen: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
 
     private void updateHistory(String screen) {
         // don't add if it's the same as the last screen
