@@ -118,6 +118,17 @@ public class SceneManager {
         }
     }
 
+    public void loadAdminPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AdminMenu.fxml"));
+            Parent root = loader.load();
+            mainContainer.setCenter(root);
+            // updateHistory(ADMIN_SCREEN);
+        } catch (IOException e) {
+            System.err.println("Error loading the screen" + e.getMessage());
+        }
+    }
+
     public void goToCategoryScreen() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CategoryPage.fxml"));

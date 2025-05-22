@@ -11,7 +11,7 @@ INSERT IGNORE INTO bread (
 ) VALUES
   (1, 'Sesame Bun', 'Sesambulle',
    'Soft sesame seed bun', 'Mjuk sesamfröbulle',
-   5.00, 100, NULL, 0);
+   5, 100, NULL, 0);
 
 INSERT IGNORE INTO burger (
   burger_id,
@@ -28,13 +28,13 @@ INSERT IGNORE INTO burger (
 ) VALUES
   (1, 1, 'Classic Burger', 'Klassisk Burgare',
    'Beef patty, lettuce, and tomato', 'Nötkött, sallad, och tomat',
-   50.00, 20, NULL, 0, '/images/burgers/classic_burger.png'),
+   50, 20, NULL, 0, '/images/burgers/classic_burger.png'),
   (2, 1, 'Cheese Burger', 'Ostburgare',
    'Beef and cheddar', 'Nötkött och cheddar',
-   55.00, 15, NULL, 0, '/images/burgers/cheese_burger.png'),
+   55, 15, NULL, 0, '/images/burgers/cheese_burger.png'),
   (3, 1, 'Bacon Burger', 'Baconburgare',
   'Beef, bacon, and BBQ sauce', 'Nötkött, bacon, och BBQ-sås',
-   60.00, 10, NULL, 0, '/images/burgers/bacon_burger.png');
+   60, 10, NULL, 0, '/images/burgers/bacon_burger.png');
 
 INSERT IGNORE INTO fries (
   fries_id,
@@ -50,10 +50,10 @@ INSERT IGNORE INTO fries (
 ) VALUES
   (1, 'Regular Fries', 'Vanliga Pommes',
    'Crispy golden fries', 'Krispiga gyllene pommes',
-   20.00, NULL, 30, 'M', '/images/fries/regular_fries.png'),
+   20, NULL, 30, 'M', '/images/fries/regular_fries.png'),
   (2, 'Large Fries', 'Stora Pommes',
    'Bigger portion', 'Större portion',
-   25.00, NULL, 25, 'L', '/images/fries/large_fries.png');
+   25, NULL, 25, 'L', '/images/fries/large_fries.png');
 
 INSERT IGNORE INTO drink (
   drink_id,
@@ -68,15 +68,15 @@ INSERT IGNORE INTO drink (
   drink_image
 ) VALUES
   (1, 'Coca-Cola',  'Coca-Cola',
-   15.00, NULL, 50,
+   15, NULL, 50,
    'Classic Coke', '330 ml', 'Klassisk Coke',
    '/images/drinks/coca_cola.png'),
   (2, 'Fanta',     'Fanta',
-   14.00, NULL, 40,
+   14, NULL, 40,
    'Orange soda', '330 ml', 'Apelsinsoda',
    '/images/drinks/fanta.png'),
   (3, 'Sprite',     'Sprite',
-   14.00, NULL, 45,
+   14, NULL, 45,
    'Lemon-lime soda', '330 ml', 'Citron-lime soda',
    '/images/drinks/sprite.png');
 
@@ -94,10 +94,10 @@ INSERT IGNORE INTO meal (
 ) VALUES
   (1, 'Happy Meal',  'Lycklig Måltid',
    'Burger, fries, and a drink', 'Burgare, pommes, och en dryck',
-   NULL, 75.00, 15, 1, '/images/meals/happy_meal.png'),
+   NULL, 75, 15, 1, '/images/meals/happy_meal.png'),
   (2, 'Family Meal', 'Familjemåltid',
    '2 burgers, fries, and 2 drinks', '2 burgare, pommes, och 2 drycker',
-   NULL, 140.00, 10, 0, '/images/meals/family_meal.png'),
+   NULL, 140, 10, 0, '/images/meals/family_meal.png'),
   (3, 'Juggernaut Meal', 'Långtradaremåltid',
    '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, and 4 drycker',
    NULL, 69420, 1, 0, '/images/meals/family_meal.png');
@@ -116,10 +116,10 @@ INSERT IGNORE INTO nugget (
 ) VALUES
   (1, 'Chicken Nuggets', 'Kycklingnuggets',
    'Breaded chicken pieces', 'Panerade kycklingbitar',
-   30.00, 40, NULL, '6-pack', '/images/nuggets/chicken_nuggets.png'),
+   30, 40, NULL, '6-pack', '/images/nuggets/chicken_nuggets.png'),
   (2, 'Spicy Nuggets',   'Starka Nuggets',
    'Hot and crispy', 'Starka och krispiga',
-   32.00, 35, NULL, '6-pack', '/images/nuggets/spicy_nuggets.png');
+   32, 35, NULL, '6-pack', '/images/nuggets/spicy_nuggets.png');
 
 INSERT IGNORE INTO sauce (
   sauce_id,
@@ -134,13 +134,13 @@ INSERT IGNORE INTO sauce (
 ) VALUES
   (1, 'BBQ Sauce', 'BBQ-sås',
    'Sweet barbecue sauce', 'Söt barbecuesås',
-   5.00, 100, NULL, '/images/sauce/bbq_sauce.png'),
+   5, 100, NULL, '/images/sauce/bbq_sauce.png'),
   (2, 'Ketchup',   'Ketchup',
    'Tomato ketchup',      'Tomatketchup',
-   4.00, 120, NULL, '/images/sauce/ketchup.png'),
+   4, 120, NULL, '/images/sauce/ketchup.png'),
   (3, 'Mayonnaise','Majonnäs',
    'Creamy mayo',         'Krämig majonnäs',
-   5.00, 110, NULL, '/images/sauce/mayo.png');
+   5, 110, NULL, '/images/sauce/mayo.png');
 
 INSERT IGNORE INTO translations (
   en_name,

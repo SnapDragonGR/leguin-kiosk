@@ -16,6 +16,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import org.example.*;
+
 public class CheckoutCartController {
     @FXML
     private VBox vboxItems;
@@ -40,7 +42,6 @@ public class CheckoutCartController {
     @FXML
     private Button back;
 
-    private cart cart;
     private BorderPane root;
     private Parent previousView;
 
@@ -57,14 +58,9 @@ public class CheckoutCartController {
         checkout.setOnAction(e -> handleCheckout());
     }
 
-    public void setCart(cart cart) {
-        this.cart = cart;
-        loadItemsFromCart();
-    }
-
     public void loadItemsFromCart() {
         vboxItems.getChildren().clear();
-        List<Item> items = cart.getItems();
+        List<Item> items = Cart.getInstance().getItems();
 
         for (Item item : items) {
             HBox row = new HBox(10);
@@ -74,7 +70,7 @@ public class CheckoutCartController {
             nameButton.setMouseTransparent(true);
 
             Button removeBtn = new Button("−");
-            Button quantityBtn = new Button(String.valueOf(item.getCount()));
+            Button quantityBtn = new Button(String.valueOf(item.count));
             quantityBtn.setMouseTransparent(true);
 
             Button addBtn = new Button("+");
@@ -87,12 +83,7 @@ public class CheckoutCartController {
     private void handleCheckout() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutPage.fxml"));
-            Parent checkoutView = loader.load();
-
-            CheckoutController controller = loader.getController();
-            controller.setCart(this.cart);
-
-            root.setCenter(checkoutView);
+            root.setCenter(loader.load());
         } catch (Exception e) {
             e.printStackTrace();
             Alert alert = new Alert(Alert.AlertType.ERROR);

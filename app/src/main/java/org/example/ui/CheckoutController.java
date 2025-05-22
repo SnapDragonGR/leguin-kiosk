@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-import org.babel.*;
+import org.example.*;
 
 public class CheckoutController {
 	@FXML private Label totalLabel, orderLabel, timeLabel, thanksLabel;

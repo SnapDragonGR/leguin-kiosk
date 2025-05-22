@@ -19,6 +19,7 @@ import org.example.ui.SceneManager;
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
+
 		SceneManager.getInstance().setMainStage(primaryStage);
 		Babel b = Babel.getInstance();
 
@@ -27,7 +28,10 @@ public class App extends Application {
 		primaryStage.setHeight(1080);
 		primaryStage.show();
 
-		SceneManager.getInstance().loadWelcomePage();
+		if (false)
+			SceneManager.getInstance().loadAdminPage();
+		else
+			SceneManager.getInstance().loadWelcomePage();
     }
 
     public static void main(String[] args) {
