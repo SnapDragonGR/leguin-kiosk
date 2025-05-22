@@ -29,6 +29,10 @@ public class Cart {
 		return this.items;
 	}
 
+	public int getTotal() {
+		return items.stream().mapToInt(x -> x.price * x.count).sum();
+	}
+
 	public void clear() {
 		this.items.clear();
 	}
