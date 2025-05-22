@@ -86,7 +86,7 @@ public class CheckoutCartController {
 
     private void handleCheckout() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Checkout.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutPage.fxml"));
             Parent checkoutView = loader.load();
 
             CheckoutController controller = loader.getController();
