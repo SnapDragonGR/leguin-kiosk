@@ -1,223 +1,142 @@
 package org.example.ui;
 
+import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.VBox;
+import org.example.Babel;
+import org.example.DatabaseManager;
+import org.example.Item;
+
+import java.io.InputStream;
 import java.util.List;
 
-import javafx.animation.*;
-import javafx.collections.*;
-import javafx.fxml.*;
-import javafx.geometry.*;
-import javafx.scene.control.*;
-import javafx.scene.image.*;
-import javafx.scene.layout.*;
-import javafx.util.Duration;
-
-import org.example.*;
-
 public class ItemPageController {
-    @FXML private BorderPane mainContainer;
-    @FXML private Label titleLabel;
-    @FXML private TextField searchField;
-    @FXML private FlowPane itemPane;
-    @FXML private Button backButton;
-    @FXML private Button homeButton;
-
+    private final Babel b = Babel.getInstance();
+    private List<Item> items;
     private String tableName;
-    private String displayName;
-	private final Babel b = Babel.getInstance();
-    private final DatabaseManager db = new DatabaseManager();
-    private final ObservableList<VBox> allItems = FXCollections.observableArrayList();
+
+    @FXML
+    private FlowPane itemPane;
+    @FXML
+    private Label titleLabel;
+    @FXML
+    private TextField searchField;
+    @FXML
+    private Button backButton, homeButton;
 
     @FXML
     public void initialize() {
-        setupSearchListener();
-		updateTexts();
+        updateText();
+        setupSearch();
     }
 
-    public void setupScreen(String displayName, String tableName) {
-        this.displayName = displayName;
-        this.tableName = tableName;
-        titleLabel.setText(b.T(displayName + " Menu"));
-        loadItems();
-    }
-
-    private void updateTexts() {
-        searchField.setPromptText(b.T("Search"));
+    private void updateText() {
         backButton.setText(b.T("Back"));
         homeButton.setText(b.T("Home"));
+        searchField.setPromptText(b.T("Search"));
     }
 
-    private void setupSearchListener() {
-        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
-            itemPane.getChildren().setAll(
-                allItems.stream()
-                    .filter(card -> {
-                        Label nameLabel = (Label)card.getChildren().get(0);
-                    return nameLabel
-						.getText()
-						.toLowerCase()
-                        .contains(newVal.toLowerCase());
-                    })
-                    .toList()
-            );
-        });
+    public void setupScreen(String title, String table) {
+        this.tableName = table;
+        titleLabel.setText(b.T(title));
+        
+        DatabaseManager db = new DatabaseManager();
+        items = db.loadObjects(table);
+        displayItems(items);
     }
 
-    private void loadItems() {
-        try {
-            List<Item> items = db.loadObjects(tableName);
-            for (Item item : items) {
-                VBox card = createItemCard(item);
-                allItems.add(card);
+    private void setupSearch() {
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (items != null) {
+                List<Item> filtered = items.stream()
+                    .filter(item -> item.getName().toLowerCase()
+                        .contains(newValue.toLowerCase()))
+                    .toList();
+                displayItems(filtered);
             }
-            itemPane.getChildren().addAll(allItems);
-        } catch (Exception e) {
-            System.out.println("Error loading items: " + e.getMessage());
-        }
+        });
     }
 
     private VBox createItemCard(Item item) {
-        VBox card = new VBox(5);
+        VBox card = new VBox(15);
         card.setAlignment(Pos.CENTER);
         card.setStyle(
-            "-fx-background-color: white; " +
-            "-fx-padding: 10; " +
-            "-fx-border-color: #ddd; " +
-            "-fx-border-radius: 5; " +
-            "-fx-background-radius: 5;"
+            "-fx-cursor: hand;" +
+            "-fx-background-color: #f0f0f0;" +
+            "-fx-background-radius: 15;" +
+            "-fx-padding: 20;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
+            "-fx-min-width: 250;" +
+            "-fx-min-height: 300;"
         );
+
+        ImageView imageView = new ImageView();
+        imageView.setFitWidth(200);
+        imageView.setFitHeight(200);
+        loadItemImage(item.getEnglishName(), imageView);
 
         Label nameLabel = new Label(item.getName());
-        nameLabel.setStyle("-fx-font-size: 16px;");
+        nameLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #333333;");
+        nameLabel.setWrapText(true);
+        nameLabel.setAlignment(Pos.CENTER);
 
         Label priceLabel = new Label(b.T("%,d kr", item.price));
-        priceLabel.setStyle("-fx-font-size: 14px;");
+        priceLabel.setStyle("-fx-font-size: 20px; -fx-text-fill: #2196F3;");
 
-        tryLoadItemImage(item.getEnglishName(), nameLabel);
-        card.getChildren().addAll(nameLabel, priceLabel);
-        card.setOnMouseClicked(e -> showItemDetails(item));
+        card.getChildren().addAll(imageView, nameLabel, priceLabel);
 
-        return card;
-    }
-
-    private void tryLoadItemImage(String itemName, Label nameLabel) {
-        try {
-            Image img = new Image(
-				getClass().getResourceAsStream("/images/" + itemName + ".png"));
-            if (!img.isError()) {
-                ImageView itemView = new ImageView(img);
-                itemView.setFitHeight(80);
-                itemView.setPreserveRatio(true);
-                nameLabel.setGraphic(itemView);
-            }
-        } catch (Exception e) {
-            System.out.println("Image not found for: " + itemName);
-        }
-    }
-
-    private void displaySearchResults(List<String> searchResults) {
-        itemPane.getChildren().clear();
-        for (String itemName : searchResults) {
-            VBox card = createSearchResultCard(itemName);
-            itemPane.getChildren().add(card);
-        }
-    }
-
-    private VBox createSearchResultCard(String itemName) {
-        VBox card = new VBox(5);
-        card.setAlignment(Pos.CENTER);
-        card.setStyle(
-            "-fx-background-color: white; " +
-            "-fx-padding: 10; " +
-            "-fx-border-color: #ddd; " +
-            "-fx-border-radius: 5; " +
-            "-fx-background-radius: 5;"
+        // hover effects
+        card.setOnMouseEntered(e -> 
+            card.setStyle(card.getStyle() +
+                "-fx-background-color: #f8f8f8;" +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
+            )
+        );
+        
+        card.setOnMouseExited(e -> 
+            card.setStyle(card.getStyle()
+                .replace("-fx-background-color: #f8f8f8;", "-fx-background-color: #f0f0f0;")
+                .replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")
+            )
         );
 
-        Label nameLabel = new Label(itemName);
-        nameLabel.setStyle("-fx-font-size: 16px;");
-
-        Label categoryLabel = new Label("Category: " + displayName);
-        categoryLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: gray;");
-
-        card.getChildren().addAll(nameLabel, categoryLabel);
-        card.setOnMouseClicked(e -> {
-            try {
-                Item item = findItemByName(itemName);
-                if (item != null) {
-                    showItemDetails(item);
-                }
-            } catch (Exception ex) {
-                System.out.println("Error loading item: " + ex.getMessage());
-            }
-        });
-
+        card.setOnMouseClicked(e -> showItemDetails(item));
         return card;
     }
 
-    private Item findItemByName(String itemName) {
+    private void loadItemImage(String itemName, ImageView imageView) {
+        String imagePath = "/images/" + itemName.toLowerCase() + ".png";
         try {
-            return db.loadObjects(tableName).stream()
-                .filter(item -> item.getName().equalsIgnoreCase(itemName.trim()))
-                .findFirst()
-                .orElse(null);
+            InputStream is = getClass().getResourceAsStream(imagePath);
+            if (is == null) {
+                imagePath = "/images/placeholder.png";
+                is = getClass().getResourceAsStream(imagePath);
+                if (is == null) {
+                    System.err.println("Could not load image: " + imagePath);
+                    return;
+                }
+            }
+            imageView.setImage(new Image(is));
         } catch (Exception e) {
-            return null;
+            System.err.println("Error loading image: " + imagePath);
+        }
+    }
+
+    private void displayItems(List<Item> itemsToDisplay) {
+        itemPane.getChildren().clear();
+        for (Item item : itemsToDisplay) {
+            itemPane.getChildren().add(createItemCard(item));
         }
     }
 
     private void showItemDetails(Item item) {
-        VBox details = new VBox(20);
-        details.setPadding(new Insets(20));
-        details.setAlignment(Pos.TOP_CENTER);
-
-		Label title = new Label(b.T("Details for ‘%s’", item.getName()));
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
-
-        Label priceLabel = new Label(b.T("Price: %,d kr", item.price));
-        Label dietLabel = new Label(b.T("Dietary Restrictions: %s", item.dietRestriction));
-        Label stockLabel = new Label(b.T("Stock: %,d", item.stock));
-        Label descLabel = new Label(b.T("Description: %s", item.getDescription()));
-
-        priceLabel.setStyle("-fx-font-size: 18px;");
-        dietLabel.setStyle("-fx-font-size: 18px;");
-        stockLabel.setStyle("-fx-font-size: 18px;");
-        descLabel.setStyle("-fx-font-size: 18px;");
-
-        descLabel.setMaxWidth(400);
-        descLabel.setWrapText(true);
-
-        Button addToCartBtn = new Button(b.T("Add to cart"));
-		Label itemAdded = new Label();
-
-        addToCartBtn.setOnAction(e -> {
-			Cart.getInstance().addItem(item);
-			itemAdded.setText(b.T("%s added to cart!", item.getName()));
-			itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px");
-
-			PauseTransition pause = new PauseTransition(Duration.seconds(1));
-			pause.setOnFinished(e1 -> itemAdded.setText(""));
-			pause.play();
-		});
-
-        tryLoadItemImage(item.getName(), title);
-        tryLoadCartImage(addToCartBtn);
-
-        details.getChildren().addAll(title, priceLabel, dietLabel,
-            stockLabel, descLabel, addToCartBtn, itemAdded);
-
-        SceneManager.getInstance().setContent(details);
-    }
-
-    private void tryLoadCartImage(Button button) {
-        try {
-            Image img = new Image(getClass().getResourceAsStream("/images/Bag.png"));
-            ImageView imgView = new ImageView(img);
-            imgView.setFitHeight(80);
-            imgView.setPreserveRatio(true);
-            button.setGraphic(imgView);
-        } catch (Exception e) {
-            System.out.println("Cart icon not found");
-        }
+        SceneManager.getInstance().goToItemDetails(item);
     }
 
     @FXML
