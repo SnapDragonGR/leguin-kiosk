@@ -1,6 +1,7 @@
 package org.example.ui;
 
 import java.util.List;
+import java.io.InputStream;
 
 import javafx.animation.*;
 import javafx.collections.*;
@@ -10,6 +11,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;
 import javafx.util.Duration;
+
 
 import org.example.*;
 
@@ -76,43 +78,68 @@ public class ItemPageController {
     }
 
     private VBox createItemCard(Item item) {
-        VBox card = new VBox(5);
+        VBox card = new VBox(15);
         card.setAlignment(Pos.CENTER);
         card.setStyle(
-            "-fx-background-color: white; " +
-            "-fx-padding: 10; " +
-            "-fx-border-color: #ddd; " +
-            "-fx-border-radius: 5; " +
-            "-fx-background-radius: 5;"
+            "-fx-cursor: hand;" +
+                "-fx-background-color: #f0f0f0;" +
+                "-fx-background-radius: 15;" +
+                "-fx-padding: 20;" +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
+                "-fx-min-width: 250;" +
+                "-fx-min-height: 300;"
         );
 
+        ImageView imageView = new ImageView();
+        imageView.setFitWidth(200);
+        imageView.setFitHeight(200);
+        tryLoadItemImage(item.getEnglishName(), imageView);
+
         Label nameLabel = new Label(item.getName());
-        nameLabel.setStyle("-fx-font-size: 16px;");
+        nameLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #333333;");
+        nameLabel.setWrapText(true);
+        nameLabel.setAlignment(Pos.CENTER);
 
         Label priceLabel = new Label(b.T("%,d kr", item.price));
-        priceLabel.setStyle("-fx-font-size: 14px;");
+        priceLabel.setStyle("-fx-font-size: 20px; -fx-text-fill: #2196F3;");
 
-        tryLoadItemImage(item.getEnglishName(), nameLabel);
-        card.getChildren().addAll(nameLabel, priceLabel);
+        card.getChildren().addAll(imageView, nameLabel, priceLabel);
+
+        // hover effects
+        card.setOnMouseEntered(e ->
+            card.setStyle(card.getStyle() +
+                "-fx-background-color: #f8f8f8;" +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
+            )
+        );
+
+        card.setOnMouseExited(e ->
+            card.setStyle(card.getStyle()
+                .replace("-fx-background-color: #f8f8f8;", "-fx-background-color: #f0f0f0;")
+                .replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")
+            )
+        );
+
         card.setOnMouseClicked(e -> showItemDetails(item));
-
         return card;
     }
 
-    private void tryLoadItemImage(String itemName, Label nameLabel) {
-        try {
-            Image img = new Image(
-				getClass().getResourceAsStream("/images/" + itemName + ".png"));
-            if (!img.isError()) {
-                ImageView itemView = new ImageView(img);
-                itemView.setFitHeight(80);
-                itemView.setPreserveRatio(true);
-                nameLabel.setGraphic(itemView);
+
+    private void tryLoadItemImage(String itemName, ImageView imageView) {
+        String imagePath = "/images/" + itemName.toLowerCase() + ".png";
+        InputStream is = getClass().getResourceAsStream(imagePath);
+        if (is == null) {
+            imagePath = "/images/placeholder.png";
+            is = getClass().getResourceAsStream(imagePath);
+            if (is == null) {
+                System.err.println("Could not load image: " + imagePath);
+                return;
             }
-        } catch (Exception e) {
-            System.out.println("Image not found for: " + itemName);
         }
+        imageView.setImage(new Image(is));
+        imageView.setPreserveRatio(true);
     }
+
 
     private void displaySearchResults(List<String> searchResults) {
         itemPane.getChildren().clear();
@@ -166,47 +193,55 @@ public class ItemPageController {
     }
 
     private void showItemDetails(Item item) {
-        VBox details = new VBox(20);
-        details.setPadding(new Insets(20));
-        details.setAlignment(Pos.TOP_CENTER);
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle(b.T("Item Details"));
 
-		Label title = new Label(b.T("Details for ‘%s’", item.getName()));
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        DialogPane dialogPane = dialog.getDialogPane();
+        dialogPane.setStyle(
+            "-fx-background-color: white;" +
+                "-fx-padding: 20;" +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);"
+        );
 
-        Label priceLabel = new Label(b.T("Price: %,d kr", item.price));
-        Label dietLabel = new Label(b.T("Dietary Restrictions: %s", item.dietRestriction));
-        Label stockLabel = new Label(b.T("Stock: %,d", item.stock));
-        Label descLabel = new Label(b.T("Description: %s", item.getDescription()));
+        VBox content = new VBox(20);
+        content.setAlignment(Pos.CENTER);
 
-        priceLabel.setStyle("-fx-font-size: 18px;");
-        dietLabel.setStyle("-fx-font-size: 18px;");
-        stockLabel.setStyle("-fx-font-size: 18px;");
-        descLabel.setStyle("-fx-font-size: 18px;");
+        ImageView imageView = new ImageView();
+        imageView.setFitWidth(300);
+        imageView.setFitHeight(300);
+        tryLoadItemImage(item.getEnglishName(), imageView);
 
-        descLabel.setMaxWidth(400);
-        descLabel.setWrapText(true);
+        Label nameLabel = new Label(item.getName());
+        nameLabel.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
-        Button addToCartBtn = new Button(b.T("Add to cart"));
-		Label itemAdded = new Label();
+        Label priceLabel = new Label(b.T("%,d kr", item.price));
+        priceLabel.setStyle("-fx-font-size: 24px; -fx-text-fill: #2196F3;");
 
-        addToCartBtn.setOnAction(e -> {
-			Cart.getInstance().addItem(item);
-			itemAdded.setText(b.T("%s added to cart!", item.getName()));
-			itemAdded.setStyle("-fx-text-fill: green; -fx-font-size: 14px");
+        content.getChildren().addAll(imageView, nameLabel, priceLabel);
 
-			PauseTransition pause = new PauseTransition(Duration.seconds(1));
-			pause.setOnFinished(e1 -> itemAdded.setText(""));
-			pause.play();
-		});
+        if (item.getDescription() != null && !item.getDescription().isEmpty()) {
+            Label descLabel = new Label(b.T(item.getDescription()));
+            descLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #666666;");
+            descLabel.setWrapText(true);
+            content.getChildren().add(descLabel);
+        }
 
-        tryLoadItemImage(item.getName(), title);
-        tryLoadCartImage(addToCartBtn);
+        dialogPane.setContent(content);
 
-        details.getChildren().addAll(title, priceLabel, dietLabel,
-            stockLabel, descLabel, addToCartBtn, itemAdded);
+        dialogPane.getButtonTypes().addAll(ButtonType.CLOSE);
+        Button closeButton = (Button) dialogPane.lookupButton(ButtonType.CLOSE);
+        closeButton.setStyle(
+            "-fx-background-color: #2196F3;" +
+                "-fx-text-fill: white;" +
+                "-fx-font-size: 16px;" +
+                "-fx-padding: 10 20;" +
+                "-fx-background-radius: 5;"
+        );
+        closeButton.setText(b.T("Close"));
 
-        SceneManager.getInstance().setContent(details);
+        dialog.showAndWait();
     }
+
 
     private void tryLoadCartImage(Button button) {
         try {
