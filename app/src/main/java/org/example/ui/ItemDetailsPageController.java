@@ -30,8 +30,22 @@ public class ItemDetailsPageController {
   private void updateText() {
     backButton.setText(b.T("Back"));
     homeButton.setText(b.T("Home"));
-    addToCartButton.setText(b.T("Add to Cart"));
+    addToCartButton.setText(
+        addToCartButton.getText().equals(b.T("Added to Cart!"))
+            ? b.T("Added to Cart!")
+            : b.T("Add to Cart")
+    );
+
   }
+
+  private void setAddedToCartState() {
+    addToCartButton.setStyle(
+        addToCartButton.getStyle() +
+            "-fx-background-color: #388E3C;"
+    );
+    addToCartButton.setText(b.T("Added to Cart!"));
+  }
+
 
   public void setItem(Item item) {
     this.currentItem = item;
@@ -47,15 +61,18 @@ public class ItemDetailsPageController {
 
     loadItemImage(item.getEnglishName());
 
+    addToCartButton.setStyle(
+        "-fx-font-size: 24px; -fx-padding: 15 30; " +
+            "-fx-background-color: #4CAF50; -fx-text-fill: white; " +
+            "-fx-background-radius: 15;"
+    );
+    addToCartButton.setText(b.T("Add to Cart"));
+
     addToCartButton.setOnAction(e -> {
       Cart.getInstance().addItem(item);
-      // Optional: Add visual feedback
-      addToCartButton.setStyle(
-          addToCartButton.getStyle() +
-              "-fx-background-color: #388E3C;"
-      );
-      addToCartButton.setText(b.T("Added to Cart!"));
+      setAddedToCartState();
     });
+
   }
 
   private void loadItemImage(String itemName) {
