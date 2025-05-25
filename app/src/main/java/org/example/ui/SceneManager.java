@@ -1,5 +1,6 @@
 package org.example.ui;
 
+import org.example.ui.CheckoutCartController;
 import org.example.Item;
 
 import javafx.fxml.FXMLLoader;
@@ -168,6 +169,21 @@ public class SceneManager {
             updateHistory(ITEM_DETAILS_SCREEN);
         } catch (Exception e) {
             System.err.println("Error loading item details screen: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    public void goToCheckoutCart() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutCart.fxml"));
+            Parent root = loader.load();
+
+            CheckoutCartController c = loader.getController();
+            c.setRootAndPreviousView(mainContainer, (Parent) mainContainer.getCenter());
+            c.loadItemsFromCart();
+            mainContainer.setCenter(root);
+        } catch (Exception e) {
+            System.err.println("Error loading checkout cart screen: " + e.getMessage());
             e.printStackTrace();
         }
     }

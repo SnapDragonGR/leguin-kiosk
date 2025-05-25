@@ -5,6 +5,7 @@ import java.util.*;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -21,7 +22,7 @@ public class CategoryPageController {
 	private final Babel b = Babel.getInstance();
 
 	@FXML
-	private Button backButton, homeButton;
+	private Button backButton, homeButton, cartButton;
 
 	@FXML
 	private Text titleText;
@@ -35,6 +36,12 @@ public class CategoryPageController {
 		updateText();
 	}
 
+	@FXML
+	public void handleCheckout() {
+		SceneManager.getInstance().goToCheckoutCart();
+	}
+
+	@FXML
 	public void handleHome() {
 		SceneManager.getInstance().goHome();
 	}
@@ -48,6 +55,7 @@ public class CategoryPageController {
 		backButton.setText(b.T("Back"));
 		homeButton.setText(b.T("Home"));
 		titleText.setText(b.T("Menu Categories"));
+		cartButton.setText(b.T("View Cart"));
 	}
 
 	private void loadCategories() {

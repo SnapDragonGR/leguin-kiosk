@@ -26,7 +26,7 @@ public class ItemPageController {
     @FXML
     private TextField searchField;
     @FXML
-    private Button backButton, homeButton;
+    private Button backButton, homeButton, cartButton;
 
     @FXML
     public void initialize() {
@@ -38,6 +38,7 @@ public class ItemPageController {
         backButton.setText(b.T("Back"));
         homeButton.setText(b.T("Home"));
         searchField.setPromptText(b.T("Search"));
+        cartButton.setText(b.T("View Cart"));
     }
 
     public void setupScreen(String title, String table) {
@@ -135,6 +136,11 @@ public class ItemPageController {
 
     private void showItemDetails(Item item) {
         SceneManager.getInstance().goToItemDetails(item);
+    }
+
+    @FXML
+    public void handleCheckout() {
+        SceneManager.getInstance().goToCheckoutCart();
     }
 
     @FXML
