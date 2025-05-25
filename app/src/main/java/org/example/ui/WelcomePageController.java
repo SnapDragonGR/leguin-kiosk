@@ -13,36 +13,22 @@ import org.example.*;
 import static org.example.Babel.$;
 
 public class WelcomePageController {
-    @FXML
-    private Button dineInButton;
-
-    @FXML
-    private Button takeOutButton;
-
-    @FXML
-    private Button languageSwitchButton;
-
-    @FXML
-    private Button helpButton;
-
-    @FXML
-    private Text welcomeText;
-
-    @FXML
-    private Text copyrightText;
+	@FXML private Text copyrightText, sloganText, welcomeText;
+    @FXML private Button dineInButton, helpButton, languageSwitchButton,
+		takeOutButton;
 
     @FXML
     public void initialize() {
         this.updateTexts();
     }
 
-    // Makes it easier to update all texts when language's switched
     public void updateTexts() {
-        welcomeText.setText($("Welcome to Le Guin’s Burgers!"));
 		languageSwitchButton.setText(Babel.language().other().toString());
+		sloganText.setText($("We don’t compete, we complete!"));
+        copyrightText.setText($("© 2025 Le Guin’s Burgers. All rights reserved."));
         dineInButton.setText($("Dine In"));
         takeOutButton.setText($("Takeout"));
-        copyrightText.setText($("© 2025 Le Guin’s Burgers. All rights reserved."));
+        welcomeText.setText($("Welcome to Le Guin’s Burgers!"));
     }
 
     @FXML

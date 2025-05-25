@@ -1,59 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-<?import javafx.geometry.Insets?>
 
+<VBox
+	alignment="CENTER"
+	spacing="20.0"
+	style="-fx-background-color: #E5E5E5;"
+	xmlns="http://javafx.com/javafx/17.0.12"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="org.example.ui.WelcomePageController"
+>
+	<padding>
+		<Insets top="20" right="40" bottom="20" left="40" />
+	</padding>
 
-<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #E5E5E5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.WelcomePageController">
-    <padding>
-        <Insets top="20" right="40" bottom="20" left="40" />
-    </padding>
+	<!-- Header Section -->
+	<VBox alignment="CENTER" VBox.vgrow="ALWAYS" minHeight="100">
+		<Text
+			fx:id="welcomeText"
+			style="-fx-font-size: 60px;
+				   -fx-fill: #333333;
+				   -fx-text-alignment: center;"
+		/>
+		<Text
+			fx:id="sloganText"
+			style="-fx-fill: #828282;
+				   -fx-font-size: 28px;
+				   -fx-font-style: italic;
+				   -fx-text-alignment: center;"
+		/>
+	</VBox>
 
-    <!-- Header Section -->
-    <VBox alignment="CENTER" VBox.vgrow="ALWAYS" minHeight="100">
-        <Text fx:id="welcomeText" style="-fx-font-size: 60px; -fx-fill: #333333; -fx-text-alignment: center;" text="" />
-    </VBox>
+	<!-- Logo -->
+	<ImageView
+		fx:id="leguinLogo"
+		fitHeight="400"
+		fitWidth="400"
+		preserveRatio="true"
+	>
+		<Image url="@/images/leguinLogo.png"/>
+	</ImageView>
 
-    <!-- logo -->
-    <ImageView fx:id="leguinLogo" fitHeight="400" fitWidth="400" preserveRatio="true">
-               <Image url="@/images/leguinLogo.png"/>
-    </ImageView>
+	<!-- Button section -->
+	<HBox alignment="CENTER" spacing="80.0" VBox.vgrow="ALWAYS">
+		<Button
+			fx:id="dineInButton"
+			onAction="#handleDineInTakeout"
+			style="-fx-font-size: 50px;
+				   -fx-padding: 40 60;
+				   -fx-background-color: #4CAF50;
+				   -fx-text-fill: white;
+				   -fx-background-radius: 15;"
+		>
+			<graphic>
+				<ImageView fitHeight="80" fitWidth="80">
+					<Image url="@/images/KnifeNFork.png" />
+				</ImageView>
+			</graphic>
+		</Button>
 
-    <!-- Buttons Section -->
-    <HBox alignment="CENTER" spacing="80.0" VBox.vgrow="ALWAYS">
-        <Button fx:id="dineInButton" onAction="#handleDineInTakeout" style="-fx-font-size: 50px; -fx-padding: 40 60; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;" text="">
-            <graphic>
-                <ImageView fitHeight="80" fitWidth="80">
-                    <Image url="@/images/KnifeNFork.png" />
-                </ImageView>
-            </graphic>
-        </Button>
+		<Button
+			fx:id="takeOutButton"
+			onAction="#handleDineInTakeout"
+			style="-fx-font-size: 50px;
+				   -fx-padding: 40 60;
+				   -fx-background-color: #2196F3;
+				   -fx-text-fill: white;
+				   -fx-background-radius: 15;"
+		>
+			<graphic>
+				<ImageView fitHeight="80" fitWidth="80">
+					<Image url="@/images/Bag.png" />
+				</ImageView>
+			</graphic>
+		</Button>
+	</HBox>
 
-        <Button fx:id="takeOutButton" onAction="#handleDineInTakeout" style="-fx-font-size: 50px; -fx-padding: 40 60; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15" text="">
-            <graphic>
-                <ImageView fitHeight="80" fitWidth="80">
-                    <Image url="@/images/Bag.png" />
-                </ImageView>
-            </graphic>
-        </Button>
-    </HBox>
+	<!-- Combined lang switch + handicap panel-->
+	<HBox alignment="CENTER" spacing="80.0">
+		<Button
+			fx:id="helpButton"
+			onAction="#handleRequestHelp"
+			style="-fx-font-size: 30px;
+				   -fx-padding: 15 30;
+				   -fx-background-color: #FF9800;
+				   -fx-text-fill: white;
+				   -fx-background-radius: 15;"
+		>
+			<graphic>
+				<ImageView fitHeight="40" fitWidth="40">
+					<Image url="@/images/Help.png" />
+				</ImageView>
+			</graphic>
+		</Button>
 
-    <!-- combined lang switch + handicap panel-->
-    <HBox alignment="CENTER" spacing="80.0">
-        <Button fx:id="helpButton" onAction="#handleRequestHelp" style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 15" text="">
-            <graphic>
-                <ImageView fitHeight="40" fitWidth="40">
-                    <Image url="@/images/Help.png"/>
-                </ImageView>
-            </graphic>
-        </Button>
+		<Button
+			fx:id="languageSwitchButton"
+			onAction="#handleLanguageSwitch"
+			style="-fx-font-size: 30px;
+				   -fx-padding: 15 30;
+				   -fx-background-color: #FF9800;
+				   -fx-text-fill: white;
+				   -fx-background-radius: 15;"
+		/>
+	</HBox>
 
-        <Button fx:id="languageSwitchButton" onAction="#handleLanguageSwitch" style="-fx-font-size: 30px; -fx-padding: 15 30; -fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 15" text="" />
-    </HBox>
-
-    <!-- copyright -->
-    <Text fx:id="copyrightText" style="-fx-font-size: 16px; -fx-fill: #777777;" text="" />
+	<!-- Copyright -->
+	<Text
+		fx:id="copyrightText"
+		style="-fx-font-size: 16px; -fx-fill: #777777;"
+	/>
 </VBox>
