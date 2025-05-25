@@ -5,6 +5,7 @@ import java.util.*;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -33,11 +34,14 @@ public class CategoryPageController {
 	public void initialize() {
 		loadCategories();
 		updateText();
-		cartButton.setOnAction(event -> {
-			SceneManager.getInstance().goToCheckoutCart();
-		});
 	}
 
+	@FXML
+	public void handleCheckout() {
+		SceneManager.getInstance().goToCheckoutCart();
+	}
+
+	@FXML
 	public void handleHome() {
 		SceneManager.getInstance().goHome();
 	}
