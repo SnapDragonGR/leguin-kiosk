@@ -10,8 +10,21 @@ public class Babel {
 	private static final Locale svLoc = Locale.of("sv", "SE");
 
 	public enum Language {
-		EN,
-		SV,
+		EN, SV;
+
+		public Language other() {
+			return switch (this) {
+				case EN -> SV;
+				case SV -> EN;
+			};
+		}
+
+		public String toString() {
+			return switch (this) {
+				case EN -> "English";
+				case SV -> "Svenska";
+			};
+		}
 	}
 
 	private Babel() {}
@@ -34,7 +47,7 @@ public class Babel {
 	}
 
 	public static void toggle() {
-		lang = lang == Language.EN ? Language.SV : Language.EN;
+		lang = lang.other();
 	}
 
 	public static String $(String fmt, Object... args) {

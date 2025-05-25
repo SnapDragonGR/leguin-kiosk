@@ -38,9 +38,8 @@ public class WelcomePageController {
 
     // Makes it easier to update all texts when language's switched
     public void updateTexts() {
-		languageSwitchButton.setText(Babel.language() == Babel.Language.EN
-			? "Svenska" : "English");
         welcomeText.setText($("Welcome to Le Guin’s Burgers!"));
+		languageSwitchButton.setText(Babel.language().other().toString());
         dineInButton.setText($("Dine In"));
         takeOutButton.setText($("Takeout"));
         copyrightText.setText($("© 2025 Le Guin’s Burgers. All rights reserved."));
