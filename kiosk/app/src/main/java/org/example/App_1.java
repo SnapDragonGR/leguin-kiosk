@@ -7,11 +7,14 @@ import javafx.scene.Scene;
 
 
 import javafx.stage.Stage;
+
+import java.util.Objects;
+
 public class App_1 extends Application {
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/main_menu.fxml"));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/adminLogin.fxml")));
         stage.setScene(new Scene(root));
-        stage.setTitle("Main Menu");
+        stage.setTitle("Login");
         stage.show();
     }
 
