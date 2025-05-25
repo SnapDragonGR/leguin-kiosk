@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.media.*;
 import javafx.scene.text.Text;
 
 import org.example.*;
@@ -52,6 +53,15 @@ public class WelcomePageController {
 
     @FXML
     private void handleRequestHelp(ActionEvent event) {
+		try {
+			String uri = getClass()
+				.getResource("/audio/hemglassbilen.wav")
+				.toExternalForm();
+			new AudioClip(uri).play();
+		} catch (Exception e) {
+			System.err.println("Error playing audio: " + e.getMessage());
+		}
+
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle($("Help Requested"));
         alert.setHeaderText($("Help Requested"));
