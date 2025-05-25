@@ -178,7 +178,7 @@ INSERT IGNORE INTO translations (
   ('Description: %s', 'Beskrivning: %s'),
   ('Add to Cart', 'Lägg i kundvagnen'),
   ('Added to Cart!', 'Tallagd i kundvagnen!'),
-  ('We don’t compete, we complete!', 'Vi tävlar ej, vi fullföljer'),
+  ('We don’t compete, we complete!', 'Vi tävlar ej, vi fullföljer!'),
   ('A staff member has been notified and will assist you shortly.',
    'En medarbetare har blivit informerad och kommer att hjälpa dig inom kort.'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
