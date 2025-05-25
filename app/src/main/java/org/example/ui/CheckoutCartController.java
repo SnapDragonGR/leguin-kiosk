@@ -1,4 +1,4 @@
-package org.example;
+package org.example.ui;
 
 import java.util.List;
 import java.util.Random;
@@ -17,6 +17,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import org.example.*;
+import org.example.CheckoutController;
 
 public class CheckoutCartController {
     @FXML
@@ -83,7 +84,16 @@ public class CheckoutCartController {
     private void handleCheckout() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutPage.fxml"));
-            root.setCenter(loader.load());
+            Parent checkoutView = loader.load();
+
+            CheckoutController cC = loader.getController();
+            cC.setCart();
+
+            if (root != null) {
+                root.setCenter(checkoutView);
+            }
+
+
         } catch (Exception e) {
             e.printStackTrace();
             Alert alert = new Alert(Alert.AlertType.ERROR);

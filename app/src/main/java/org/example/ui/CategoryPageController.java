@@ -21,7 +21,7 @@ public class CategoryPageController {
 	private final Babel b = Babel.getInstance();
 
 	@FXML
-	private Button backButton, homeButton;
+	private Button backButton, homeButton, cartButton;
 
 	@FXML
 	private Text titleText;
@@ -33,6 +33,9 @@ public class CategoryPageController {
 	public void initialize() {
 		loadCategories();
 		updateText();
+		cartButton.setOnAction(event -> {
+			SceneManager.getInstance().goToCheckoutCart();
+		});
 	}
 
 	public void handleHome() {
