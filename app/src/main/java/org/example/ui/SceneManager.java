@@ -1,15 +1,14 @@
 package org.example.ui;
 
-import org.example.ui.CheckoutCartController;
-import org.example.Item;
+import java.io.IOException;
+import java.util.ArrayList;
 
 import javafx.fxml.FXMLLoader;
 import javafx.stage.*;
 import javafx.scene.*;
 import javafx.scene.layout.BorderPane;
 
-import java.io.IOException;
-import java.util.ArrayList;
+import org.example.*;
 
 /**
  * Quick Guide: Using SceneManager
@@ -226,6 +225,7 @@ public class SceneManager {
     }
 
     public void goHome() {
+		Cart.getInstance().items.clear();
         screenHistory.clear();
         loadWelcomePage();
     }
