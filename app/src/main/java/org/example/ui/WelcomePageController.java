@@ -1,7 +1,5 @@
 package org.example.ui;
 
-//import javafx.scene.media.Media;
-//import javafx.scene.media.MediaPlayer;
 import java.util.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -33,8 +31,6 @@ public class WelcomePageController {
     @FXML
     private Text copyrightText;
 
-    //private MediaPlayer mediaPlayer
-
     @FXML
     public void initialize() {
         this.updateTexts();
@@ -57,17 +53,6 @@ public class WelcomePageController {
 
     @FXML
     private void handleRequestHelp(ActionEvent event) {
-        // play the ice cream truck sound
-        /**
-        try {
-        String soundFile = getClass().getResource("/sounds/ice-cream-truck.mp3").toExternalForm();
-        Media sound = new Media(soundFile);
-        mediaPlayer = new MediaPlayer(sound);
-        mediaPlayer.play();
-        } catch (Exception e) {
-        System.err.println("Error playing sound: " + e.getMessage());
-        } */
-
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle(b.T("Help Requested"));
         alert.setHeaderText(b.T("Help Requested"));
