@@ -20,7 +20,7 @@ public class ItemDetailsPageController {
 	@FXML
 	private Label nameLabel, descriptionLabel, priceLabel;
 	@FXML
-	private Button backButton, homeButton, addToCartButton;
+	private Button backButton, homeButton, addToCartButton, cartButton;
 
 	private Boolean buttonDisabled = false;
 	private final String addToCartButtonStyle =
@@ -37,6 +37,7 @@ public class ItemDetailsPageController {
 		backButton.setText(b.T("Back"));
 		homeButton.setText(b.T("Home"));
 		addToCartButton.setText(b.T("Add to Cart"));
+		cartButton.setText(b.T("View Cart"));
 	}
 
 	private void setAddedToCartState() {
@@ -89,6 +90,11 @@ public class ItemDetailsPageController {
 		} catch (Exception e) {
 			System.err.println("Error loading image: " + imagePath);
 		}
+	}
+
+	@FXML
+	public void handleCheckout() {
+		SceneManager.getInstance().goToCheckoutCart();
 	}
 
 	@FXML
