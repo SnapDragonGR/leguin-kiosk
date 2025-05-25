@@ -11,12 +11,12 @@ import static org.example.Babel.$;
 
 public class App extends Application {
     @Override
-    public void start(Stage primaryStage) throws IOException {
-		SceneManager.getInstance().setMainStage(primaryStage);
-		primaryStage.setTitle($("Kiosk"));
-		primaryStage.setWidth(1920);
-		primaryStage.setHeight(1080);
-		primaryStage.show();
+    public void start(Stage stage) throws IOException {
+		SceneManager.getInstance().setMainStage(stage);
+		stage.setTitle($("Kiosk"));
+		stage.setWidth(1920);
+		stage.setHeight(1080);
+		stage.show();
 
 		if (false)
 			SceneManager.getInstance().loadAdminPage();
