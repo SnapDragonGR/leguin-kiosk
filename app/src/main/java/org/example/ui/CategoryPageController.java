@@ -15,12 +15,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.util.Pair;
 
-import org.example.Babel;
 import org.example.DatabaseManager;
+import static org.example.Babel.$;
 
 public class CategoryPageController {
-	private final Babel b = Babel.getInstance();
-
 	@FXML
 	private Button backButton, homeButton, cartButton;
 
@@ -52,10 +50,10 @@ public class CategoryPageController {
 	}
 
 	private void updateText() {
-		backButton.setText(b.T("Back"));
-		homeButton.setText(b.T("Home"));
-		titleText.setText(b.T("Menu Categories"));
-		cartButton.setText(b.T("View Cart"));
+		backButton.setText($("Back"));
+		homeButton.setText($("Home"));
+		titleText.setText($("Menu Categories"));
+		cartButton.setText($("View Cart"));
 	}
 
 	private void loadCategories() {
@@ -103,7 +101,7 @@ public class CategoryPageController {
 		iv.setFitWidth(250);
 		iv.setFitHeight(250);
 
-		Label label = new Label(b.T(displayName));
+		Label label = new Label($(displayName));
 		label.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
 		VBox box = new VBox(15, iv, label);

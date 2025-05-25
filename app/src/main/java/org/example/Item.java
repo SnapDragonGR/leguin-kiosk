@@ -8,7 +8,6 @@ public class Item {
     public int price, stock, count;
     public String ID, dietRestriction;
 	private String name, description, swedishName, swedishDescription, category;
-	private final Babel b = Babel.getInstance();
 
     public Item(
 		String ID,
@@ -51,7 +50,7 @@ public class Item {
     // #regionregion set-get
 
     public String getName() {
-		return b.getLanguage() == Babel.Language.EN
+		return Babel.language() == Babel.Language.EN
 			? this.name : this.swedishName;
     }
 
@@ -60,7 +59,7 @@ public class Item {
 	}
 
     public String getDescription() {
-		return b.getLanguage() == Babel.Language.EN
+		return Babel.language() == Babel.Language.EN
 			? this.description : this.swedishDescription;
     }
 

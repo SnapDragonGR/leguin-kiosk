@@ -10,9 +10,9 @@ import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class ItemDetailsPageController {
-	private final Babel b = Babel.getInstance();
 	private Item currentItem;
 
 	@FXML
@@ -34,10 +34,10 @@ public class ItemDetailsPageController {
 	}
 
 	private void updateText() {
-		backButton.setText(b.T("Back"));
-		homeButton.setText(b.T("Home"));
-		addToCartButton.setText(b.T("Add to Cart"));
-		cartButton.setText(b.T("View Cart"));
+		backButton.setText($("Back"));
+		homeButton.setText($("Home"));
+		addToCartButton.setText($("Add to Cart"));
+		cartButton.setText($("View Cart"));
 	}
 
 	private void setAddedToCartState() {
@@ -45,10 +45,10 @@ public class ItemDetailsPageController {
 			return;
 		addToCartButton.setStyle(
 			addToCartButtonStyle + "-fx-background-color: #388E3C;");
-		addToCartButton.setText(b.T("Added to Cart!"));
+		addToCartButton.setText($("Added to Cart!"));
 		PauseTransition pause = new PauseTransition(Duration.seconds(1));
 		pause.setOnFinished(e -> {
-			addToCartButton.setText(b.T("Add to Cart"));
+			addToCartButton.setText($("Add to Cart"));
 			addToCartButton.setStyle(addToCartButtonStyle);
 			buttonDisabled = false;
 		});
@@ -58,9 +58,9 @@ public class ItemDetailsPageController {
 	public void setItem(Item item) {
 		this.currentItem = item;
 		nameLabel.setText(item.getName());
-		priceLabel.setText(b.T("%,d kr", item.price));
+		priceLabel.setText($("%,d kr", item.price));
 
-		descriptionLabel.setText(b.T(item.getDescription()));
+		descriptionLabel.setText($(item.getDescription()));
 		descriptionLabel.setVisible(
 			item.getDescription() != null
 		    && !item.getDescription().isEmpty());

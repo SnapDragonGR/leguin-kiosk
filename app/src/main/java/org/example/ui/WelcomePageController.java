@@ -9,10 +9,9 @@ import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class WelcomePageController {
-	private final Babel b = Babel.getInstance();
-
     @FXML
     private Button dineInButton;
 
@@ -38,12 +37,12 @@ public class WelcomePageController {
 
     // Makes it easier to update all texts when language's switched
     public void updateTexts() {
-		languageSwitchButton.setText(b.getLanguage() == Babel.Language.EN
+		languageSwitchButton.setText(Babel.language() == Babel.Language.EN
 			? "Svenska" : "English");
-        welcomeText.setText(b.T("Welcome to Le Guin’s Burgers!"));
-        dineInButton.setText(b.T("Dine In"));
-        takeOutButton.setText(b.T("Takeout"));
-        copyrightText.setText(b.T("© 2025 Le Guin’s Burgers. All rights reserved."));
+        welcomeText.setText($("Welcome to Le Guin’s Burgers!"));
+        dineInButton.setText($("Dine In"));
+        takeOutButton.setText($("Takeout"));
+        copyrightText.setText($("© 2025 Le Guin’s Burgers. All rights reserved."));
     }
 
     @FXML
@@ -54,9 +53,9 @@ public class WelcomePageController {
     @FXML
     private void handleRequestHelp(ActionEvent event) {
         Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle(b.T("Help Requested"));
-        alert.setHeaderText(b.T("Help Requested"));
-        alert.setContentText(b.T("A staff member has been notified and will assist you shortly."));
+        alert.setTitle($("Help Requested"));
+        alert.setHeaderText($("Help Requested"));
+        alert.setContentText($("A staff member has been notified and will assist you shortly."));
         alert.showAndWait();
 
 		Mailer.send(
@@ -67,7 +66,7 @@ public class WelcomePageController {
 
     @FXML
     private void handleLanguageSwitch(ActionEvent event) {
-		b.toggleLanguage();
+		Babel.toggle();
 		this.updateTexts();
     }
 }

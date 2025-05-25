@@ -13,9 +13,9 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class ItemPageController {
-    private final Babel b = Babel.getInstance();
     private List<Item> items;
     private String tableName;
 
@@ -35,15 +35,15 @@ public class ItemPageController {
     }
 
     private void updateText() {
-        backButton.setText(b.T("Back"));
-        homeButton.setText(b.T("Home"));
-        searchField.setPromptText(b.T("Search"));
-        cartButton.setText(b.T("View Cart"));
+        backButton.setText($("Back"));
+        homeButton.setText($("Home"));
+        searchField.setPromptText($("Search"));
+        cartButton.setText($("View Cart"));
     }
 
     public void setupScreen(String title, String table) {
         this.tableName = table;
-        titleLabel.setText(b.T(title));
+        titleLabel.setText($(title));
 
         DatabaseManager db = new DatabaseManager();
         items = db.loadObjects(table);
@@ -88,7 +88,7 @@ public class ItemPageController {
         nameLabel.setWrapText(true);
         nameLabel.setAlignment(Pos.CENTER);
 
-        Label priceLabel = new Label(b.T("%,d kr", item.price));
+        Label priceLabel = new Label($("%,d kr", item.price));
         priceLabel.setStyle("-fx-font-size: 20px; -fx-text-fill: #2196F3;");
 
         card.getChildren().addAll(imageView, nameLabel, priceLabel);

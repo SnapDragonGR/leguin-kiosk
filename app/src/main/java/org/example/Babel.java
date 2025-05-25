@@ -4,52 +4,45 @@ import java.sql.*;
 import java.util.*;
 
 public class Babel {
-	private Language lang;
-	private HashMap<String, String> map;
-	private Locale enLoc = Locale.of("en", "UK");
-	private Locale svLoc = Locale.of("sv", "SE");
-	private static Babel me = null;
+	private static Language lang = Language.EN;
+	private static HashMap<String, String> map;
+	private static final Locale enLoc = Locale.of("en", "UK");
+	private static final Locale svLoc = Locale.of("sv", "SE");
 
 	public enum Language {
 		EN,
 		SV,
 	}
 
-	private Babel(Language lang) {
-		this.lang = lang;
-	}
+	private Babel() {}
 
-	public static Babel getInstance() {
-		if (Babel.me == null)
-			Babel.me = new Babel(Language.EN);
-		return Babel.me;
-	}
-
-	public void initialize(Connection conn) throws SQLException {
+	public static void initialize(Connection conn) throws SQLException {
 		ResultSet rs = conn
 			.createStatement()
 			.executeQuery("SELECT * FROM translations");
 		try {
-			this.map = new HashMap<>(69);
+			Babel.map = new HashMap<>(69);
 			while (rs.next())
-				this.map.put(rs.getString("en_name"), rs.getString("sv_name"));
+				Babel.map.put(rs.getString("en_name"), rs.getString("sv_name"));
 		} finally {
 			rs.close();
 		}
 	}
 
-	public Language getLanguage() {
-		return this.lang;
+	public static Language language() {
+		return Babel.lang;
 	}
 
-	public void toggleLanguage() {
-		this.lang = this.lang == Language.EN ? Language.SV : Language.EN;
+	public static void toggle() {
+		Babel.lang = Babel.lang == Language.EN
+			? Language.SV : Language.EN;
 	}
 
-	public String T(String fmt, Object... args) {
-		if (this.lang == Language.SV)
+	public static String $(String fmt, Object... args) {
+		if (Babel.lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
-		return String.format(this.lang == Language.SV ? this.svLoc : this.enLoc,
+		return String.format(
+			Babel.lang == Language.SV ? Babel.svLoc : Babel.enLoc,
 			fmt, args);
 	}
 }
