@@ -94,7 +94,7 @@ public class CategoryPageController {
 	}
 
 	private VBox createCategoryBox(String displayName, String titleName,
-	                               String tableName, String resourcePath)
+								   String tableName, String resourcePath)
 	{
 		Image img = loadImage(resourcePath);
 		ImageView iv = new ImageView(img);
@@ -107,13 +107,13 @@ public class CategoryPageController {
 		VBox box = new VBox(15, iv, label);
 		box.setAlignment(Pos.CENTER);
 		box.setStyle(
-            "-fx-cursor: hand;" +
-            "-fx-background-color: #f0f0f0;" +
-            "-fx-background-radius: 15;" +
-            "-fx-padding: 20;" +
-            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
-            "-fx-min-width: 300;" +
-            "-fx-min-height: 350;"
+			"-fx-cursor: hand;" +
+			"-fx-background-color: #f0f0f0;" +
+			"-fx-background-radius: 15;" +
+			"-fx-padding: 20;" +
+			"-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
+			"-fx-min-width: 300;" +
+			"-fx-min-height: 350;"
 		);
 		box.setOnMouseEntered(e ->
 			box.setStyle(box.getStyle() +

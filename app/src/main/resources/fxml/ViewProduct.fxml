@@ -10,35 +10,35 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="471.0" prefWidth="605.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ViewProductController">
    <children>
-      <ChoiceBox fx:id="productChoice" layoutX="11.0" layoutY="14.0" prefWidth="150.0" />
-      <Button fx:id="backPage" layoutX="522.0" layoutY="14.0" minWidth="53.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="53.0" text="Back" />
-      <TableView fx:id="productTable" layoutX="5.0" layoutY="52.0" prefHeight="410.0" prefWidth="243.0">
-        <columns>
-          <TableColumn fx:id="idColumn" prefWidth="75.0" text="Product_ID" />
-          <TableColumn fx:id="nameColumn" prefWidth="160.86095428466797" text="Product_Name" />
-        </columns>
-      </TableView>
-      <VBox layoutX="266.0" layoutY="54.0" prefHeight="414.0" prefWidth="329.0">
-         <children>
-            <Label layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="70.0" text="ProductID: " />
-            <Label fx:id="labelId" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="330.0" />
-            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="70.0" text="Name" />
-            <Label fx:id="labelName" layoutX="10.0" layoutY="33.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="330.0" />
-            <Label layoutX="10.0" layoutY="33.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="106.0" text="Swedish name" />
-            <Label fx:id="labelSwedishname" layoutX="10.0" layoutY="56.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="329.0" />
-            <Label layoutX="10.0" layoutY="102.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Price" />
-            <Label fx:id="labelPrice" layoutX="10.0" layoutY="79.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="326.0" />
-            <Label layoutX="10.0" layoutY="125.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Stock" />
-            <Label fx:id="labelStock" layoutX="10.0" layoutY="102.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="383.0" />
-            <Label layoutX="10.0" layoutY="171.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Kids sized" />
-            <Label fx:id="labelKidsize" layoutX="10.0" layoutY="125.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="327.0" />
-            <Label layoutX="10.0" layoutY="148.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Diet Restrictions" />
-            <Label fx:id="labelDiet" layoutX="10.0" layoutY="148.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="336.0" />
-            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="106.0" text="Description" />
-            <Label fx:id="labelDescription" layoutX="10.0" layoutY="171.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="336.0" />
-            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="SwedishDescription" />
-            <Label fx:id="labelSwedishdescription" layoutX="10.0" layoutY="194.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="334.0" />
-         </children>
-      </VBox>
+	  <ChoiceBox fx:id="productChoice" layoutX="11.0" layoutY="14.0" prefWidth="150.0" />
+	  <Button fx:id="backPage" layoutX="522.0" layoutY="14.0" minWidth="53.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="53.0" text="Back" />
+	  <TableView fx:id="productTable" layoutX="5.0" layoutY="52.0" prefHeight="410.0" prefWidth="243.0">
+		<columns>
+		  <TableColumn fx:id="idColumn" prefWidth="75.0" text="Product_ID" />
+		  <TableColumn fx:id="nameColumn" prefWidth="160.86095428466797" text="Product_Name" />
+		</columns>
+	  </TableView>
+	  <VBox layoutX="266.0" layoutY="54.0" prefHeight="414.0" prefWidth="329.0">
+		 <children>
+			<Label layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="70.0" text="ProductID: " />
+			<Label fx:id="labelId" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="330.0" />
+			<Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="70.0" text="Name" />
+			<Label fx:id="labelName" layoutX="10.0" layoutY="33.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="330.0" />
+			<Label layoutX="10.0" layoutY="33.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="106.0" text="Swedish name" />
+			<Label fx:id="labelSwedishname" layoutX="10.0" layoutY="56.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="329.0" />
+			<Label layoutX="10.0" layoutY="102.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Price" />
+			<Label fx:id="labelPrice" layoutX="10.0" layoutY="79.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="326.0" />
+			<Label layoutX="10.0" layoutY="125.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Stock" />
+			<Label fx:id="labelStock" layoutX="10.0" layoutY="102.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="383.0" />
+			<Label layoutX="10.0" layoutY="171.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Kids sized" />
+			<Label fx:id="labelKidsize" layoutX="10.0" layoutY="125.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="327.0" />
+			<Label layoutX="10.0" layoutY="148.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="Diet Restrictions" />
+			<Label fx:id="labelDiet" layoutX="10.0" layoutY="148.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="336.0" />
+			<Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="106.0" text="Description" />
+			<Label fx:id="labelDescription" layoutX="10.0" layoutY="171.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="336.0" />
+			<Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="136.0" text="SwedishDescription" />
+			<Label fx:id="labelSwedishdescription" layoutX="10.0" layoutY="194.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="23.0" prefWidth="334.0" />
+		 </children>
+	  </VBox>
    </children>
 </Pane>

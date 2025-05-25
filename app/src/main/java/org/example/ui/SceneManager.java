@@ -57,152 +57,152 @@ import org.example.*;
  */
 
 public class SceneManager {
-    // SINGLETOOON instance
-    private static SceneManager instance;
+	// SINGLETOOON instance
+	private static SceneManager instance;
 
-    private Stage mainStage;
-    private BorderPane mainContainer;
+	private Stage mainStage;
+	private BorderPane mainContainer;
 
-    private ArrayList<String> screenHistory = new ArrayList<>();
+	private ArrayList<String> screenHistory = new ArrayList<>();
 
-    // Screen identifiers
-    private static final String CATEGORY_SCREEN = "category";
-    private static final String ITEM_DETAILS_SCREEN = "itemDetails";
-    private static final String ITEM_SCREEN = "item";
-    private static final String WELCOME_SCREEN = "welcome";
+	// Screen identifiers
+	private static final String CATEGORY_SCREEN = "category";
+	private static final String ITEM_DETAILS_SCREEN = "itemDetails";
+	private static final String ITEM_SCREEN = "item";
+	private static final String WELCOME_SCREEN = "welcome";
 
 	// Saved fields for going back to old screens
 	private String displayNameSave, tableNameSave;
 
-    private String currentScreen = WELCOME_SCREEN;
+	private String currentScreen = WELCOME_SCREEN;
 
-    // Private constructor for DA SINGLETOOOON
-    private SceneManager() {
-        mainContainer = new BorderPane();
-    }
+	// Private constructor for DA SINGLETOOOON
+	private SceneManager() {
+		mainContainer = new BorderPane();
+	}
 
-    public static SceneManager getInstance() {
-        if (instance == null) {
-            instance = new SceneManager();
-        }
-        return instance;
-    }
+	public static SceneManager getInstance() {
+		if (instance == null) {
+			instance = new SceneManager();
+		}
+		return instance;
+	}
 
-    public void setMainStage(Stage mainStage) {
-        this.mainStage = mainStage;
+	public void setMainStage(Stage mainStage) {
+		this.mainStage = mainStage;
 
-        Scene mainScene = new Scene(mainContainer, mainStage.getWidth(), mainStage.getHeight());
-        mainStage.setScene(mainScene);
+		Scene mainScene = new Scene(mainContainer, mainStage.getWidth(), mainStage.getHeight());
+		mainStage.setScene(mainScene);
 
-        // dynamic resizing
-        mainStage.widthProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
-        mainStage.heightProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
-    }
+		// dynamic resizing
+		mainStage.widthProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
+		mainStage.heightProperty().addListener((obs, oldVal, newVal) -> resizeCurrentScene());
+	}
 
-    private void resizeCurrentScene() {
-        if (mainStage.getScene() != null) {
-            mainStage.getScene().setRoot(mainStage.getScene().getRoot()); // force re-layout
-        }
-    }
+	private void resizeCurrentScene() {
+		if (mainStage.getScene() != null) {
+			mainStage.getScene().setRoot(mainStage.getScene().getRoot()); // force re-layout
+		}
+	}
 
-    public void loadWelcomePage() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
-            Parent root = loader.load();
-            mainContainer.setCenter(root);
+	public void loadWelcomePage() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
+			Parent root = loader.load();
+			mainContainer.setCenter(root);
 
-            // update history only after successful load
-            updateHistory(WELCOME_SCREEN);
-        } catch (IOException e) {
-            System.err.println("Error loading the screen" + e.getMessage());
-        }
-    }
+			// update history only after successful load
+			updateHistory(WELCOME_SCREEN);
+		} catch (IOException e) {
+			System.err.println("Error loading the screen" + e.getMessage());
+		}
+	}
 
-    public void loadAdminPage() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AdminMenu.fxml"));
-            Parent root = loader.load();
-            mainContainer.setCenter(root);
-            // updateHistory(ADMIN_SCREEN);
-        } catch (IOException e) {
-            System.err.println("Error loading the screen" + e.getMessage());
-        }
-    }
+	public void loadAdminPage() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AdminMenu.fxml"));
+			Parent root = loader.load();
+			mainContainer.setCenter(root);
+			// updateHistory(ADMIN_SCREEN);
+		} catch (IOException e) {
+			System.err.println("Error loading the screen" + e.getMessage());
+		}
+	}
 
-    public void goToCategoryScreen() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CategoryPage.fxml"));
-            Parent root = loader.load();
-            mainContainer.setCenter(root);
+	public void goToCategoryScreen() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CategoryPage.fxml"));
+			Parent root = loader.load();
+			mainContainer.setCenter(root);
 
-            updateHistory(CATEGORY_SCREEN);
-        } catch (Exception e) {
-            System.err.println("Error loading category screen: " + e.getMessage());
-        }
-    }
+			updateHistory(CATEGORY_SCREEN);
+		} catch (Exception e) {
+			System.err.println("Error loading category screen: " + e.getMessage());
+		}
+	}
 
-    public void goToItemScreen(String displayName, String tableName) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemPage.fxml"));
-            Parent root = loader.load();
-            ItemPageController controller = loader.getController();
-            controller.setupScreen(displayName, tableName);
-            mainContainer.setCenter(root);
+	public void goToItemScreen(String displayName, String tableName) {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemPage.fxml"));
+			Parent root = loader.load();
+			ItemPageController controller = loader.getController();
+			controller.setupScreen(displayName, tableName);
+			mainContainer.setCenter(root);
 
 			displayNameSave = displayName;
 			tableNameSave = tableName;
-            updateHistory(ITEM_SCREEN);
-        } catch (Exception e) {
-            System.err.println("Error loading item screen: " + e.getMessage());
-        }
-    }
+			updateHistory(ITEM_SCREEN);
+		} catch (Exception e) {
+			System.err.println("Error loading item screen: " + e.getMessage());
+		}
+	}
 
-    public void goToItemDetails(Item item) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemDetailsPage.fxml"));
-            Parent root = loader.load();
-            ItemDetailsPageController controller = loader.getController();
-            controller.setItem(item);
-            mainContainer.setCenter(root);
+	public void goToItemDetails(Item item) {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ItemDetailsPage.fxml"));
+			Parent root = loader.load();
+			ItemDetailsPageController controller = loader.getController();
+			controller.setItem(item);
+			mainContainer.setCenter(root);
 
-            updateHistory(ITEM_DETAILS_SCREEN);
-        } catch (Exception e) {
-            System.err.println("Error loading item details screen: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
+			updateHistory(ITEM_DETAILS_SCREEN);
+		} catch (Exception e) {
+			System.err.println("Error loading item details screen: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
 
-    public void goToCheckoutCart() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutCart.fxml"));
-            Parent root = loader.load();
+	public void goToCheckoutCart() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutCart.fxml"));
+			Parent root = loader.load();
 
-            CheckoutCartController c = loader.getController();
-            c.setRootAndPreviousView(mainContainer, (Parent)mainContainer.getCenter());
-            c.initialize();
-            mainContainer.setCenter(root);
-        } catch (Exception e) {
-            System.err.println("Error loading checkout cart screen: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
+			CheckoutCartController c = loader.getController();
+			c.setRootAndPreviousView(mainContainer, (Parent)mainContainer.getCenter());
+			c.initialize();
+			mainContainer.setCenter(root);
+		} catch (Exception e) {
+			System.err.println("Error loading checkout cart screen: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
 
 
-    private void updateHistory(String screen) {
+	private void updateHistory(String screen) {
 		if (currentScreen.equals(screen))
 			return;
 		screenHistory.add(currentScreen);
 		currentScreen = screen;
-    }
+	}
 
-    public void goBack() {
+	public void goBack() {
 		if (screenHistory.isEmpty())
 			return;
 
 		String prev = currentScreen =
 		  screenHistory.remove(screenHistory.size() - 1);
 
-        switch (prev) {
+		switch (prev) {
 		case WELCOME_SCREEN:
 			loadWelcomePage();
 			break;
@@ -221,16 +221,16 @@ public class SceneManager {
 		default:
 			System.err.println("Unknown screen " + prev);
 			goHome();
-        }
-    }
+		}
+	}
 
-    public void goHome() {
+	public void goHome() {
 		Cart.getInstance().items.clear();
-        screenHistory.clear();
-        loadWelcomePage();
-    }
+		screenHistory.clear();
+		loadWelcomePage();
+	}
 
-    public void setContent(Parent content) {
-        mainContainer.setCenter(content);
-    }
+	public void setContent(Parent content) {
+		mainContainer.setCenter(content);
+	}
 }

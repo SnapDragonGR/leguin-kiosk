@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 
 public class ProductService {
-    public List<Map<String, Object>> getTableData(String tableName) throws SQLException {
-        // This could later be replaced by real DB queries
-        switch (tableName) {
+	public List<Map<String, Object>> getTableData(String tableName) throws SQLException {
+		// This could later be replaced by real DB queries
+		switch (tableName) {
 		case "burger":
 			return List.of(
 				Map.of(
@@ -74,6 +74,6 @@ public class ProductService {
 			);
 		default:
 			return List.of();
-        }
-    }
+		}
+	}
 }

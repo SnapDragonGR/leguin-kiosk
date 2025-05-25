@@ -20,19 +20,19 @@ import org.example.*;
 import static org.example.Babel.$;
 
 public class CheckoutCartController {
-    @FXML
-    private VBox vboxItems;
-    @FXML
-    private ScrollPane scroll;
-    @FXML
-    private AnchorPane main_anchor, scroll_anchor, vbox_anchor;
-    @FXML
-    private TextField couponText;
-    @FXML
-    private Button back, cartBtn, checkout, coupon, finalPrice, modify;
+	@FXML
+	private VBox vboxItems;
+	@FXML
+	private ScrollPane scroll;
+	@FXML
+	private AnchorPane main_anchor, scroll_anchor, vbox_anchor;
+	@FXML
+	private TextField couponText;
+	@FXML
+	private Button back, cartBtn, checkout, coupon, finalPrice, modify;
 
-    private BorderPane root;
-    private Parent previousView;
+	private BorderPane root;
+	private Parent previousView;
 
 	private void updateTexts() {
 		back.setText($("Back"));
@@ -43,36 +43,36 @@ public class CheckoutCartController {
 		modify.setText($("Modify"));
 	}
 
-    public void setRootAndPreviousView(BorderPane root, Parent previousView) {
-        this.root = root;
-        this.previousView = previousView;
+	public void setRootAndPreviousView(BorderPane root, Parent previousView) {
+		this.root = root;
+		this.previousView = previousView;
 
-        back.setOnAction(event -> {
-            if (this.root != null && this.previousView != null) {
-                root.setCenter(previousView);
-            }
-        });
+		back.setOnAction(event -> {
+			if (this.root != null && this.previousView != null) {
+				root.setCenter(previousView);
+			}
+		});
 
-        checkout.setOnAction(e -> handleCheckout());
-    }
+		checkout.setOnAction(e -> handleCheckout());
+	}
 
-    public void initialize() {
+	public void initialize() {
 		this.updateTexts();
-        vboxItems.getChildren().clear();
+		vboxItems.getChildren().clear();
 		Cart cart = Cart.getInstance();
 
-        for (Item item : cart.items) {
-            HBox row = new HBox(10);
+		for (Item item : cart.items) {
+			HBox row = new HBox(10);
 
-            Button nameButton = new Button(item.getName());
-            nameButton.setPrefWidth(300);
-            nameButton.setMouseTransparent(true);
+			Button nameButton = new Button(item.getName());
+			nameButton.setPrefWidth(300);
+			nameButton.setMouseTransparent(true);
 
-            Button quantityBtn = new Button(String.valueOf(item.count));
-            quantityBtn.setMouseTransparent(true);
+			Button quantityBtn = new Button(String.valueOf(item.count));
+			quantityBtn.setMouseTransparent(true);
 
-            Button addBtn = new Button("+");
-            Button delBtn = new Button("−");
+			Button addBtn = new Button("+");
+			Button delBtn = new Button("−");
 			addBtn.setOnAction(e -> {
 				cart.add(item);
 				quantityBtn.setText($("%,d", item.count));
@@ -82,48 +82,48 @@ public class CheckoutCartController {
 				quantityBtn.setText($("%,d", item.count));
 			});
 
-            row.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
-            vboxItems.getChildren().add(row);
-        }
-    }
+			row.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
+			vboxItems.getChildren().add(row);
+		}
+	}
 
-    private void handleCheckout() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutPage.fxml"));
-            Parent checkoutView = loader.load();
+	private void handleCheckout() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutPage.fxml"));
+			Parent checkoutView = loader.load();
 
-            CheckoutController cC = loader.getController();
-            cC.setCart();
+			CheckoutController cC = loader.getController();
+			cC.setCart();
 
-            if (root != null) {
-                root.setCenter(checkoutView);
-            }
+			if (root != null) {
+				root.setCenter(checkoutView);
+			}
 
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Checkout Error");
-            alert.setHeaderText("Failed to load checkout screen.");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
-        }
-    }
+		} catch (Exception e) {
+			e.printStackTrace();
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setTitle("Checkout Error");
+			alert.setHeaderText("Failed to load checkout screen.");
+			alert.setContentText(e.getMessage());
+			alert.showAndWait();
+		}
+	}
 
-    @FXML
-    private void enterCoupon(ActionEvent event) {
-        System.out.println("Coupon entered (placeholder method to avoid FXML crash).");
-    }
+	@FXML
+	private void enterCoupon(ActionEvent event) {
+		System.out.println("Coupon entered (placeholder method to avoid FXML crash).");
+	}
 
-    @FXML
-    private void handleCouponEnter(javafx.scene.input.KeyEvent event) {
-        // Optional: Only react when Enter is pressed
-        switch (event.getCode()) {
+	@FXML
+	private void handleCouponEnter(javafx.scene.input.KeyEvent event) {
+		// Optional: Only react when Enter is pressed
+		switch (event.getCode()) {
 		case ENTER:
 			System.out.println("Enter key pressed in coupon field.");
 			break;
 		default:
 			break;
-        }
+		}
 	}
 }

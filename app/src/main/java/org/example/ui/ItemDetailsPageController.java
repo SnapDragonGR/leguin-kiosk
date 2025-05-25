@@ -25,8 +25,8 @@ public class ItemDetailsPageController {
 	private Boolean buttonDisabled = false;
 	private final String addToCartButtonStyle =
 		"-fx-font-size: 24px; -fx-padding: 15 30; " +
-        "-fx-background-color: #4CAF50; -fx-text-fill: white; " +
-        "-fx-background-radius: 15;";
+		"-fx-background-color: #4CAF50; -fx-text-fill: white; " +
+		"-fx-background-radius: 15;";
 
 	@FXML
 	public void initialize() {
@@ -63,7 +63,7 @@ public class ItemDetailsPageController {
 		descriptionLabel.setText(item.getDescription());
 		descriptionLabel.setVisible(
 			item.getDescription() != null
-		    && !item.getDescription().isEmpty());
+			&& !item.getDescription().isEmpty());
 
 		loadItemImage(item.getEnglishName());
 
