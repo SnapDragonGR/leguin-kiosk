@@ -55,6 +55,7 @@ public class CategoryPageController {
 		backButton.setText(b.T("Back"));
 		homeButton.setText(b.T("Home"));
 		titleText.setText(b.T("Menu Categories"));
+		cartButton.setText(b.T("View Cart"));
 	}
 
 	private void loadCategories() {

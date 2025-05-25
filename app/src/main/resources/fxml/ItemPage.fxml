@@ -58,6 +58,10 @@
                     onAction="#handleHome"
                     style="-fx-font-size: 28px; -fx-padding: 15 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;"
             />
+            <Button fx:id="cartButton" text="View Cart"
+                    onAction="#handleCheckout"
+                    style = "-fx-font-size: 28px; -fx-padding: 15 30; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;"
+            />
         </HBox>
     </bottom>
 </BorderPane>
