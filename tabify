@@ -1,0 +1,7 @@
+#!/bin/sh
+
+find . -name '*.java' -or -name '*.fxml' -exec sed -Ei '
+	:l
+	s/^(\t*)    /\1\t/
+	tl
+' {} +
