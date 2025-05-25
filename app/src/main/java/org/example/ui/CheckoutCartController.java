@@ -70,13 +70,21 @@ public class CheckoutCartController {
             nameButton.setPrefWidth(300);
             nameButton.setMouseTransparent(true);
 
-            Button removeBtn = new Button("−");
             Button quantityBtn = new Button(String.valueOf(item.count));
             quantityBtn.setMouseTransparent(true);
 
             Button addBtn = new Button("+");
+            Button delBtn = new Button("−");
+			addBtn.setOnAction(e -> {
+				cart.add(item);
+				quantityBtn.setText(String.valueOf(item.count));
+			});
+			delBtn.setOnAction(e -> {
+				cart.remove(item);
+				quantityBtn.setText(String.valueOf(item.count));
+			});
 
-            row.getChildren().addAll(removeBtn, nameButton, quantityBtn, addBtn);
+            row.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
             vboxItems.getChildren().add(row);
         }
     }
