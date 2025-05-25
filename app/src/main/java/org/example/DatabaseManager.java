@@ -140,9 +140,9 @@ public class DatabaseManager {
 				String dietRestriction = rs.getString("diet_restriction");
 				int stock = rs.getInt("stock");
 
-				Item item = new Item(id, name, swedishName, description,
-								   swedishDesc, price, dietRestriction,
-								   stock, 0);
+				Item item = new Item(
+					id, name, swedishName, description, swedishDesc, price,
+					dietRestriction, stock, 0, tableName);
 				items.add(item);
 			}
 		} catch (SQLException e) {

@@ -7,7 +7,7 @@ import org.example.Babel;
 public class Item {
     public int price, stock, count;
     public String ID, dietRestriction;
-	private String name, description, swedishName, swedishDescription;
+	private String name, description, swedishName, swedishDescription, category;
 	private final Babel b = Babel.getInstance();
 
     public Item(
@@ -19,7 +19,8 @@ public class Item {
 		int price,
 		String dietRestriction,
         int stock,
-		int count
+		int count,
+		String category
 	) {
         this.ID                 = ID;
         this.name               = name;
@@ -30,6 +31,7 @@ public class Item {
         this.dietRestriction    = dietRestriction;
         this.stock              = stock;
         this.count              = count;
+		this.category           = category;
     }
 
     public static List<Item> loadItems() {
@@ -68,7 +70,8 @@ public class Item {
 			return true;
 		if (o == null || this.getClass() != o.getClass())
 			return false;
-		return this.ID.equals(((Item)o).ID);
+		Item that = (Item)o;
+		return this.ID.equals(that.ID) && this.category.equals(that.category);
 	}
 
 	@Override
