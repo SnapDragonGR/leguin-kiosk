@@ -35,6 +35,14 @@ java {
 	}
 }
 
+allprojects {
+	gradle.projectsEvaluated {
+		tasks.withType(JavaCompile) {
+			options.compilerArgs << "-Xlint:deprecation"
+		}
+	}
+}
+
 application {
 	mainClass = 'org.example.App'
 }
