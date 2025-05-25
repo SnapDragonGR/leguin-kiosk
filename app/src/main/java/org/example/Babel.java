@@ -38,6 +38,8 @@ public class Babel {
 	}
 
 	public static String $(String fmt, Object... args) {
+		if (!map.containsKey(fmt))
+			System.err.printf("Missing translation for ‘%s’.\n", fmt);
 		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
 		return String.format(
