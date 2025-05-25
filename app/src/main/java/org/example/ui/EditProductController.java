@@ -1,31 +1,26 @@
 package org.example;
 
+import java.io.*;
 import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.stage.Stage;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
+import javafx.stage.*;
 
 public class EditProductController {
-	@FXML private TextField idField;
-	@FXML private TextField nameField;
-	@FXML private TextField nameSwedishField;
-	@FXML private TextArea descField;
-	@FXML private TextArea descSwedishField;
-	@FXML private TextField priceField;
-	@FXML private TextField stockField;
-	@FXML private TextField dietField;
+	@FXML private Label selectedFileLabel;
+	@FXML private TextArea descField, descSwedishField;
+	@FXML private TextField dietField, idField, nameField, nameSwedishField,
+		priceField, stockField;
 
-	private final DatabaseManager dao = new DatabaseManager();
-	private String tableName;
 	private int productId;
+	private String tableName;
+	private File currentImageFile;
+	private final DatabaseManager dao = new DatabaseManager();
 
 	/**
 	 * Initialize the controller with product data
@@ -44,6 +39,7 @@ public class EditProductController {
 		priceField.setText(String.valueOf(price));
 		stockField.setText(String.valueOf(stock));
 		dietField.setText(dietRestriction);
+        selectedFileLabel.setText("No file selected");
 	}
 
 	@FXML
@@ -57,7 +53,7 @@ public class EditProductController {
 				|| priceField.getText().trim().isEmpty()
 				|| stockField.getText().trim().isEmpty())
 			{
-				showAlert("Error", "Required fields cannot be empty");
+				showAlert("Error", "Required fields cannot be empty", AlertType.INFORMATION);
 				return;
 			}
 
@@ -79,16 +75,20 @@ public class EditProductController {
 			dao.updateProductData(tableName, tableName + "_id", productId, updatedData);
 
 			// 5. If we get here, assume success
-			showAlert("Success", "Product updated successfully");
+			showAlert("Success", "Product updated successfully",
+				AlertType.INFORMATION);
 
 			// 6. Close the window after successful update
 			Stage stage = (Stage)idField.getScene().getWindow();
 			stage.close();
 
 		} catch (NumberFormatException e) {
-			showAlert("Input Error", "Price must be a valid number and Stock must be a whole number");
+			showAlert("Input Error",
+				"Price must be a valid number and Stock must be a whole number",
+				AlertType.ERROR);
 		} catch (SQLException e) {
-			showAlert("Database Error", "Failed to update: " + e.getMessage());
+			showAlert("Database Error", "Failed to update: " + e.getMessage(),
+				AlertType.ERROR);
 			e.printStackTrace();
 		}
 	}
@@ -99,11 +99,38 @@ public class EditProductController {
 		stage.close();
 	}
 
-	private void showAlert(String title, String message) {
-		Alert alert = new Alert(AlertType.INFORMATION);
+	private void showAlert(String title, String message, AlertType type) {
+		Alert alert = new Alert(type);
 		alert.setTitle(title);
 		alert.setHeaderText(null);
 		alert.setContentText(message);
 		alert.showAndWait();
+	}
+
+	@FXML
+	private void handleFileClick(ActionEvent event) {
+		final FileChooser fileChooser = new FileChooser();
+
+		fileChooser.setTitle("Select image");
+		fileChooser.getExtensionFilters().addAll(
+			new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+		);
+
+		Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+		File selectedFile = fileChooser.showOpenDialog(stage);
+
+		if (selectedFile != null) {
+			// Check max size 50 MB
+			if (selectedFile.length() > 50_000_000) {
+				showAlert("Error", "File too large. Maximum size is 50MB.",
+					Alert.AlertType.ERROR);
+				throw new IllegalArgumentException("Error file too large");
+			}
+
+			currentImageFile = selectedFile;
+
+			selectedFileLabel.setText("Selected: " + selectedFile.getName());
+			System.out.println("Selected file: " + selectedFile.getAbsolutePath());
+		}
 	}
 }

@@ -44,6 +44,9 @@
 		<TextField fx:id="dietField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
 	</GridPane>
 
+	<Button fx:id="selectFileBtn" mnemonicParsing="false" onAction="#handleFileClick" text="SelectPicture" />
+	<Label fx:id="selectedFileLabel" text="No File Selected" />
+
 	<HBox alignment="CENTER_RIGHT" spacing="10.0" prefHeight="50.0">
 		<Button text="Cancel" onAction="#onCancelClicked" prefWidth="100.0" />
 		<Button text="Update Product" onAction="#onUpdateClicked" prefWidth="150.0" />

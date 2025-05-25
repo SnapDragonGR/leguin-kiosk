@@ -1,25 +1,26 @@
 package org.example;
 
-import java.io.IOException;
-import java.net.URL;
+import java.io.*;
+import java.net.*;
 import java.sql.*;
 import java.util.*;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
+
+import javafx.collections.*;
+import javafx.event.*;
 import javafx.fxml.*;
-import javafx.geometry.Insets;
+import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import javafx.scene.layout.*;
+import javafx.stage.*;
 
 public class AddProductController implements Initializable {
 	@FXML private TextField nameField, swNameField, priceField, dietField,
 		stockField, descField, sizeField, swDescField;
+	@FXML private Label selectedFileLabel;
 	@FXML private ChoiceBox<String> categoryField;
 
+	private File currentImageFile;
 	private final DatabaseManager dao = new DatabaseManager();
 
 	// Product categories
@@ -185,6 +186,32 @@ public class AddProductController implements Initializable {
 		sizeOptionsStage.initModality(Modality.WINDOW_MODAL);
 		sizeOptionsStage.initOwner(((Node)event.getSource()).getScene().getWindow());
 		sizeOptionsStage.showAndWait();
+	}
+
+	@FXML
+	private void handleFileClick(ActionEvent event) {
+		final FileChooser fileChooser = new FileChooser();
+
+		fileChooser.setTitle("Select image");
+		fileChooser.getExtensionFilters().addAll(
+			new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+		);
+
+		Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+		File selectedFile = fileChooser.showOpenDialog(stage);
+
+		if (selectedFile != null) {
+			if (selectedFile.length() > 50_000_000) {
+				showAlert("Error", "File too large. Maximum size is 50 MB.",
+					Alert.AlertType.ERROR);
+				throw new IllegalArgumentException("Error file too large");
+			}
+
+			currentImageFile = selectedFile;
+
+			selectedFileLabel.setText("Selected: " + selectedFile.getName());
+			System.out.println("Selected file: " + selectedFile.getAbsolutePath());
+		}
 	}
 
 	private void handlePreviewProduct(ActionEvent event) {
