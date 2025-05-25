@@ -21,28 +21,27 @@ public class Babel {
 			.createStatement()
 			.executeQuery("SELECT * FROM translations");
 		try {
-			Babel.map = new HashMap<>(69);
+			map = new HashMap<>(69);
 			while (rs.next())
-				Babel.map.put(rs.getString("en_name"), rs.getString("sv_name"));
+				map.put(rs.getString("en_name"), rs.getString("sv_name"));
 		} finally {
 			rs.close();
 		}
 	}
 
 	public static Language language() {
-		return Babel.lang;
+		return lang;
 	}
 
 	public static void toggle() {
-		Babel.lang = Babel.lang == Language.EN
-			? Language.SV : Language.EN;
+		lang = lang == Language.EN ? Language.SV : Language.EN;
 	}
 
 	public static String $(String fmt, Object... args) {
-		if (Babel.lang == Language.SV)
+		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
 		return String.format(
-			Babel.lang == Language.SV ? Babel.svLoc : Babel.enLoc,
+			lang == Language.SV ? svLoc : enLoc,
 			fmt, args);
 	}
 }
