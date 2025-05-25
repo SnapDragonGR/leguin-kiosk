@@ -17,34 +17,31 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import org.example.*;
-import org.example.CheckoutController;
+import static org.example.Babel.$;
 
 public class CheckoutCartController {
     @FXML
     private VBox vboxItems;
     @FXML
-    private AnchorPane main_anchor;
-    @FXML
     private ScrollPane scroll;
     @FXML
-    private AnchorPane scroll_anchor;
+    private AnchorPane main_anchor, scroll_anchor, vbox_anchor;
     @FXML
-    private AnchorPane vbox_anchor;
+    private TextField couponText;
     @FXML
-    private TextField coupon_text;
-    @FXML
-    private Button coupon;
-    @FXML
-    private Button checkout;
-    @FXML
-    private Button final_price;
-    @FXML
-    private Button modify;
-    @FXML
-    private Button back;
+    private Button back, cartBtn, checkout, coupon, finalPrice, modify;
 
     private BorderPane root;
     private Parent previousView;
+
+	private void updateTexts() {
+		back.setText($("Back"));
+		coupon.setText($("Coupon"));
+		cartBtn.setText($("Cart"));
+		checkout.setText($("Checkout"));
+		finalPrice.setText($("Final Price"));
+		modify.setText($("Modify"));
+	}
 
     public void setRootAndPreviousView(BorderPane root, Parent previousView) {
         this.root = root;
@@ -59,7 +56,8 @@ public class CheckoutCartController {
         checkout.setOnAction(e -> handleCheckout());
     }
 
-    public void loadItemsFromCart() {
+    public void initialize() {
+		this.updateTexts();
         vboxItems.getChildren().clear();
 		Cart cart = Cart.getInstance();
 
@@ -77,11 +75,11 @@ public class CheckoutCartController {
             Button delBtn = new Button("−");
 			addBtn.setOnAction(e -> {
 				cart.add(item);
-				quantityBtn.setText(String.valueOf(item.count));
+				quantityBtn.setText($("%,d", item.count));
 			});
 			delBtn.setOnAction(e -> {
 				cart.remove(item);
-				quantityBtn.setText(String.valueOf(item.count));
+				quantityBtn.setText($("%,d", item.count));
 			});
 
             row.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
@@ -113,7 +111,7 @@ public class CheckoutCartController {
     }
 
     @FXML
-    private void enter_coupon(ActionEvent event) {
+    private void enterCoupon(ActionEvent event) {
         System.out.println("Coupon entered (placeholder method to avoid FXML crash).");
     }
 

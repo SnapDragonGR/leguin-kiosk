@@ -178,8 +178,8 @@ public class SceneManager {
             Parent root = loader.load();
 
             CheckoutCartController c = loader.getController();
-            c.setRootAndPreviousView(mainContainer, (Parent) mainContainer.getCenter());
-            c.loadItemsFromCart();
+            c.setRootAndPreviousView(mainContainer, (Parent)mainContainer.getCenter());
+            c.initialize();
             mainContainer.setCenter(root);
         } catch (Exception e) {
             System.err.println("Error loading checkout cart screen: " + e.getMessage());

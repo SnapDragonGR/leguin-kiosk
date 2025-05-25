@@ -178,7 +178,11 @@ INSERT IGNORE INTO translations (
   ('Description: %s', 'Beskrivning: %s'),
   ('Add to Cart', 'Lägg i varukorgen'),
   ('Added to Cart!', 'Tallagd i varukorgen!'),
-  ('View Cart', 'Visa varukorgen')
+  ('View Cart', 'Visa varukorgen'),
+  ('Cart', 'Varukorgen'),
+  ('Final Price', 'Slutpris'),
+  ('%,d', '%,d'),
+  ('%,d kr', '%,d kr'),
   ('We don’t compete, we complete!', 'Vi tävlar ej, vi fullföljer!'),
   ('A staff member has been notified and will assist you shortly.',
    'En medarbetare har blivit informerad och kommer att hjälpa dig inom kort.'),
