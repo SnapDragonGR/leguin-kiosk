@@ -60,7 +60,7 @@ public class ItemDetailsPageController {
 		nameLabel.setText(item.getName());
 		priceLabel.setText($("%,d kr", item.price));
 
-		descriptionLabel.setText($(item.getDescription()));
+		descriptionLabel.setText(item.getDescription());
 		descriptionLabel.setVisible(
 			item.getDescription() != null
 		    && !item.getDescription().isEmpty());
