@@ -61,9 +61,9 @@ public class CheckoutCartController {
 
     public void loadItemsFromCart() {
         vboxItems.getChildren().clear();
-        List<Item> items = Cart.getInstance().getItems();
+		Cart cart = Cart.getInstance();
 
-        for (Item item : items) {
+        for (Item item : cart.items) {
             HBox row = new HBox(10);
 
             Button nameButton = new Button(item.getName());

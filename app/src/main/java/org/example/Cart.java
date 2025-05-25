@@ -3,10 +3,18 @@ package org.example;
 import java.util.*;
 
 public class Cart {
-	final private List<Item> items = new ArrayList<>();
+	final public List<Item> items = new ArrayList<>();
 	private static Cart me = null;
 
-	public void addItem(Item x) {
+	private Cart() {}
+
+	public static Cart getInstance() {
+		if (Cart.me == null)
+			Cart.me = new Cart();
+		return Cart.me;
+	}
+
+	public void add(Item x) {
 		for (Item y : this.items) {
 			if (y.equals(x)) {
 				y.count++;
@@ -17,23 +25,19 @@ public class Cart {
 		this.items.add(x);
 	}
 
-	private Cart() {}
-
-	public static Cart getInstance() {
-		if (Cart.me == null)
-			Cart.me = new Cart();
-		return Cart.me;
+	public void remove(Item x) {
+		for (Item y : this.items) {
+			if (y.equals(x)) {
+				if (y.count == 1)
+					this.items.remove(y);
+				else
+					y.count--;
+				return;
+			}
+		}
 	}
 
-	public List<Item> getItems() {
-		return this.items;
-	}
-
-	public int getTotal() {
+	public int total() {
 		return items.stream().mapToInt(x -> x.price * x.count).sum();
-	}
-
-	public void clear() {
-		this.items.clear();
 	}
 }

@@ -13,7 +13,7 @@ public class CheckoutController {
 
 	public void setCart() {
 		Cart cart = Cart.getInstance();
-		int total = cart.getTotal();
+		int total = cart.total();
 		int orderNumber = new Random().nextInt(9000) + 1000;
 		int estimatedTime = new Random().nextInt(10) + 5;
 
@@ -23,12 +23,12 @@ public class CheckoutController {
 
 		cashButton.setOnAction(e -> {
 			thanksLabel.setText("Thank you! Please pay at the counter.");
-			cart.clear();
+			cart.items.clear();
 		});
 
 		cardButton.setOnAction(e -> {
 			thanksLabel.setText("Thank you! Follow the instructions on the terminal.");
-			cart.clear();
+			cart.items.clear();
 		});
 	}
 }

@@ -69,7 +69,7 @@ public class ItemDetailsPageController {
 
 		addToCartButton.setStyle(addToCartButtonStyle);
 		addToCartButton.setOnAction(e -> {
-			Cart.getInstance().addItem(item);
+			Cart.getInstance().add(item);
 			setAddedToCartState();
 		});
 	}
