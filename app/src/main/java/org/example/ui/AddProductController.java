@@ -1,18 +1,26 @@
 package org.example;
 
-import java.io.*;
-import java.net.*;
-import java.sql.*;
-import java.util.*;
+import java.io.File;
+import java.net.URL;
+import java.util.ResourceBundle;
 
-import javafx.collections.*;
-import javafx.event.*;
-import javafx.fxml.*;
-import javafx.geometry.*;
-import javafx.scene.*;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.stage.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class AddProductController implements Initializable {
 	@FXML private TextField nameField, swNameField, priceField, dietField,
@@ -26,8 +34,8 @@ public class AddProductController implements Initializable {
 	// Product categories
 	private final ObservableList<String> categories = FXCollections.observableArrayList(
 		"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
-		"drinks", "fries", "meal", "meal_burger", "meal_drinks", "meal_fries",
-		"meal_nugget", "meal_sauce", "meat", "nuggets", "sauce", "vegetable"
+		"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
+		"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
 	);
 
 	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
@@ -91,6 +99,11 @@ public class AddProductController implements Initializable {
 			// Add the product to the database
 			dao.addProduct(category, new Product(0, name, swName, price, diet,
 				stock, desc, size, swDesc));
+
+			if (currentImageFile != null) {
+				dao.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+			}
+	
 
 			showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
 			clearFields(); // Clear the fields after successful addition
