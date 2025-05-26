@@ -1,13 +1,14 @@
 package org.example;
 
-import java.io.*;
-import java.sql.*;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+import static org.example.Babel.$;
+import org.example.ui.SceneManager;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-
-import org.example.ui.SceneManager;
-import static org.example.Babel.$;
 
 public class App extends Application {
 	@Override
@@ -31,6 +32,25 @@ public class App extends Application {
 			System.err.println("Failed to initialize Babel");
 			System.exit(1);
 		}
+		checkAllItemPictures();
 		launch(args);
 	}
+
+	public static void checkAllItemPictures() {
+		DatabaseManager db = new DatabaseManager();
+		List<Item> items =  Item.loadItems();
+		boolean itmsHavePic = true;
+		for (Item itm : items) {
+			if (!itm.hasPicture()) {
+				System.out.println("Misisng picture for: " + itm.getEnglishName());
+				db.loadItemPics(itm.getCategory(), itm.getEnglishName());
+				itmsHavePic = false;
+			}
+		}
+		if (itmsHavePic) {
+			System.out.println("All items have their picture");
+		}
+
+	}
+
 }
