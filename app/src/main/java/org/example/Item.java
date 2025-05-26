@@ -1,8 +1,9 @@
 package org.example;
 
-import java.util.*;
-
-import org.example.Babel;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 public class Item {
 	public int price, stock, count;
@@ -47,6 +48,12 @@ public class Item {
 		return allItems;
 	}
 
+	public boolean hasPicture() {
+		return getClass().getResource("/images/" + this.name + ".png") != null;
+	}
+
+
+
 	// #regionregion set-get
 
 	public String getName() {
@@ -62,6 +69,8 @@ public class Item {
 		return Babel.language() == Babel.Language.EN
 			? this.description : this.swedishDescription;
 	}
+
+	public String getCategory() {return this.category;}
 
 	@Override
 	public boolean equals(Object o) {
