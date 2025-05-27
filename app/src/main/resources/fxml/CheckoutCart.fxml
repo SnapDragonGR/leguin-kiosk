@@ -26,12 +26,12 @@
 	<center>
 		<VBox alignment="CENTER">
 			<padding>
-				<Insets left="100" right="100"/>
+				<Insets left="200" right="200"/>
 			</padding>
 			<ScrollPane fx:id="scroll" fitToWidth="true"
 						style="-fx-background-color: white; -fx-background: white; -fx-background-radius: 15;"
-						VBox.vgrow="ALWAYS" maxHeight="500">
-					<VBox fx:id="vboxItems" spacing="15" alignment="CENTER">
+						maxWidth="600" maxHeight="500" VBox.vgrow="ALWAYS">
+					<VBox fx:id="vboxItems" spacing="15" alignment="CENTER" maxWidth="550">
 						<padding>
 							<Insets top="20" right="20" bottom="20" left="20"/>
 						</padding>
@@ -45,9 +45,9 @@
 			<padding>
 				<Insets top="20" bottom="20"/>
 			</padding>
-			<HBox alignment="CENTER" spacing="30.0" style="-fx-background-color: transparent;">
+			<HBox alignment="CENTER" spacing="30.0" maxWidth="800" style="-fx-background-color: transparent;">
 				<padding>
-					<Insets left="100" right="100"/>
+					<Insets left="20" right="20"/>
 				</padding>
 				<Button fx:id="coupon" prefHeight="80.0" prefWidth="200.0"
 						style="-fx-font-size: 28px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;" />
