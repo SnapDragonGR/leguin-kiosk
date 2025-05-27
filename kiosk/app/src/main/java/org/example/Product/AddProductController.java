@@ -36,14 +36,14 @@ public class AddProductController implements Initializable {
     private final ObservableList<String> categories = FXCollections.observableArrayList(
             "bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
             "drinks", "fries", "meal", "meal_burger", "meal_drinks", "meal_fries",
-            "meal_nugget", "meal_sauce", "meat", "nuggets", "sauce", "vegetable"
+            "meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable", "dessert"
     );
 
     // Diet restriction options
     private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
 
     // Size options
-    private final String[] sizeOptions = {"Small", "Medium", "Large", "XL", "Standard"};
+    private final String[] sizeOptions = {"S", "M", "L", "XL"};
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {

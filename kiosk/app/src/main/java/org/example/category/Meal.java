@@ -13,7 +13,7 @@ public class Meal {
     private int stock;
     private String dietRestriction;
     private byte[] image;
-    private boolean kidsSize;
+    private boolean kidsSize = false;
     private List<MealComponent> components = new ArrayList<>();
 
 
@@ -74,12 +74,7 @@ public class Meal {
     public String getDietRestriction() {
         return dietRestriction;
     }
-    public List<MealComponent> getComponents() { return components; }
-    public void setComponents(List<MealComponent> components) { this.components = components; }
 
-    public void addComponent(MealComponent component) {
-        this.components.add(component);
-    }
 
     @Override
     public String toString() {
