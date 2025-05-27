@@ -77,8 +77,8 @@ public class DatabaseManager {
 			if (rs.next()) {
 				Blob blob = rs.getBlob(imageCol);
 				if (blob != null) {
-					
-					String filename = "src/main/resources/images/" + itemName + ".png";
+        			String filename = "src/main/resources/images/" + 
+                         itemName.toLowerCase().replace(" ", "-") + ".png";
 					try (FileOutputStream fs = new FileOutputStream(filename)) {
 						byte[] bf = blob.getBytes(1, (int) blob.length());
 						fs.write(bf);
