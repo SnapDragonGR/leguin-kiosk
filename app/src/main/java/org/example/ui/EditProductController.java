@@ -83,6 +83,7 @@ public class EditProductController {
 
 			if (currentImageFile != null) {
 				dao.saveItemPicToDB(name, tableName, currentImageFile.getAbsolutePath());
+				dao.loadItemPics(tableName, name);
 			}
 
 			// 5. If we get here, assume success
