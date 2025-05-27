@@ -67,12 +67,18 @@ public class CheckoutCartController {
 			Button nameButton = new Button(item.getName());
 			nameButton.setPrefWidth(300);
 			nameButton.setMouseTransparent(true);
+			nameButton.setStyle("-fx-font-size: 24px; -fx-background-color: #E5E5E5; -fx-text-fill: #333333; -fx-background-radius: 15;");
 
 			Button quantityBtn = new Button(String.valueOf(item.count));
 			quantityBtn.setMouseTransparent(true);
+			quantityBtn.setStyle("-fx-font-size: 24px; -fx-background-color: #333333; -fx-text-fill: white; -fx-background-radius: 15;");
 
 			Button addBtn = new Button("+");
 			Button delBtn = new Button("−");
+			String buttonStyle = "-fx-font-size: 24px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15; -fx-min-width: 40px;";
+			addBtn.setStyle(buttonStyle);
+			delBtn.setStyle(buttonStyle);
+
 			addBtn.setOnAction(e -> {
 				cart.add(item);
 				quantityBtn.setText($("%,d", item.count));
