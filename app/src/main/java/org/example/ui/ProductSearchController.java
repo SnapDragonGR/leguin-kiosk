@@ -256,7 +256,7 @@ public class ProductSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/DeleteConfirmation.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DeleteConfirmation.fxml"));
 			Parent root = loader.load();
 
 			// Get controller and initialize with selected product
