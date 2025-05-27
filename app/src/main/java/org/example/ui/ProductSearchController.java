@@ -201,7 +201,7 @@ public class ProductSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/ProductEdit.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductEdit.fxml"));
 			Parent root = loader.load();
 
 			// Get controller and initialize with selected product
