@@ -102,6 +102,7 @@ public class AddProductController implements Initializable {
 
 			if (currentImageFile != null) {
 				dao.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
+				dao.loadItemPics(category, name);
 			}
 	
 
