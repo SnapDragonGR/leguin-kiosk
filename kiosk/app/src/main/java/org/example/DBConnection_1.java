@@ -11,4 +11,15 @@ public class DBConnection_1 {
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
+
+    public static void main(String[] args) {
+        try (Connection connection = getConnection()) {
+            System.out.println("✅ Connected to DB: " + connection.getCatalog());
+            System.out.println("✅ DB URL: " + connection.getMetaData().getURL());
+        } catch (SQLException e) {
+            System.err.println("❌ Failed to connect to DB");
+            e.printStackTrace();
+        }
+    }
+
 }

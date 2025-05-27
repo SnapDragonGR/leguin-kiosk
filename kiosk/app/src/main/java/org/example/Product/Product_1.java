@@ -21,6 +21,7 @@ public class Product_1 {
         this.productPrice = 0.0;
         this.isKidsSize = false;
         this.breadId = 0;
+
     }
 
     public Product_1(int id, String name, String swName, double price, String diet, int stock, String desc, String size, String swDesc) {
