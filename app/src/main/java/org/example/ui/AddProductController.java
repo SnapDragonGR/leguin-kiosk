@@ -39,7 +39,9 @@ public class AddProductController implements Initializable {
 	);
 
 	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
-	private final String[] sizeOptions = {"Small", "Medium", "Large", "XL", "Standard"};
+	//private final String[] sizeOptions = {"Small", "Medium", "Large", "XL", "Standard"};
+	// size in db is varchar 3
+	private final String[] sizeOptions = {"S", "M", "std" ,  "L", "XL"};
 
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
