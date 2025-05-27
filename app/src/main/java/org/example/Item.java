@@ -49,7 +49,8 @@ public class Item {
 	}
 
 	public boolean hasPicture() {
-		return getClass().getResource("/images/" + this.name + ".png") != null;
+		String imagePath = "/images/" + this.name.toLowerCase().replace(" ", "-") + ".png";
+		return getClass().getResource(imagePath) != null;
 	}
 
 
