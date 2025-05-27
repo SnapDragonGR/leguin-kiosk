@@ -1,6 +1,11 @@
 package org.example.ui;
 
 import java.io.InputStream;
+
+import static org.example.Babel.$;
+import org.example.Cart;
+import org.example.Item;
+
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,9 +13,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
-
-import org.example.*;
-import static org.example.Babel.$;
 
 public class ItemDetailsPageController {
 	private Item currentItem;
@@ -75,7 +77,7 @@ public class ItemDetailsPageController {
 	}
 
 	private void loadItemImage(String itemName) {
-		String imagePath = "/images/" + itemName.toLowerCase() + ".png";
+		String imagePath = "/images/" + itemName.toLowerCase().replace(" ", "-") + ".png";
 		try {
 			InputStream is = getClass().getResourceAsStream(imagePath);
 			if (is == null) {
