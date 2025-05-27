@@ -38,7 +38,7 @@ public class AddProductController implements Initializable {
 		"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
 	);
 
-	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
+	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free", "Halal", "Kosher", "Sugar Free"};
 	//private final String[] sizeOptions = {"Small", "Medium", "Large", "XL", "Standard"};
 	// size in db is varchar 3
 	private final String[] sizeOptions = {"S", "M", "std" ,  "L", "XL"};
