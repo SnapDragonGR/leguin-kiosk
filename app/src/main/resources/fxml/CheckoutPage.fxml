@@ -5,25 +5,54 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-			fx:controller="org.example.CheckoutController">
-	<children>
-		<VBox alignment="CENTER" spacing="20" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
-			  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
-			<VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-border-color: lightgray; -fx-border-radius: 10; -fx-background-radius: 10;">
-				<Label fx:id="totalLabel" text="Total: 0 kr" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
-				<Label fx:id="orderLabel" text="Order #: 0000" style="-fx-font-size: 16px;" />
-				<Label fx:id="timeLabel" text="Estimated Time: 0 min" style="-fx-font-size: 16px;" />
-				<Label text="Choose Payment Method:" style="-fx-font-size: 16px;" />
+<BorderPane xmlns="http://javafx.com/javafx"
+			xmlns:fx="http://javafx.com/fxml"
+			fx:controller="org.example.ui.CheckoutController"
+			style="-fx-background-color: #E5E5E5;">
 
-				<HBox alignment="CENTER" spacing="20">
-					<Button fx:id="cashButton" text="Cash" style="-fx-pref-width: 100px;" />
-					<Button fx:id="cardButton" text="Card" style="-fx-pref-width: 100px;" />
+	<top>
+		<Text text="Checkout"
+			  style="-fx-font-size: 48px; -fx-fill: #333333;"
+			  BorderPane.alignment="CENTER">
+			<BorderPane.margin>
+				<Insets top="20" bottom="20"/>
+			</BorderPane.margin>
+		</Text>
+	</top>
+
+	<center>
+		<VBox alignment="CENTER">
+			<padding>
+				<Insets left="200" right="200"/>
+			</padding>
+			<VBox alignment="CENTER" spacing="30"
+				  style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 40;"
+				  maxWidth="600">
+
+				<Label fx:id="totalLabel"
+					   style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+
+				<Label fx:id="orderLabel"
+					   style="-fx-font-size: 28px; -fx-text-fill: #666666;"/>
+
+				<Label fx:id="timeLabel"
+					   style="-fx-font-size: 28px; -fx-text-fill: #666666;"/>
+
+				<Label style="-fx-font-size: 28px; -fx-text-fill: #333333;"/>
+
+				<HBox alignment="CENTER" spacing="40">
+					<Button fx:id="cashButton"
+							prefHeight="80" prefWidth="200"
+							style="-fx-font-size: 28px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;"/>
+
+					<Button fx:id="cardButton"
+							prefHeight="80" prefWidth="200"
+							style="-fx-font-size: 28px; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;"/>
 				</HBox>
 
-				<Label fx:id="thanksLabel" text="" wrapText="true"
-					   style="-fx-font-size: 16px; -fx-text-fill: green; -fx-padding: 10;" />
+				<Label fx:id="thanksLabel" wrapText="true"
+					   style="-fx-font-size: 24px; -fx-text-fill: #4CAF50; -fx-padding: 20;"/>
 			</VBox>
 		</VBox>
-	</children>
-</AnchorPane>
+	</center>
+</BorderPane>
