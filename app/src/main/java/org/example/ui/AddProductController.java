@@ -51,7 +51,7 @@ public class AddProductController implements Initializable {
 
 		// Set up tooltips for fields
 		dietField.setPromptText("e.g., Vegetarian, Vegan, Gluten-Free");
-		sizeField.setPromptText("e.g., Small, Medium, Large");
+		sizeField.setPromptText("e.g., Small, Medium, Standard, Large, Extra Large");
 	}
 
 	@FXML
