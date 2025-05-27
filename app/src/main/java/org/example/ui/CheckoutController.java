@@ -27,6 +27,8 @@ public class CheckoutController {
 		totalLabel.setText($("Total: %d kr", total));
 		orderLabel.setText($("Order #: %04d", orderNumber));
 		timeLabel.setText($("Estimated Time: %d min", estimatedTime));
+		cashButton.setText($("Cash"));
+		cardButton.setText($("Card"));
 
 		PauseTransition autoReturn = new PauseTransition(Duration.seconds(15));
 		autoReturn.setOnFinished(e -> SceneManager.getInstance().goHome());
