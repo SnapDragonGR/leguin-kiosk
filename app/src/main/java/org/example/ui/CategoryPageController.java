@@ -106,25 +106,30 @@ public class CategoryPageController {
 
 		VBox box = new VBox(15, iv, label);
 		box.setAlignment(Pos.CENTER);
-		box.setStyle(
-			"-fx-cursor: hand;" +
-			"-fx-background-color: #f0f0f0;" +
-			"-fx-background-radius: 15;" +
-			"-fx-padding: 20;" +
-			"-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" +
-			"-fx-min-width: 300;" +
-			"-fx-min-height: 350;"
-		);
+		box.setStyle("""
+			-fx-cursor: hand;
+			-fx-background-color: white;
+			-fx-background-radius: 15;
+			-fx-padding: 20;
+			-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
+			-fx-min-width: 300;
+			-fx-min-height: 350;
+		""");
 		box.setOnMouseEntered(e ->
-			box.setStyle(box.getStyle() +
-						 "-fx-background-color: #f8f8f8;" +
-						 "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
+			box.setStyle(
+				box.getStyle()
+				+ "-fx-background-color: #f8f8f8;"
+				+ "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 4);"
 			)
 		);
 		box.setOnMouseExited(e ->
-			box.setStyle(box.getStyle().replace("-fx-background-color: #f8f8f8;", "-fx-background-color: white;")
-				.replace("rgba(0,0,0,0.3), 15, 0, 0, 4", "rgba(0,0,0,0.2), 10, 0, 0, 2")
-			)
+			box.setStyle(box.getStyle().replace(
+				"-fx-background-color: #f8f8f8;",
+				"-fx-background-color: white;"
+			).replace(
+				"rgba(0,0,0,0.3), 15, 0, 0, 4",
+				"rgba(0,0,0,0.2), 10, 0, 0, 2"
+			))
 		);
 
 		box.setOnMouseClicked(e -> handleCategoryClick(titleName, tableName));

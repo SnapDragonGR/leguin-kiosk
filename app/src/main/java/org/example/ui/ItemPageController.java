@@ -62,7 +62,7 @@ public class ItemPageController {
 		box.setAlignment(Pos.CENTER);
 		box.setStyle("""
 			-fx-cursor: hand;
-			-fx-background-color: #f0f0f0;
+			-fx-background-color: white;
 			-fx-background-radius: 15;
 			-fx-padding: 20;
 			-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
