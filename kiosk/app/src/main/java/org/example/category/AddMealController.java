@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.Objects;
 
 
 public class AddMealController {
@@ -32,7 +33,7 @@ public class AddMealController {
     @FXML private TextArea descField;
     @FXML private TextArea swDescField;
     @FXML private ImageView imageView;
-    @FXML private Button backButton;
+    @FXML private Button handleBack;
     @FXML private Button createMealButton;
 
     // to hold the raw bytes of the selected image
@@ -140,16 +141,10 @@ public class AddMealController {
             ex.printStackTrace();
         }
     }
+    @FXML
+    public void handleBackButton(ActionEvent event) {
+        handleBack.setOnAction(e -> ((Stage) handleBack.getScene().getWindow()).close());
 
-    public void handleBack(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("previous_screen.fxml"));
-            Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            showAlert(Alert.AlertType.ERROR, "Navigation Error",
-                    "Could not return to previous screen.");
-        }
     }
 
 

@@ -50,8 +50,7 @@ public class mealAddProductController implements Initializable {
 
         // Set up product type combo box
         ObservableList<String> productTypes = FXCollections.observableArrayList(
-                "burger", "bread", "burger_meat", "drink", "fries", "sauce",
-                "vegetable", "nugget", "dessert"
+                "burger", "drink", "fries", "sauce", "nugget", "dessert"
         );
         productTypeComboBox.setItems(productTypes);
         productTypeComboBox.getSelectionModel().selectFirst();
