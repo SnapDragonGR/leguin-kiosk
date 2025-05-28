@@ -1,15 +1,20 @@
 package org.example;
 
-import java.io.*;
+import java.io.File;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert.*;
-import javafx.stage.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 public class EditProductController {
 	@FXML private Label selectedFileLabel;
@@ -73,6 +78,13 @@ public class EditProductController {
 
 			// 4. Execute update
 			dao.updateProductData(tableName, tableName + "_id", productId, updatedData);
+
+			String name = nameField.getText().trim();
+
+			if (currentImageFile != null) {
+				dao.saveItemPicToDB(name, tableName, currentImageFile.getAbsolutePath());
+				dao.loadItemPics(tableName, name);
+			}
 
 			// 5. If we get here, assume success
 			showAlert("Success", "Product updated successfully",
