@@ -145,4 +145,32 @@ public class mealsCRUD {
         }
     }
 
+    public List<Map<String, Object>> getMealProductsWithDetails(int mealId, String productType) throws SQLException {
+        String sql = "SELECT mp.*, p.* FROM meal_" + productType + " mp " +
+                "JOIN " + productType + " p ON mp." + productType + "_id = p." + productType + "_id " +
+                "WHERE mp.meal_id = ?";
+
+        List<Map<String, Object>> results = new ArrayList<>();
+
+        try (Connection conn = DBConnection_1.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, mealId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                ResultSetMetaData meta = rs.getMetaData();
+                int colCount = meta.getColumnCount();
+
+                while (rs.next()) {
+                    Map<String, Object> row = new HashMap<>();
+                    for (int i = 1; i <= colCount; i++) {
+                        row.put(meta.getColumnName(i), rs.getObject(i));
+                    }
+                    results.add(row);
+                }
+            }
+        }
+
+        return results;
+    }
 }

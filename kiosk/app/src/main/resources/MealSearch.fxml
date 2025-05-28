@@ -11,9 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" prefHeight="560.0" prefWidth="850.0" spacing="15.0"
-      xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.Product.MealSearchController">
+<VBox alignment="TOP_CENTER" prefHeight="560.0" prefWidth="850.0" spacing="15.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Product.MealSearchController">
    <padding>
       <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
    </padding>
@@ -33,6 +31,7 @@
             <ComboBox fx:id="productTypeComboBox" prefHeight="30.0" prefWidth="150.0" />
             <TextField fx:id="searchField" prefHeight="30.0" prefWidth="300.0" promptText="Enter meal name to search" />
             <Button mnemonicParsing="false" onAction="#handleSearch" prefHeight="30.0" text="Search" />
+            <Button fx:id="createButton1" mnemonicParsing="false" onAction="#handleCreate" prefHeight="26.0" prefWidth="121.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Create" />
          </children>
       </HBox>
       <TableView fx:id="productTable" prefHeight="350.0" prefWidth="820.0" VBox.vgrow="ALWAYS">
@@ -47,12 +46,14 @@
             <TableColumn fx:id="dietColumn" prefWidth="100.0" text="Diet Restriction" />
          </columns>
       </TableView>
-      <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="200.0" spacing="15.0">
+      <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="669.0" spacing="15.0">
          <children>
-            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDelete" prefWidth="100.0"
-                    text="Delete" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
-            <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" prefWidth="100.0"
-                    text="Edit" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+            <Button fx:id="deleteButton1" mnemonicParsing="false" onAction="#handleDelete" prefWidth="100.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Back" />
+            <HBox prefHeight="100.0" prefWidth="200.0" />
+            <HBox prefHeight="100.0" prefWidth="200.0" />
+            <HBox prefHeight="100.0" prefWidth="200.0" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDelete" prefWidth="100.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Delete" />
+            <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" prefWidth="100.0" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Edit" />
          </children>
       </HBox>
    </children>
