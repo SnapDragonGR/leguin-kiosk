@@ -45,7 +45,7 @@
 				<TableColumn fx:id="priceColumn" prefWidth="100.0" text="Price" />
 				<TableColumn fx:id="stockColumn" prefWidth="100.0" text="Stock" />
 				<TableColumn fx:id="dietColumn" prefWidth="150.0" text="Diet Restriction" />
-            	<TableColumn fx:id="imageColumn" prefWidth="93.0" text="Image" />
+				<TableColumn fx:id="imageColumn" prefWidth="93.0" text="Image" />
 			</columns>
 		</TableView>
 		<HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="15.0">

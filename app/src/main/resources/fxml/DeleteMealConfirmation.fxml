@@ -9,27 +9,27 @@
 <?import javafx.scene.text.Text?>
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      prefHeight="250.0" prefWidth="450.0" spacing="20.0" xmlns="http://javafx.com/javafx/16"
-      xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.DeleteConfirmationMealController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <children>
-        <Label text="Confirm Delete Meal" textAlignment="CENTER">
-            <font>
-                <Font name="System Bold" size="18.0" />
-            </font>
-        </Label>
-        <Text fx:id="confirmText" strokeType="OUTSIDE" strokeWidth="0.0"
-              text="Are you sure you want to delete this meal?" textAlignment="CENTER"
-              wrappingWidth="400.0" />
-        <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="30.0">
-            <children>
-                <Button mnemonicParsing="false" onAction="#handleCancel" prefWidth="100.0" text="Cancel"
-                        style="-fx-background-color: #95a5a6; -fx-text-fill: white;" />
-                <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#handleConfirm" prefWidth="100.0"
-                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Delete" />
-            </children>
-        </HBox>
-    </children>
+	  prefHeight="250.0" prefWidth="450.0" spacing="20.0" xmlns="http://javafx.com/javafx/16"
+	  xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.DeleteConfirmationMealController">
+	<padding>
+		<Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+	</padding>
+	<children>
+		<Label text="Confirm Delete Meal" textAlignment="CENTER">
+			<font>
+				<Font name="System Bold" size="18.0" />
+			</font>
+		</Label>
+		<Text fx:id="confirmText" strokeType="OUTSIDE" strokeWidth="0.0"
+			  text="Are you sure you want to delete this meal?" textAlignment="CENTER"
+			  wrappingWidth="400.0" />
+		<HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="30.0">
+			<children>
+				<Button mnemonicParsing="false" onAction="#handleCancel" prefWidth="100.0" text="Cancel"
+						style="-fx-background-color: #95a5a6; -fx-text-fill: white;" />
+				<Button fx:id="confirmButton" mnemonicParsing="false" onAction="#handleConfirm" prefWidth="100.0"
+						style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Delete" />
+			</children>
+		</HBox>
+	</children>
 </VBox>

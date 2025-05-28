@@ -12,8 +12,8 @@
 <?import javafx.scene.text.Font?>
 
 <VBox alignment="TOP_CENTER" prefHeight="560.0" prefWidth="850.0" spacing="15.0"
-      xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.ui.MealSearchController">
+	  xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1"
+	  fx:controller="org.example.ui.MealSearchController">
 	<padding>
 		<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
 	</padding>

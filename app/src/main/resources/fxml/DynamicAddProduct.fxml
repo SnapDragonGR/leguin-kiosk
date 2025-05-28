@@ -5,22 +5,22 @@
 <?import javafx.scene.layout.*?>
 
 <VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.ui.DynamicAddProductController"
-      style="-fx-padding: 20;">
-    <Label text="Dynamic Product Entry Form" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+	  fx:controller="org.example.ui.DynamicAddProductController"
+	  style="-fx-padding: 20;">
+	<Label text="Dynamic Product Entry Form" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
 
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Select Table:"/>
-        <ChoiceBox fx:id="tableChoiceBox" prefWidth="200"/>
-    </HBox>
+	<HBox spacing="10" alignment="CENTER_LEFT">
+		<Label text="Select Table:"/>
+		<ChoiceBox fx:id="tableChoiceBox" prefWidth="200"/>
+	</HBox>
 
-    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-        <VBox fx:id="formContainer" spacing="10"/>
-    </ScrollPane>
+	<ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+		<VBox fx:id="formContainer" spacing="10"/>
+	</ScrollPane>
 
-    <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Clear" onAction="#clearForm"/>
-        <Button fx:id="submitButton" text="Add Product" onAction="#handleSubmit"
-                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
-    </HBox>
+	<HBox spacing="10" alignment="CENTER_RIGHT">
+		<Button text="Clear" onAction="#clearForm"/>
+		<Button fx:id="submitButton" text="Add Product" onAction="#handleSubmit"
+				style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+	</HBox>
 </VBox>

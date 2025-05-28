@@ -9,250 +9,250 @@
 <?import javafx.collections.FXCollections?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="">
-    <top>
-        <!-- Header Section -->
-        <VBox styleClass="header-section">
-            <padding>
-                <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
-            </padding>
-            <Label text="Meal Content Administration" styleClass="main-title">
-                <font>
-                    <Font name="System Bold" size="28.0" />
-                </font>
-            </Label>
-            <Label text="View and manage meal compositions" styleClass="subtitle">
-                <font>
-                    <Font size="14.0" />
-                </font>
-            </Label>
-        </VBox>
-    </top>
+	<top>
+		<!-- Header Section -->
+		<VBox styleClass="header-section">
+			<padding>
+				<Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+			</padding>
+			<Label text="Meal Content Administration" styleClass="main-title">
+				<font>
+					<Font name="System Bold" size="28.0" />
+				</font>
+			</Label>
+			<Label text="View and manage meal compositions" styleClass="subtitle">
+				<font>
+					<Font size="14.0" />
+				</font>
+			</Label>
+		</VBox>
+	</top>
 
-    <center>
-        <VBox spacing="20.0">
-            <padding>
-                <Insets bottom="30.0" left="30.0" right="30.0" top="20.0" />
-            </padding>
+	<center>
+		<VBox spacing="20.0">
+			<padding>
+				<Insets bottom="30.0" left="30.0" right="30.0" top="20.0" />
+			</padding>
 
-            <!-- Search and Filter Controls -->
-            <HBox spacing="15.0" styleClass="control-bar">
-                <padding>
-                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                </padding>
+			<!-- Search and Filter Controls -->
+			<HBox spacing="15.0" styleClass="control-bar">
+				<padding>
+					<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+				</padding>
 
-                <!-- Search Box -->
-                <TextField fx:id="searchField" promptText="Search meals by name or description..."
-                           prefWidth="300.0" styleClass="search-field">
-                    <HBox.hgrow>ALWAYS</HBox.hgrow>
-                </TextField>
+				<!-- Search Box -->
+				<TextField fx:id="searchField" promptText="Search meals by name or description..."
+						   prefWidth="300.0" styleClass="search-field">
+					<HBox.hgrow>ALWAYS</HBox.hgrow>
+				</TextField>
 
-                <!-- Filter Options -->
-                <ComboBox fx:id="dietFilterCombo" promptText="Diet Restrictions"
-                          prefWidth="150.0" styleClass="filter-combo">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="All" />
-                            <String fx:value="Vegetarian" />
-                            <String fx:value="Vegan" />
-                            <String fx:value="Gluten-Free" />
-                            <String fx:value="Dairy-Free" />
-                        </FXCollections>
-                    </items>
-                </ComboBox>
+				<!-- Filter Options -->
+				<ComboBox fx:id="dietFilterCombo" promptText="Diet Restrictions"
+						  prefWidth="150.0" styleClass="filter-combo">
+					<items>
+						<FXCollections fx:factory="observableArrayList">
+							<String fx:value="All" />
+							<String fx:value="Vegetarian" />
+							<String fx:value="Vegan" />
+							<String fx:value="Gluten-Free" />
+							<String fx:value="Dairy-Free" />
+						</FXCollections>
+					</items>
+				</ComboBox>
 
-                <CheckBox fx:id="kidsOnlyCheckbox" text="Kids Meals Only" styleClass="filter-checkbox" />
+				<CheckBox fx:id="kidsOnlyCheckbox" text="Kids Meals Only" styleClass="filter-checkbox" />
 
-                <Button fx:id="refreshButton" text="Refresh" styleClass="action-button"
-                        onAction="#handleRefresh" />
-            </HBox>
+				<Button fx:id="refreshButton" text="Refresh" styleClass="action-button"
+						onAction="#handleRefresh" />
+			</HBox>
 
-            <!-- Main Content Area -->
-            <SplitPane dividerPositions="0.3" styleClass="main-split">
+			<!-- Main Content Area -->
+			<SplitPane dividerPositions="0.3" styleClass="main-split">
 
-                <!-- Left Panel - Meals List -->
-                <VBox spacing="10.0">
-                    <padding>
-                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                    </padding>
+				<!-- Left Panel - Meals List -->
+				<VBox spacing="10.0">
+					<padding>
+						<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+					</padding>
 
-                    <Label text="Meals" styleClass="section-title">
-                        <font>
-                            <Font name="System Bold" size="16.0" />
-                        </font>
-                    </Label>
+					<Label text="Meals" styleClass="section-title">
+						<font>
+							<Font name="System Bold" size="16.0" />
+						</font>
+					</Label>
 
-                    <TableView fx:id="mealsTable" styleClass="meals-table">
-                        <columns>
-                            <TableColumn fx:id="mealIdColumn" text="ID" prefWidth="50.0" />
-                            <TableColumn fx:id="mealNameColumn" text="Name" prefWidth="150.0" />
-                            <TableColumn fx:id="mealPriceColumn" text="Price" prefWidth="80.0" />
-                            <TableColumn fx:id="mealStockColumn" text="Stock" prefWidth="60.0" />
-                            <TableColumn fx:id="kidsSize" text="Kids" prefWidth="50.0" />
-                        </columns>
-                    </TableView>
-                </VBox>
+					<TableView fx:id="mealsTable" styleClass="meals-table">
+						<columns>
+							<TableColumn fx:id="mealIdColumn" text="ID" prefWidth="50.0" />
+							<TableColumn fx:id="mealNameColumn" text="Name" prefWidth="150.0" />
+							<TableColumn fx:id="mealPriceColumn" text="Price" prefWidth="80.0" />
+							<TableColumn fx:id="mealStockColumn" text="Stock" prefWidth="60.0" />
+							<TableColumn fx:id="kidsSize" text="Kids" prefWidth="50.0" />
+						</columns>
+					</TableView>
+				</VBox>
 
-                <!-- Right Panel - Meal Details -->
-                <VBox spacing="15.0">
-                    <padding>
-                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                    </padding>
+				<!-- Right Panel - Meal Details -->
+				<VBox spacing="15.0">
+					<padding>
+						<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+					</padding>
 
-                    <!-- Meal Information Card -->
-                    <VBox spacing="10.0" styleClass="info-card">
-                        <padding>
-                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                        </padding>
+					<!-- Meal Information Card -->
+					<VBox spacing="10.0" styleClass="info-card">
+						<padding>
+							<Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+						</padding>
 
-                        <HBox spacing="20.0" alignment="CENTER_LEFT">
-                            <ImageView fx:id="mealImageView" fitHeight="100.0" fitWidth="100.0"
-                                       preserveRatio="true" styleClass="meal-image" />
+						<HBox spacing="20.0" alignment="CENTER_LEFT">
+							<ImageView fx:id="mealImageView" fitHeight="100.0" fitWidth="100.0"
+									   preserveRatio="true" styleClass="meal-image" />
 
-                            <VBox spacing="5.0">
-                                <Label fx:id="selectedMealName" text="Select a meal to view details"
-                                       styleClass="meal-name">
-                                    <font>
-                                        <Font name="System Bold" size="18.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="selectedMealNameSwedish" text="Swedish name"
-                                       styleClass="meal-name-swedish" />
-                                <HBox spacing="10.0">
-                                    <Label fx:id="selectedMealPrice" text="€00.0" styleClass="price-label" />
-                                    <Label fx:id="selectedMealStock" text="Stock: 0" styleClass="stock-label" />
-                                    <Label fx:id="selectedMealDiet" text="" styleClass="diet-label" />
-                                </HBox>
-                            </VBox>
-                        </HBox>
+							<VBox spacing="5.0">
+								<Label fx:id="selectedMealName" text="Select a meal to view details"
+									   styleClass="meal-name">
+									<font>
+										<Font name="System Bold" size="18.0" />
+									</font>
+								</Label>
+								<Label fx:id="selectedMealNameSwedish" text="Swedish name"
+									   styleClass="meal-name-swedish" />
+								<HBox spacing="10.0">
+									<Label fx:id="selectedMealPrice" text="€00.0" styleClass="price-label" />
+									<Label fx:id="selectedMealStock" text="Stock: 0" styleClass="stock-label" />
+									<Label fx:id="selectedMealDiet" text="" styleClass="diet-label" />
+								</HBox>
+							</VBox>
+						</HBox>
 
-                        <Separator />
+						<Separator />
 
-                        <VBox spacing="5.0">
-                            <Label text="Description:" styleClass="description-header">
-                                <font>
-                                    <Font name="System Bold" size="12.0" />
-                                </font>
-                            </Label>
-                            <TextArea fx:id="mealDescriptionArea" editable="false" wrapText="true"
-                                      prefRowCount="3" styleClass="description-text" />
+						<VBox spacing="5.0">
+							<Label text="Description:" styleClass="description-header">
+								<font>
+									<Font name="System Bold" size="12.0" />
+								</font>
+							</Label>
+							<TextArea fx:id="mealDescriptionArea" editable="false" wrapText="true"
+									  prefRowCount="3" styleClass="description-text" />
 
-                            <Label text="Swedish Description:" styleClass="description-header">
-                                <font>
-                                    <Font name="System Bold" size="12.0" />
-                                </font>
-                            </Label>
-                            <TextArea fx:id="mealDescriptionSwedishArea" editable="false" wrapText="true"
-                                      prefRowCount="3" styleClass="description-text" />
-                        </VBox>
-                    </VBox>
+							<Label text="Swedish Description:" styleClass="description-header">
+								<font>
+									<Font name="System Bold" size="12.0" />
+								</font>
+							</Label>
+							<TextArea fx:id="mealDescriptionSwedishArea" editable="false" wrapText="true"
+									  prefRowCount="3" styleClass="description-text" />
+						</VBox>
+					</VBox>
 
-                    <!-- Meal Components Section -->
-                    <TabPane fx:id="componentsTabPane" styleClass="components-tabs">
+					<!-- Meal Components Section -->
+					<TabPane fx:id="componentsTabPane" styleClass="components-tabs">
 
-                        <!-- Nuggets Tab -->
-                        <Tab text="Nuggets" closable="false">
-                            <VBox spacing="10.0">
-                                <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                </padding>
+						<!-- Nuggets Tab -->
+						<Tab text="Nuggets" closable="false">
+							<VBox spacing="10.0">
+								<padding>
+									<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+								</padding>
 
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <Label text="Nuggets in this meal:" styleClass="component-header" />
-                                    <Label fx:id="nuggetCountLabel" text="0 items" styleClass="count-label" />
-                                </HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10.0">
+									<Label text="Nuggets in this meal:" styleClass="component-header" />
+									<Label fx:id="nuggetCountLabel" text="0 items" styleClass="count-label" />
+								</HBox>
 
-                                <TableView fx:id="nuggetsTable" styleClass="component-table">
-                                    <columns>
-                                        <TableColumn fx:id="nuggetIdColumn" text="ID" prefWidth="50.0" />
-                                        <TableColumn fx:id="nuggetNameColumn" text="Nugget Name" prefWidth="200.0" />
-                                        <TableColumn fx:id="nuggetCountColumn" text="Quantity" prefWidth="80.0" />
-                                    </columns>
-                                </TableView>
-                            </VBox>
-                        </Tab>
+								<TableView fx:id="nuggetsTable" styleClass="component-table">
+									<columns>
+										<TableColumn fx:id="nuggetIdColumn" text="ID" prefWidth="50.0" />
+										<TableColumn fx:id="nuggetNameColumn" text="Nugget Name" prefWidth="200.0" />
+										<TableColumn fx:id="nuggetCountColumn" text="Quantity" prefWidth="80.0" />
+									</columns>
+								</TableView>
+							</VBox>
+						</Tab>
 
-                        <!-- Desserts Tab -->
-                        <Tab text="Desserts" closable="false">
-                            <VBox spacing="10.0">
-                                <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                </padding>
+						<!-- Desserts Tab -->
+						<Tab text="Desserts" closable="false">
+							<VBox spacing="10.0">
+								<padding>
+									<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+								</padding>
 
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <Label text="Desserts in this meal:" styleClass="component-header" />
-                                    <Label fx:id="dessertCountLabel" text="0 items" styleClass="count-label" />
-                                </HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10.0">
+									<Label text="Desserts in this meal:" styleClass="component-header" />
+									<Label fx:id="dessertCountLabel" text="0 items" styleClass="count-label" />
+								</HBox>
 
-                                <TableView fx:id="dessertsTable" styleClass="component-table">
-                                    <columns>
-                                        <TableColumn fx:id="dessertIdColumn" text="ID" prefWidth="50.0" />
-                                        <TableColumn fx:id="dessertNameColumn" text="Dessert Name" prefWidth="200.0" />
-                                        <TableColumn fx:id="dessertCountColumn" text="Quantity" prefWidth="80.0" />
-                                    </columns>
-                                </TableView>
-                            </VBox>
-                        </Tab>
+								<TableView fx:id="dessertsTable" styleClass="component-table">
+									<columns>
+										<TableColumn fx:id="dessertIdColumn" text="ID" prefWidth="50.0" />
+										<TableColumn fx:id="dessertNameColumn" text="Dessert Name" prefWidth="200.0" />
+										<TableColumn fx:id="dessertCountColumn" text="Quantity" prefWidth="80.0" />
+									</columns>
+								</TableView>
+							</VBox>
+						</Tab>
 
-                        <!-- Fries Tab -->
-                        <Tab text="Fries" closable="false">
-                            <VBox spacing="10.0">
-                                <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                </padding>
+						<!-- Fries Tab -->
+						<Tab text="Fries" closable="false">
+							<VBox spacing="10.0">
+								<padding>
+									<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+								</padding>
 
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <Label text="Fries in this meal:" styleClass="component-header" />
-                                    <Label fx:id="friesCountLabel" text="0 items" styleClass="count-label" />
-                                </HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10.0">
+									<Label text="Fries in this meal:" styleClass="component-header" />
+									<Label fx:id="friesCountLabel" text="0 items" styleClass="count-label" />
+								</HBox>
 
-                                <TableView fx:id="friesTable" styleClass="component-table">
-                                    <columns>
-                                        <TableColumn fx:id="friesIdColumn" text="ID" prefWidth="50.0" />
-                                        <TableColumn fx:id="friesNameColumn" text="Fries Type" prefWidth="200.0" />
-                                        <TableColumn fx:id="friesCountColumn" text="Quantity" prefWidth="80.0" />
-                                    </columns>
-                                </TableView>
-                            </VBox>
-                        </Tab>
+								<TableView fx:id="friesTable" styleClass="component-table">
+									<columns>
+										<TableColumn fx:id="friesIdColumn" text="ID" prefWidth="50.0" />
+										<TableColumn fx:id="friesNameColumn" text="Fries Type" prefWidth="200.0" />
+										<TableColumn fx:id="friesCountColumn" text="Quantity" prefWidth="80.0" />
+									</columns>
+								</TableView>
+							</VBox>
+						</Tab>
 
-                        <!-- Drinks Tab -->
-                        <Tab text="Drinks" closable="false">
-                            <VBox spacing="10.0">
-                                <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                </padding>
+						<!-- Drinks Tab -->
+						<Tab text="Drinks" closable="false">
+							<VBox spacing="10.0">
+								<padding>
+									<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+								</padding>
 
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <Label text="Drinks in this meal:" styleClass="component-header" />
-                                    <Label fx:id="drinkCountLabel" text="0 items" styleClass="count-label" />
-                                </HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10.0">
+									<Label text="Drinks in this meal:" styleClass="component-header" />
+									<Label fx:id="drinkCountLabel" text="0 items" styleClass="count-label" />
+								</HBox>
 
-                                <TableView fx:id="drinksTable" styleClass="component-table">
-                                    <columns>
-                                        <TableColumn fx:id="drinkIdColumn" text="ID" prefWidth="50.0" />
-                                        <TableColumn fx:id="drinkNameColumn" text="Drink Name" prefWidth="200.0" />
-                                        <TableColumn fx:id="drinkCountColumn" text="Quantity" prefWidth="80.0" />
-                                    </columns>
-                                </TableView>
-                            </VBox>
-                        </Tab>
-                    </TabPane>
-                </VBox>
-            </SplitPane>
-        </VBox>
-    </center>
+								<TableView fx:id="drinksTable" styleClass="component-table">
+									<columns>
+										<TableColumn fx:id="drinkIdColumn" text="ID" prefWidth="50.0" />
+										<TableColumn fx:id="drinkNameColumn" text="Drink Name" prefWidth="200.0" />
+										<TableColumn fx:id="drinkCountColumn" text="Quantity" prefWidth="80.0" />
+									</columns>
+								</TableView>
+							</VBox>
+						</Tab>
+					</TabPane>
+				</VBox>
+			</SplitPane>
+		</VBox>
+	</center>
 
-    <bottom>
-        <!-- Status Bar -->
-        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="20.0">
-            <padding>
-                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
-            </padding>
+	<bottom>
+		<!-- Status Bar -->
+		<HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="20.0">
+			<padding>
+				<Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+			</padding>
 
-            <Label fx:id="statusLabel" text="Ready" styleClass="status-text" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="totalMealsLabel" text="Total Meals: 0" styleClass="status-text" />
-            <Label fx:id="lastUpdatedLabel" text="Last Updated: Never" styleClass="status-text" />
-        </HBox>
-    </bottom>
+			<Label fx:id="statusLabel" text="Ready" styleClass="status-text" />
+			<Region HBox.hgrow="ALWAYS" />
+			<Label fx:id="totalMealsLabel" text="Total Meals: 0" styleClass="status-text" />
+			<Label fx:id="lastUpdatedLabel" text="Last Updated: Never" styleClass="status-text" />
+		</HBox>
+	</bottom>
 </BorderPane>
