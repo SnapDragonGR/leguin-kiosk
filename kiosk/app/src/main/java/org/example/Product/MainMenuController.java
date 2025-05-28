@@ -25,7 +25,7 @@ public class MainMenuController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        databaseDAO = new DatabaseDAO_1();
+        DatabaseDAO_1= new DatabaseDAO_1();
     }
 
     @FXML

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import java.sql.SQLException;
 
@@ -16,7 +16,7 @@ public class DeleteConfirmationController {
 
   private String tableName;
   private int productId;
-  private DatabaseDAO dao = new DatabaseDAO();
+  private DatabaseDAO_1 dao = new DatabaseDAO_1();
   private ProductSearchController parentController;
 
   public void initData(String tableName, int id, String productName) {

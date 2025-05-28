@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -36,12 +36,12 @@ public class MealSearchController implements Initializable {
   @FXML private Button deleteButton;
   @FXML private Button editButton;
 
-  private DatabaseDAO databaseDAO;
+  private DatabaseDAO_1 databaseDAO;
   private ObservableList<MealData> mealList;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    databaseDAO = new DatabaseDAO();
+    databaseDAO  = new DatabaseDAO_1();
     mealList = FXCollections.observableArrayList();
 
     setupTableColumns();

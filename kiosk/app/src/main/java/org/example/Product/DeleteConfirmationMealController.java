@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -13,12 +13,12 @@ public class DeleteConfirmationMealController {
   @FXML private Text confirmText;
   @FXML private Button confirmButton;
 
-  private DatabaseDAO databaseDAO;
+  private DatabaseDAO_1 DatabaseDAO_1;
   private MealSearchController.MealData mealData;
   private MealSearchController parentController;
 
   public void initialize() {
-    databaseDAO = new DatabaseDAO();
+    DatabaseDAO_1 = new DatabaseDAO_1();
   }
 
   public void setMealData(MealSearchController.MealData mealData) {
@@ -34,7 +34,7 @@ public class DeleteConfirmationMealController {
   @FXML
   private void handleConfirm() {
     try {
-      databaseDAO.deleteMealCompletely(mealData.getActualMealId());
+      DatabaseDAO_1.deleteMealCompletely(mealData.getActualMealId());
 
       showInfo("Success", "Meal deleted successfully.");
 

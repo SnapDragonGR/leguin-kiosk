@@ -90,7 +90,7 @@ public class ProductSearchController implements Initializable {
 
   @Override
   public void initialize(URL url, ResourceBundle rb) {
-    databaseDAO = new DatabaseDAO_1();
+    databaseDAO  = new DatabaseDAO_1();
 
     // Set up table columns
     idColumn.setCellValueFactory(cellData -> cellData.getValue().id.asObject());

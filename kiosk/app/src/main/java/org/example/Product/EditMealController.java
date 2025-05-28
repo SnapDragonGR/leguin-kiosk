@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -18,12 +18,12 @@ public class EditMealController {
   @FXML private TextField dietField;
   @FXML private CheckBox kidsSizeCheckBox;
 
-  private DatabaseDAO databaseDAO;
+  private DatabaseDAO_1 DatabaseDAO_1;
   private MealSearchController.MealData mealData;
   private MealSearchController parentController;
 
   public void initialize() {
-    databaseDAO = new DatabaseDAO();
+    DatabaseDAO_1 = new DatabaseDAO_1();
   }
 
   public void setMealData(MealSearchController.MealData mealData) {
@@ -54,7 +54,7 @@ public class EditMealController {
     }
 
     try {
-      databaseDAO.updateMeal(
+      DatabaseDAO_1.updateMeal(
           mealData.getActualMealId(),
           nameField.getText().trim(),
           nameSwedishField.getText().trim(),
