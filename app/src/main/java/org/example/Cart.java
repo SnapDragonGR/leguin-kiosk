@@ -23,6 +23,14 @@ public class Cart {
 		items.put(x, n < 0 ? 0 : n);
 	}
 
+	public boolean emptyp() {
+		int n = items.entrySet()
+			.stream()
+			.mapToInt(Map.Entry::getValue)
+			.sum();
+		return n == 0;
+	}
+
 	public int total() {
 		return items.entrySet()
 			.stream()

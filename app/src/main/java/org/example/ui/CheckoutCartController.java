@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.*;
+import javafx.util.Pair;
 
 import org.example.*;
 import static org.example.Babel.$;
@@ -46,8 +47,17 @@ public class CheckoutCartController {
 		vboxItems.getChildren().clear();
 		Cart cart = Cart.getInstance();
 
+		List<Pair<Item, Label>> priceLabels = new ArrayList<>();
+		Runnable onItemChange = () -> {
+			for (var p : priceLabels)
+				p.getValue().setText($("Price: %,d kr", cart.total(p.getKey())));
+			checkout.setDisable(cart.emptyp());
+			totalPrice.setText($("Total Price: %,d kr", cart.total()));
+		};
+
 		for (Map.Entry<Item, Integer> ent : cart.items.entrySet()) {
 			Item i = ent.getKey();
+
 			VBox row = new VBox(10);
 			HBox row1 = new HBox(10);
 
@@ -87,28 +97,24 @@ public class CheckoutCartController {
 				-fx-fill: #828282;
 				-fx-font-size: 16px;
 			""");
-
-			Runnable updatePrice = () -> {
-				price.setText($("Price: %,d kr", cart.total(i)));
-				totalPrice.setText($("Total Price: %,d kr", cart.total()));
-			};
-			updatePrice.run();
+			priceLabels.add(new Pair(i, price));
 
 			addBtn.setOnAction(e -> {
 				cart.add(i);
 				quantityBtn.setText($("%,d", ent.getValue()));
-				updatePrice.run();
+				onItemChange.run();
 			});
 			delBtn.setOnAction(e -> {
 				cart.remove(i);
 				quantityBtn.setText($("%,d", ent.getValue()));
-				updatePrice.run();
+				onItemChange.run();
 			});
 
 			row1.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
 			row.getChildren().addAll(row1, price);
 			vboxItems.getChildren().add(row);
 		}
+		onItemChange.run();
 	}
 
 	@FXML
