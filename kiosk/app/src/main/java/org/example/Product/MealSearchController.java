@@ -3,9 +3,11 @@ package org.example.Product;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -38,7 +40,7 @@ public class MealSearchController implements Initializable {
   @FXML private TableColumn<MealData, String> dietColumn;
   @FXML private Button deleteButton;
   @FXML private Button editButton;
-
+@FXML private Button createButton;
   private DatabaseDAO_1 databaseDAO;
   private ObservableList<MealData> mealList;
 
@@ -332,4 +334,28 @@ public class MealSearchController implements Initializable {
     public double getActualMealPrice() { return actualMealPrice; }
     public int getActualMealStock() { return actualMealStock; }
   }
+
+  public void handleCreate(ActionEvent event){
+  try{
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/mealAdd.fxml"));
+    Parent root = loader.load();
+
+    // Create and configure the new stage
+    Stage mealStage = new Stage();
+    mealStage.setTitle("Create New Meal");
+    mealStage.setScene(new Scene(root));
+
+    // Set modality to block interaction with other windows
+    mealStage.initModality(Modality.APPLICATION_MODAL);
+    mealStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+    // Show the window
+    mealStage.showAndWait();
+
+  } catch (IOException e) {
+    showError("FXML Error",
+            "Could not open meal creation view");
+    e.printStackTrace();
+  }
+}
 }
