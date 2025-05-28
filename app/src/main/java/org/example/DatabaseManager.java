@@ -77,7 +77,7 @@ public class DatabaseManager {
 			if (rs.next()) {
 				Blob blob = rs.getBlob(imageCol);
 				if (blob != null) {
-        			String filename = "src/main/resources/images/" + 
+        			String filename = "src/main/resources/images/" +
                          itemName.toLowerCase().replace(" ", "-") + ".png";
 					try (FileOutputStream fs = new FileOutputStream(filename)) {
 						byte[] bf = blob.getBytes(1, (int) blob.length());
@@ -164,7 +164,7 @@ public class DatabaseManager {
 
 				Item item = new Item(
 					id, name, swedishName, description, swedishDesc, price,
-					dietRestriction, stock, 0, tableName);
+					dietRestriction, stock, tableName);
 				items.add(item);
 			}
 		} catch (SQLException e) {

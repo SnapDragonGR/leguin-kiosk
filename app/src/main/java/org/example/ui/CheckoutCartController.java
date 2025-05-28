@@ -48,10 +48,10 @@ public class CheckoutCartController {
 		vboxItems.getChildren().clear();
 		Cart cart = Cart.getInstance();
 
-		for (Item item : cart.items) {
+		for (Map.Entry<Item, Integer> ent : cart.items.entrySet()) {
 			HBox row = new HBox(10);
 
-			Button nameButton = new Button(item.getName());
+			Button nameButton = new Button(ent.getKey().getName());
 			nameButton.setPrefWidth(300);
 			nameButton.setMouseTransparent(true);
 			nameButton.setStyle("""
@@ -61,7 +61,7 @@ public class CheckoutCartController {
 				-fx-text-fill: #333333;
 			""");
 
-			Button quantityBtn = new Button(String.valueOf(item.count));
+			Button quantityBtn = new Button(String.valueOf(ent.getValue()));
 			quantityBtn.setMouseTransparent(true);
 			quantityBtn.setStyle("""
 				-fx-background-color: #333333;
@@ -83,12 +83,12 @@ public class CheckoutCartController {
 			delBtn.setStyle(buttonStyle);
 
 			addBtn.setOnAction(e -> {
-				cart.add(item);
-				quantityBtn.setText($("%,d", item.count));
+				cart.add(ent.getKey());
+				quantityBtn.setText($("%,d", ent.getValue()));
 			});
 			delBtn.setOnAction(e -> {
-				cart.remove(item);
-				quantityBtn.setText($("%,d", item.count));
+				cart.remove(ent.getKey());
+				quantityBtn.setText($("%,d", ent.getValue()));
 			});
 
 			row.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);

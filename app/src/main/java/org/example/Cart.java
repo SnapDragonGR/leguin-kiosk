@@ -3,7 +3,7 @@ package org.example;
 import java.util.*;
 
 public class Cart {
-	final public List<Item> items = new ArrayList<>();
+	final public Map<Item, Integer> items = new HashMap<>();
 	private static Cart me = null;
 
 	private Cart() {}
@@ -15,29 +15,18 @@ public class Cart {
 	}
 
 	public void add(Item x) {
-		for (Item y : this.items) {
-			if (y.equals(x)) {
-				y.count++;
-				return;
-			}
-		}
-		x.count++;
-		this.items.add(x);
+		items.put(x, items.containsKey(x) ? items.get(x) + 1: 1);
 	}
 
 	public void remove(Item x) {
-		for (Item y : this.items) {
-			if (y.equals(x)) {
-				if (y.count == 1)
-					this.items.remove(y);
-				else
-					y.count--;
-				return;
-			}
-		}
+		int n = items.get(x) - 1;
+		items.put(x, n < 0 ? 0 : n);
 	}
 
 	public int total() {
-		return items.stream().mapToInt(x -> x.price * x.count).sum();
+		return items.entrySet()
+			.stream()
+			.mapToInt(x -> x.getKey().price * x.getValue())
+			.sum();
 	}
 }

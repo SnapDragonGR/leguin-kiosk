@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Item {
-	public int price, stock, count;
+	public int price, stock;
 	public String ID, dietRestriction;
 	private String name, description, swedishName, swedishDescription, category;
 
@@ -19,7 +19,6 @@ public class Item {
 		int price,
 		String dietRestriction,
 		int stock,
-		int count,
 		String category
 	) {
 		this.ID                 = ID;
@@ -30,7 +29,6 @@ public class Item {
 		this.price              = price;
 		this.dietRestriction    = dietRestriction;
 		this.stock              = stock;
-		this.count              = count;
 		this.category           = category;
 	}
 
