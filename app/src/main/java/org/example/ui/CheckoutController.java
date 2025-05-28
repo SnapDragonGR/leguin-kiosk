@@ -1,22 +1,19 @@
 package org.example.ui;
 
+import java.util.Random;
+
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.animation.PauseTransition;
 import javafx.util.Duration;
-import static org.example.Babel.$;
-import org.example.Cart;
 
-import java.util.Random;
+import org.example.Cart;
+import static org.example.Babel.$;
 
 public class CheckoutController {
-	@FXML private Label totalLabel;
-	@FXML private Label orderLabel;
-	@FXML private Label timeLabel;
-	@FXML private Label thanksLabel;
-	@FXML private Button cashButton;
-	@FXML private Button cardButton;
+	@FXML private Button cardButton, cashButton;
+	@FXML private Label orderLabel, thanksLabel, timeLabel, totalLabel;
 
 	public void setCart() {
 		Cart cart = Cart.getInstance();

@@ -1,35 +1,23 @@
 package org.example.ui;
 
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 import org.example.*;
 import static org.example.Babel.$;
 
 public class CheckoutCartController {
-	@FXML
-	private VBox vboxItems;
-	@FXML
-	private ScrollPane scroll;
-	@FXML
-	private AnchorPane main_anchor, scroll_anchor, vbox_anchor;
-	@FXML
-	private TextField couponText;
-	@FXML
-	private Button back, cartBtn, checkout, coupon, finalPrice, modify;
+	@FXML private VBox vboxItems;
+	@FXML private ScrollPane scroll;
+	@FXML private TextField couponText;
+	@FXML private AnchorPane main_anchor, scroll_anchor, vbox_anchor;
+	@FXML private Button back, cartBtn, checkout, coupon, finalPrice, modify;
 
 	private BorderPane root;
 	private Parent previousView;
@@ -47,10 +35,9 @@ public class CheckoutCartController {
 		this.root = root;
 		this.previousView = previousView;
 
-		back.setOnAction(event -> {
-			if (this.root != null && this.previousView != null) {
+		back.setOnAction(e -> {
+			if (this.root != null && this.previousView != null)
 				root.setCenter(previousView);
-			}
 		});
 
 		checkout.setOnAction(e -> handleCheckout());
@@ -67,15 +54,31 @@ public class CheckoutCartController {
 			Button nameButton = new Button(item.getName());
 			nameButton.setPrefWidth(300);
 			nameButton.setMouseTransparent(true);
-			nameButton.setStyle("-fx-font-size: 24px; -fx-background-color: #E5E5E5; -fx-text-fill: #333333; -fx-background-radius: 15;");
+			nameButton.setStyle("""
+				-fx-background-color: #E5E5E5;
+				-fx-background-radius: 15;
+				-fx-font-size: 24px;
+				-fx-text-fill: #333333;
+			""");
 
 			Button quantityBtn = new Button(String.valueOf(item.count));
 			quantityBtn.setMouseTransparent(true);
-			quantityBtn.setStyle("-fx-font-size: 24px; -fx-background-color: #333333; -fx-text-fill: white; -fx-background-radius: 15;");
+			quantityBtn.setStyle("""
+				-fx-background-color: #333333;
+				-fx-background-radius: 15;
+				-fx-font-size: 24px;
+				-fx-text-fill: white;
+			""");
 
 			Button addBtn = new Button("+");
 			Button delBtn = new Button("−");
-			String buttonStyle = "-fx-font-size: 24px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15; -fx-min-width: 40px;";
+			String buttonStyle = """
+				-fx-background-color: #2196F3;
+				-fx-background-radius: 15;
+				-fx-font-size: 24px;
+				-fx-min-width: 40px;
+				-fx-text-fill: white;
+			""";
 			addBtn.setStyle(buttonStyle);
 			delBtn.setStyle(buttonStyle);
 
@@ -101,11 +104,8 @@ public class CheckoutCartController {
 			CheckoutController cC = loader.getController();
 			cC.setCart();
 
-			if (root != null) {
+			if (root != null)
 				root.setCenter(checkoutView);
-			}
-
-
 		} catch (Exception e) {
 			e.printStackTrace();
 			Alert alert = new Alert(Alert.AlertType.ERROR);
