@@ -43,6 +43,7 @@ public class ProductSearchController implements Initializable {
 	@FXML private TableColumn<ProductItem, Integer> priceColumn;
 	@FXML private TableColumn<ProductItem, Integer> stockColumn;
 	@FXML private TableColumn<ProductItem, String> dietColumn;
+	@FXML private TableColumn<ProductItem, String> imageColumn;
 	@FXML private Button editButton;
 	@FXML private Button deleteButton;
 
@@ -61,11 +62,12 @@ public class ProductSearchController implements Initializable {
 		private final SimpleIntegerProperty price;
 		private final SimpleIntegerProperty stock;
 		private final SimpleStringProperty dietRestriction;
+		private final SimpleStringProperty hasImage;
 		private final String tableName;
 
 		public ProductItem(String tableName, int id, String name, String nameSwedish,
 			String description, String descriptionSwedish,
-			int price, int stock, String dietRestriction) {
+			int price, int stock, String dietRestriction, boolean hasImage) {
 			this.tableName = tableName;
 			this.id = new SimpleIntegerProperty(id);
 			this.name = new SimpleStringProperty(name);
@@ -74,6 +76,7 @@ public class ProductSearchController implements Initializable {
 			this.descriptionSwedish = new SimpleStringProperty(descriptionSwedish);
 			this.price = new SimpleIntegerProperty(price);
 			this.stock = new SimpleIntegerProperty(stock);
+			this.hasImage = new SimpleStringProperty(hasImage ? "Yes" : "No");
 			this.dietRestriction = new SimpleStringProperty(dietRestriction != null ? dietRestriction : "");
 		}
 
@@ -86,6 +89,7 @@ public class ProductSearchController implements Initializable {
 		public int getStock() { return stock.get(); }
 		public String getDietRestriction() { return dietRestriction.get(); }
 		public String getTableName() { return tableName; }
+		public String getHasImage() { return hasImage.get(); }
 	}
 
 	@Override
@@ -101,6 +105,7 @@ public class ProductSearchController implements Initializable {
 		priceColumn.setCellValueFactory(cellData -> cellData.getValue().price.asObject());
 		stockColumn.setCellValueFactory(cellData -> cellData.getValue().stock.asObject());
 		dietColumn.setCellValueFactory(cellData -> cellData.getValue().dietRestriction);
+		imageColumn.setCellValueFactory(cellData -> cellData.getValue().hasImage);
 
 		// Set up product type combo box
 		ObservableList<String> productTypes = FXCollections.observableArrayList(
@@ -144,6 +149,7 @@ public class ProductSearchController implements Initializable {
 
 			// Convert DB results to ProductItems
 			List<ProductItem> items = new ArrayList<>();
+
 			for (Map<String, Object> row : productsData) {
 				// Get ID field (different for each table type)
 				int id = (int) row.get(tableName + "_id");
@@ -157,9 +163,13 @@ public class ProductSearchController implements Initializable {
 				int stock = ((Number) row.get(tableName + "_stock")).intValue();
 				String dietRestriction = (String) row.get(tableName + "_diet_restriction");
 
+				// Check if image exists
+				boolean hasImage = getClass().getResource("/images/" +
+					name.toLowerCase().replace(" ", "-") + ".png") != null;
+
 				items.add(new ProductItem(
 					tableName, id, name, nameSwedish, description,
-					descriptionSwedish, price, stock, dietRestriction
+					descriptionSwedish, price, stock, dietRestriction, hasImage
 				));
 			}
 
@@ -203,7 +213,7 @@ public class ProductSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/ProductEdit.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductEdit.fxml"));
 			Parent root = loader.load();
 
 			// Get controller and initialize with selected product
@@ -248,7 +258,7 @@ public class ProductSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/DeleteConfirmation.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DeleteConfirmation.fxml"));
 			Parent root = loader.load();
 
 			// Get controller and initialize with selected product
