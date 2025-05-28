@@ -42,7 +42,7 @@
 		fitWidth="400"
 		preserveRatio="true"
 	>
-		<Image url="@/images/leguinLogo.png"/>
+		<Image url="@/images/leguin-logo.png"/>
 	</ImageView>
 
 	<!-- Button section -->
@@ -58,7 +58,7 @@
 		>
 			<graphic>
 				<ImageView fitHeight="80" fitWidth="80">
-					<Image url="@/images/KnifeNFork.png" />
+					<Image url="@/images/knife-n-fork.png" />
 				</ImageView>
 			</graphic>
 		</Button>
@@ -74,7 +74,7 @@
 		>
 			<graphic>
 				<ImageView fitHeight="80" fitWidth="80">
-					<Image url="@/images/Bag.png" />
+					<Image url="@/images/bag.png" />
 				</ImageView>
 			</graphic>
 		</Button>
@@ -105,7 +105,7 @@
 		>
 			<graphic>
 				<ImageView fitHeight="40" fitWidth="40">
-					<Image url="@/images/Help.png" />
+					<Image url="@/images/help.png" />
 				</ImageView>
 			</graphic>
 		</Button>

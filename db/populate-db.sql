@@ -101,13 +101,13 @@ INSERT IGNORE INTO meal (
 ) VALUES
   (1, 'Happy Meal',  'Lycklig Måltid',
    'Burger, fries, and a drink', 'Burgare, pommes, och en dryck',
-   NULL, 75, 15, 1, '/images/meals/happy_meal.png'),
+   NULL, 75, 15, 1, '/images/meals/happy-meal.png'),
   (2, 'Family Meal', 'Familjemåltid',
    '2 burgers, fries, and 2 drinks', '2 burgare, pommes, och 2 drycker',
-   NULL, 140, 10, 0, '/images/meals/family_meal.png'),
+   NULL, 140, 10, 0, '/images/meals/family-meal.png'),
   (3, 'Juggernaut Meal', 'Långtradaremåltid',
    '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, and 4 drycker',
-   NULL, 69420, 1, 0, '/images/meals/family_meal.png');
+   NULL, 69420, 1, 0, '/images/meals/family-meal.png');
 
 INSERT IGNORE INTO nugget (
   nugget_id,
@@ -127,6 +127,22 @@ INSERT IGNORE INTO nugget (
   (2, 'Spicy Nuggets',   'Starka Nuggets',
    'Hot and crispy', 'Starka och krispiga',
    32, 35, NULL, '6-pack', '/images/nuggets/spicy_nuggets.png');
+
+INSERT IGNORE INTO dessert (
+  dessert_id,
+  dessert_name,
+  dessert_name_swedish,
+  dessert_description,
+  dessert_description_swedish,
+  dessert_price,
+  dessert_stock,
+  dessert_diet_restriction,
+  dessert_image
+) VALUES
+  (1, 'Mango Ice Cream', 'Mangoglass',
+   '2 scoops of ice cream made from sweet Brazilian mangos.',
+   '2 kulor glass gjord på söta brasilianska mango.',
+   20, 100, NULL, '/images/dessert/mango-ice-cream.png');
 
 INSERT IGNORE INTO sauce (
   sauce_id,
