@@ -33,12 +33,8 @@ public class MainMenuController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        {
-            loadProductsTab();
-            loadMealsTab();
-        }
-
         databaseDAO = new DatabaseDAO_1();
+
     }
 
     @FXML
@@ -138,6 +134,8 @@ public class MainMenuController implements Initializable {
             searchStage.initModality(Modality.APPLICATION_MODAL);
             searchStage.initOwner(((Node)event.getSource()).getScene().getWindow());
             searchStage.show();
+
+
 
         } catch (IOException e) {
             showAlert("FXML Error",

@@ -51,15 +51,12 @@
                                 <VBox layoutX="170.0" layoutY="54.0" prefHeight="262.0" prefWidth="282.0">
                                     <children>
                                         <BorderPane prefHeight="261.0" prefWidth="282.0">
-                                            <center>
+                                 <top>
                                                 <Button fx:id="createMeal" mnemonicParsing="false" onAction="#handleCreatemeal" prefHeight="45.0" prefWidth="104.0" text="Create Meal" BorderPane.alignment="CENTER" />
-                                            </center>
-                                            <bottom>
-                                                <Button mnemonicParsing="false" prefHeight="45.0" prefWidth="104.0" text="Create Meal" BorderPane.alignment="CENTER" />
-                                            </bottom>
-                                            <top>
-                                                <Button fx:id="editMeal" text="Edit Meal" onAction="#handleEditMealPopup" prefWidth="104.0" prefHeight="45.0"/>
-                                            </top>
+                                 </top>
+                                 <center>
+                                                <Button fx:id="editMeal" onAction="#handleEditMealPopup" prefHeight="45.0" prefWidth="104.0" text="Edit Meal" BorderPane.alignment="CENTER" />
+                                 </center>
                                         </BorderPane>
                                     </children>
                                 </VBox>
