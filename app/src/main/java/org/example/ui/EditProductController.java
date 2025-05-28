@@ -1,4 +1,4 @@
-package org.example;
+package org.example.ui;
 
 import java.io.*;
 import java.sql.SQLException;
@@ -11,6 +11,8 @@ import javafx.scene.control.*;
 import javafx.scene.control.Alert.*;
 import javafx.stage.*;
 
+import org.example.*;
+
 public class EditProductController {
 	@FXML private Label selectedFileLabel;
 	@FXML private TextArea descField, descSwedishField;
@@ -21,6 +23,7 @@ public class EditProductController {
 	private String tableName;
 	private File currentImageFile;
 	private final DatabaseManager dao = new DatabaseManager();
+	private ProductSearchController parentController;
 
 	/**
 	 * Initialize the controller with product data
@@ -40,6 +43,10 @@ public class EditProductController {
 		stockField.setText(String.valueOf(stock));
 		dietField.setText(dietRestriction);
         selectedFileLabel.setText("No file selected");
+	}
+
+	public void setParentController(ProductSearchController parentController) {
+		this.parentController = parentController;
 	}
 
 	@FXML
@@ -78,7 +85,11 @@ public class EditProductController {
 			showAlert("Success", "Product updated successfully",
 				AlertType.INFORMATION);
 
-			// 6. Close the window after successful update
+			// 6. Refresh parent table if available
+			if (parentController != null)
+				parentController.refreshTable();
+
+			// 7. Close the window after successful update
 			Stage stage = (Stage)idField.getScene().getWindow();
 			stage.close();
 

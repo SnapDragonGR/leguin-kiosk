@@ -1,4 +1,4 @@
-package org.example;
+package org.example.ui;
 
 import java.io.IOException;
 import java.net.URL;
@@ -28,6 +28,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import org.example.*;
 
 public class ProductSearchController implements Initializable {
 	@FXML private TextField searchField;
@@ -62,8 +64,8 @@ public class ProductSearchController implements Initializable {
 		private final String tableName;
 
 		public ProductItem(String tableName, int id, String name, String nameSwedish,
-											 String description, String descriptionSwedish,
-											 int price, int stock, String dietRestriction) {
+			String description, String descriptionSwedish,
+			int price, int stock, String dietRestriction) {
 			this.tableName = tableName;
 			this.id = new SimpleIntegerProperty(id);
 			this.name = new SimpleStringProperty(name);
@@ -102,8 +104,8 @@ public class ProductSearchController implements Initializable {
 
 		// Set up product type combo box
 		ObservableList<String> productTypes = FXCollections.observableArrayList(
-				"burger", "bread", "burger_meat", "drink", "fries", "sauce", "vegetable",
-				"nugget", "dessert"
+			"burger", "bread", "burger_meat", "drink", "fries", "sauce", "vegetable",
+			"nugget", "dessert"
 		);
 		productTypeComboBox.setItems(productTypes);
 		productTypeComboBox.getSelectionModel().select(0); // Default to burger
@@ -111,12 +113,12 @@ public class ProductSearchController implements Initializable {
 
 		// Add listener to combo box to reload products when selection changes
 		productTypeComboBox.getSelectionModel().selectedItemProperty().addListener(
-				(observable, oldValue, newValue) -> {
-					if (newValue != null) {
-						currentTableName = newValue;
-						loadProducts(currentTableName);
-					}
+			(observable, oldValue, newValue) -> {
+				if (newValue != null) {
+					currentTableName = newValue;
+					loadProducts(currentTableName);
 				}
+			}
 		);
 
 		// Initialize products with default selected table
@@ -128,11 +130,11 @@ public class ProductSearchController implements Initializable {
 
 		// Add listener for table selection
 		productTable.getSelectionModel().selectedItemProperty().addListener(
-				(obs, oldSelection, newSelection) -> {
-					boolean hasSelection = newSelection != null;
-					editButton.setDisable(!hasSelection);
-					deleteButton.setDisable(!hasSelection);
-				}
+			(obs, oldSelection, newSelection) -> {
+				boolean hasSelection = newSelection != null;
+				editButton.setDisable(!hasSelection);
+				deleteButton.setDisable(!hasSelection);
+			}
 		);
 	}
 
@@ -156,8 +158,8 @@ public class ProductSearchController implements Initializable {
 				String dietRestriction = (String) row.get(tableName + "_diet_restriction");
 
 				items.add(new ProductItem(
-						tableName, id, name, nameSwedish, description,
-						descriptionSwedish, price, stock, dietRestriction
+					tableName, id, name, nameSwedish, description,
+					descriptionSwedish, price, stock, dietRestriction
 				));
 			}
 
@@ -167,8 +169,8 @@ public class ProductSearchController implements Initializable {
 
 		} catch (SQLException e) {
 			showAlert("Database Error", "Error Loading Products",
-					"Could not load products from the database: " + e.getMessage(),
-					Alert.AlertType.ERROR);
+				"Could not load products from the database: " + e.getMessage(),
+				Alert.AlertType.ERROR);
 		}
 	}
 
@@ -180,11 +182,11 @@ public class ProductSearchController implements Initializable {
 			filteredProducts.setAll(allProducts);
 		} else {
 			filteredProducts.setAll(
-					allProducts.stream()
-							.filter(product ->
-									product.getName().toLowerCase().contains(searchTerm) ||
-											product.getNameSwedish().toLowerCase().contains(searchTerm))
-							.collect(Collectors.toList())
+				allProducts.stream()
+					.filter(product ->
+						product.getName().toLowerCase().contains(searchTerm) ||
+						product.getNameSwedish().toLowerCase().contains(searchTerm))
+					.collect(Collectors.toList())
 			);
 		}
 
@@ -196,7 +198,7 @@ public class ProductSearchController implements Initializable {
 		ProductItem selectedProduct = productTable.getSelectionModel().getSelectedItem();
 		if (selectedProduct == null) {
 			showAlert("Selection Error", "No Product Selected",
-					"Please select a product to edit.", Alert.AlertType.WARNING);
+				"Please select a product to edit.", Alert.AlertType.WARNING);
 			return;
 		}
 
@@ -207,15 +209,15 @@ public class ProductSearchController implements Initializable {
 			// Get controller and initialize with selected product
 			EditProductController controller = loader.getController();
 			controller.initData(
-					selectedProduct.getTableName(),
-					selectedProduct.getId(),
-					selectedProduct.getName(),
-					selectedProduct.getNameSwedish(),
-					selectedProduct.getDescription(),
-					selectedProduct.getDescriptionSwedish(),
-					selectedProduct.getPrice(),
-					selectedProduct.getStock(),
-					selectedProduct.getDietRestriction()
+				selectedProduct.getTableName(),
+				selectedProduct.getId(),
+				selectedProduct.getName(),
+				selectedProduct.getNameSwedish(),
+				selectedProduct.getDescription(),
+				selectedProduct.getDescriptionSwedish(),
+				selectedProduct.getPrice(),
+				selectedProduct.getStock(),
+				selectedProduct.getDietRestriction()
 			);
 
 			Stage stage = new Stage();
@@ -232,7 +234,7 @@ public class ProductSearchController implements Initializable {
 
 		} catch (IOException e) {
 			showAlert("FXML Error", "Could not open edit form",
-					e.getMessage(), Alert.AlertType.ERROR);
+				e.getMessage(), Alert.AlertType.ERROR);
 		}
 	}
 
@@ -241,7 +243,7 @@ public class ProductSearchController implements Initializable {
 		ProductItem selectedProduct = productTable.getSelectionModel().getSelectedItem();
 		if (selectedProduct == null) {
 			showAlert("Selection Error", "No Product Selected",
-					"Please select a product to delete.", Alert.AlertType.WARNING);
+				"Please select a product to delete.", Alert.AlertType.WARNING);
 			return;
 		}
 
@@ -252,10 +254,12 @@ public class ProductSearchController implements Initializable {
 			// Get controller and initialize with selected product
 			DeleteConfirmationController controller = loader.getController();
 			controller.initData(
-					selectedProduct.getTableName(),
-					selectedProduct.getId(),
-					selectedProduct.getName()
+				selectedProduct.getTableName(),
+				selectedProduct.getId(),
+				selectedProduct.getName()
 			);
+
+			controller.setParentController(this);
 
 			Stage stage = new Stage();
 			stage.setTitle("Confirm Delete");
@@ -271,7 +275,7 @@ public class ProductSearchController implements Initializable {
 
 		} catch (IOException e) {
 			showAlert("FXML Error", "Could not open delete confirmation",
-					e.getMessage(), Alert.AlertType.ERROR);
+				e.getMessage(), Alert.AlertType.ERROR);
 		}
 	}
 
@@ -279,6 +283,10 @@ public class ProductSearchController implements Initializable {
 	private void handleCancel(ActionEvent event) {
 		Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 		stage.close();
+	}
+
+	public void refreshTable() {
+		loadProducts(currentTableName);
 	}
 
 	private void showAlert(String title, String header, String content, Alert.AlertType type) {

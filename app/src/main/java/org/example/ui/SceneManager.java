@@ -118,6 +118,17 @@ public class SceneManager {
 		}
 	}
 
+	public void loadAdminLoginPage() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AdminLogin.fxml"));
+			Parent root = loader.load();
+			mainContainer.setCenter(root);
+			// updateHistory(ADMIN_LOGIN_SCREEN);
+		} catch (IOException e) {
+			System.err.println("Error loading the screen" + e.getMessage());
+		}
+	}
+
 	public void loadAdminPage() {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AdminMenu.fxml"));
@@ -186,7 +197,6 @@ public class SceneManager {
 			e.printStackTrace();
 		}
 	}
-
 
 	private void updateHistory(String screen) {
 		if (currentScreen.equals(screen))

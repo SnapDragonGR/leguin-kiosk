@@ -1,3 +1,10 @@
+INSERT IGNORE INTO admin_table (
+  admin_ID,
+  admin_username,
+  admin_password
+) VALUES
+  (1, 'admin', '69');
+
 INSERT IGNORE INTO bread (
   bread_id,
   bread_name,

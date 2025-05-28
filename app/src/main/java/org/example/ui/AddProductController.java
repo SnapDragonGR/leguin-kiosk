@@ -1,4 +1,4 @@
-package org.example;
+package org.example.ui;
 
 import java.io.*;
 import java.net.*;
@@ -13,6 +13,8 @@ import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.*;
+
+import org.example.*;
 
 public class AddProductController implements Initializable {
 	@FXML private TextField nameField, swNameField, priceField, dietField,
@@ -30,8 +32,9 @@ public class AddProductController implements Initializable {
 		"meal_nugget", "meal_sauce", "meat", "nuggets", "sauce", "vegetable"
 	);
 
-	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
-	private final String[] sizeOptions = {"Small", "Medium", "Large", "XL", "Standard"};
+	private final String[] dietOptions = {
+		"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free"};
+	private final String[] sizeOptions = {"S", "M", "L", "XL"};
 
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
@@ -41,7 +44,7 @@ public class AddProductController implements Initializable {
 
 		// Set up tooltips for fields
 		dietField.setPromptText("e.g., Vegetarian, Vegan, Gluten-Free");
-		sizeField.setPromptText("e.g., Small, Medium, Large");
+		sizeField.setPromptText("e.g., S, M, L, XL");
 	}
 
 	@FXML
@@ -226,8 +229,7 @@ public class AddProductController implements Initializable {
 			String name = nameField.getText().trim();
 			String swName = swNameField.getText().trim();
 			String category = categoryField.getValue();
-			double price;
-			int stock;
+			int price, stock;
 
 			try {
 				price = Integer.parseInt(priceField.getText().trim());
@@ -262,9 +264,9 @@ public class AddProductController implements Initializable {
 				new Label("Category: " + category),
 				new Label("Name: " + name),
 				new Label("Swedish Name: " + swName),
-				new Label("Price: $" + String.format("%.2f", price)),
+				new Label(String.format("Price: %,d kr", price)),
 				new Label("Diet Restriction: " + diet),
-				new Label("Stock: " + stock),
+				new Label(String.format("Stock: %,d", stock)),
 				new Label("Size: " + size),
 				new Label("Description: " + desc),
 				new Label("Swedish Description: " + swDesc)
@@ -289,7 +291,7 @@ public class AddProductController implements Initializable {
 			cancelButton.setOnAction(e -> previewStage.close());
 
 			// Layout for buttons
-			javafx.scene.layout.HBox buttonBox = new javafx.scene.layout.HBox(10);
+			HBox buttonBox = new javafx.scene.layout.HBox(10);
 			buttonBox.getChildren().addAll(confirmButton, cancelButton);
 			buttonBox.setPadding(new Insets(10, 0, 0, 0));
 			previewBox.getChildren().add(buttonBox);

@@ -3,7 +3,7 @@ plugins {
 	id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
-def javafxVersion = "21"
+def javafxVersion = "23"
 
 javafx {
 	version = "$javafxVersion"

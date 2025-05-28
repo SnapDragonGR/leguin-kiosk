@@ -4,7 +4,7 @@ public class Product {
 	private int productId;
 	private String productName;
 	private String productSwedishName;
-	private double productPrice;
+	private int productPrice;
 	private String productDietRestriction;
 	private int productStock;
 	private String productDescription;
@@ -16,12 +16,12 @@ public class Product {
 	public Product() {
 		this.productId = 0;
 		this.productStock = 0;
-		this.productPrice = 0.0;
+		this.productPrice = 0;
 		this.isKidsSize = false;
 		this.breadId = 0;
 	}
 
-	public Product(int id, String name, String swName, double price, String diet,
+	public Product(int id, String name, String swName, int price, String diet,
 		int stock, String desc, String size, String swDesc)
 	{
 		this.productId = id;
@@ -61,11 +61,11 @@ public class Product {
 		this.productSwedishName = productSwedishName;
 	}
 
-	public double getProductPrice() {
+	public int getProductPrice() {
 		return productPrice;
 	}
 
-	public void setProductPrice(double productPrice) {
+	public void setProductPrice(int productPrice) {
 		this.productPrice = productPrice;
 	}
 
