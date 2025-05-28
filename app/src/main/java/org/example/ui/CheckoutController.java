@@ -4,14 +4,15 @@ import java.util.Random;
 
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 import org.example.Cart;
 import static org.example.Babel.$;
 
 public class CheckoutController {
+	@FXML private Text titleText;
 	@FXML private Button cardButton, cashButton;
 	@FXML private Label orderLabel, thanksLabel, timeLabel, totalLabel;
 
@@ -21,11 +22,12 @@ public class CheckoutController {
 		int orderNumber = new Random().nextInt(9000) + 1000;
 		int estimatedTime = new Random().nextInt(10) + 5;
 
-		totalLabel.setText($("Total: %d kr", total));
-		orderLabel.setText($("Order #: %04d", orderNumber));
-		timeLabel.setText($("Estimated Time: %d min", estimatedTime));
-		cashButton.setText($("Cash"));
 		cardButton.setText($("Card"));
+		cashButton.setText($("Cash"));
+		orderLabel.setText($("Order #: %04d", orderNumber));
+		timeLabel.setText($("Estimated Time: %d min", estimatedTime));
+		titleText.setText($("Checkout"));
+		totalLabel.setText($("Total: %,d kr", total));
 
 		PauseTransition autoReturn = new PauseTransition(Duration.seconds(15));
 		autoReturn.setOnFinished(e -> SceneManager.getInstance().goHome());

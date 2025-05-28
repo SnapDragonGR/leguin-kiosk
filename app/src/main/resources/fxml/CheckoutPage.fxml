@@ -11,9 +11,7 @@
 			style="-fx-background-color: #E5E5E5;">
 
 	<top>
-		<Text text="Checkout"
-			  style="-fx-font-size: 48px; -fx-fill: #333333;"
-			  BorderPane.alignment="CENTER">
+	  <Text fx:id="titleText" style="-fx-font-size: 48px; -fx-fill: #333333;" BorderPane.alignment="CENTER">
 			<BorderPane.margin>
 				<Insets top="20" bottom="20"/>
 			</BorderPane.margin>

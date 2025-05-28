@@ -52,7 +52,7 @@ public class ItemPageController {
 			-fx-text-fill: #333333;
 		""");
 
-		Label price = new Label($("%,d kr", item.price));
+		Label price = new Label($("%,d kr", item.price));
 		price.setStyle("""
 			-fx-font-size: 20px;
 			-fx-text-fill: #2196F3;

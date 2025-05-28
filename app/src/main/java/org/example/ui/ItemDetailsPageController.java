@@ -22,11 +22,13 @@ public class ItemDetailsPageController {
 	@FXML
 	private Button backButton, homeButton, addToCartButton, cartButton;
 
-	private Boolean buttonDisabled = false;
-	private final String addToCartButtonStyle =
-		"-fx-font-size: 24px; -fx-padding: 15 30; " +
-		"-fx-background-color: #4CAF50; -fx-text-fill: white; " +
-		"-fx-background-radius: 15;";
+	private final String addToCartButtonStyle = """
+		-fx-background-color: #4CAF50;
+		-fx-background-radius: 15;
+		-fx-font-size: 24px;
+		-fx-padding: 15 30;
+		-fx-text-fill: white;
+	""";
 
 	@FXML
 	public void initialize() {
@@ -41,24 +43,25 @@ public class ItemDetailsPageController {
 	}
 
 	private void setAddedToCartState() {
-		if (buttonDisabled)
+		var b = addToCartButton;
+		if (b.isDisabled())
 			return;
-		addToCartButton.setStyle(
-			addToCartButtonStyle + "-fx-background-color: #388E3C;");
-		addToCartButton.setText($("Added to Cart!"));
+		b.setDisable(true);
+		b.setStyle(addToCartButtonStyle + "-fx-background-color: #388E3C;");
+		b.setText($("Added to Cart!"));
 		PauseTransition pause = new PauseTransition(Duration.seconds(1));
 		pause.setOnFinished(e -> {
-			addToCartButton.setText($("Add to Cart"));
-			addToCartButton.setStyle(addToCartButtonStyle);
-			buttonDisabled = false;
+			b.setText($("Add to Cart"));
+			b.setStyle(addToCartButtonStyle);
+			b.setDisable(false);
 		});
-		pause.play();
+		pause.playFromStart();
 	}
 
 	public void setItem(Item item) {
 		this.currentItem = item;
 		nameLabel.setText(item.getName());
-		priceLabel.setText($("%,d kr", item.price));
+		priceLabel.setText($("%,d kr", item.price));
 
 		descriptionLabel.setText(item.getDescription());
 		descriptionLabel.setVisible(
