@@ -19,7 +19,7 @@ public class App extends Application {
 		stage.setHeight(1080);
 		stage.show();
 
-		if (true)
+		if (false)
 			SceneManager.getInstance().loadAdminLoginPage();
 		else
 			SceneManager.getInstance().loadWelcomePage();
