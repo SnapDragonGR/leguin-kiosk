@@ -197,6 +197,7 @@ INSERT IGNORE INTO translations (
   ('Coupon', 'Kupong'),
   ('Checkout', 'Kassa'),
   ('Modify', 'Ändra'),
+  ('Admin', 'Admin'),
   ('Card', 'Kort'),
   ('Cash', 'Kontanter'),
   ('Estimated Time: %d min', 'Beräknad tid: %d min'),

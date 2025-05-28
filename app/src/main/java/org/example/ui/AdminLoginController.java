@@ -20,6 +20,11 @@ public class AdminLoginController {
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
 
+	@FXML
+	private void handleBack(ActionEvent _event) {
+		SceneManager.getInstance().goHome();
+	}
+
     @FXML
     private void handleLogin(ActionEvent event) {
         String user = usernameField.getText();

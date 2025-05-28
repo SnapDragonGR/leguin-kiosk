@@ -14,8 +14,8 @@ import static org.example.Babel.$;
 
 public class WelcomePageController {
 	@FXML private Text copyrightText, sloganText, welcomeText;
-	@FXML private Button dineInButton, helpButton, languageSwitchButton,
-		takeOutButton;
+	@FXML private Button adminLogin, dineInButton, helpButton,
+		languageSwitchButton, takeOutButton;
 
 	@FXML
 	public void initialize() {
@@ -29,6 +29,7 @@ public class WelcomePageController {
 		dineInButton.setText($("Dine In"));
 		takeOutButton.setText($("Takeout"));
 		welcomeText.setText($("Welcome to Le Guin’s Burgers!"));
+		adminLogin.setText($("Admin"));
 	}
 
 	@FXML
@@ -57,6 +58,11 @@ public class WelcomePageController {
 			"Customer needs help! — Kunden behöver hjälp!",
 			"A disabled customer at kiosk number 69 needs help!\n\n"
 			+ "En kund med funktionsnedsättning vid kiosk nummer 69 behöver hjälp!");
+	}
+
+	@FXML
+	private void handleAdminLogin(ActionEvent _event) {
+		SceneManager.getInstance().loadAdminLoginPage();
 	}
 
 	@FXML
