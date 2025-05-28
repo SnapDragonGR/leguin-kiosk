@@ -1,4 +1,4 @@
-package org.example.Product;
+package org.example;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -12,6 +12,9 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import org.example.Product.DatabaseDAO_1;
+import org.example.Product.DeleteConfirmationMealController;
+import org.example.Product.EditMealController;
 
 import java.io.IOException;
 import java.net.URL;
@@ -41,7 +44,7 @@ public class MealSearchController implements Initializable {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    databaseDAO  = new DatabaseDAO_1();
+    databaseDAO = new DatabaseDAO_1();
     mealList = FXCollections.observableArrayList();
 
     setupTableColumns();
@@ -238,7 +241,7 @@ public class MealSearchController implements Initializable {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/DeleteConfirmationMeal.fxml"));
       Parent root = loader.load();
 
-      DeleteConfirmationMealController deleteController = loader.getController();
+      org.example.Product.DeleteConfirmationMealController deleteController = loader.getController();
       deleteController.setMealData(selectedMeal);
       deleteController.setParentController(this);
 

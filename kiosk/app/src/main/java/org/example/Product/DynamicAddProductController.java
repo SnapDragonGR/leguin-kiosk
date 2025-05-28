@@ -19,7 +19,7 @@ public class DynamicAddProductController implements Initializable {
     @FXML private VBox formContainer;
     @FXML private Button submitButton;
 
-    private final DatabaseDAO_1 DAO = new DatabaseDAO_1();
+    private final DatabaseDAO_1 dao = new DatabaseDAO_1();
     private final Map<String, Control> formFields = new HashMap<>();
 
     @Override
@@ -63,7 +63,7 @@ public class DynamicAddProductController implements Initializable {
 
         try (Connection conn = DBConnection_1.getConnection()) {
             // Get columns for the selected table
-            List<String> columns = DAO.getTableColumns(conn, tableName);
+            List<String> columns = dao.getTableColumns(conn, tableName);
 
             // Create form fields for each column
             for (String column : columns) {
@@ -235,7 +235,7 @@ public class DynamicAddProductController implements Initializable {
 
         try {
             // Use your existing method to add the product
-            int generatedId = DAO.addProduct(tableName, product);
+            int generatedId = dao.addProduct(tableName, product);
 
             if (generatedId > 0) {
                 showAlert("Success", "Product added successfully with ID: " + generatedId, Alert.AlertType.INFORMATION);

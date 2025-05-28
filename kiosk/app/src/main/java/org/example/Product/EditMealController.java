@@ -3,6 +3,7 @@ package org.example.Product;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import org.example.Product.DatabaseDAO_1;
 
 import java.sql.SQLException;
 
@@ -18,20 +19,20 @@ public class EditMealController {
   @FXML private TextField dietField;
   @FXML private CheckBox kidsSizeCheckBox;
 
-  private DatabaseDAO_1 DatabaseDAO_1;
-  private MealSearchController.MealData mealData;
-  private MealSearchController parentController;
+  private DatabaseDAO_1 databaseDAO;
+  private org.example.MealSearchController.MealData mealData;
+  private org.example.MealSearchController parentController;
 
   public void initialize() {
-    DatabaseDAO_1 = new DatabaseDAO_1();
+    databaseDAO = new DatabaseDAO_1();
   }
 
-  public void setMealData(MealSearchController.MealData mealData) {
+  public void setMealData(org.example.MealSearchController.MealData mealData) {
     this.mealData = mealData;
     populateFields();
   }
 
-  public void setParentController(MealSearchController parentController) {
+  public void setParentController(org.example.MealSearchController parentController) {
     this.parentController = parentController;
   }
 
@@ -54,7 +55,7 @@ public class EditMealController {
     }
 
     try {
-      DatabaseDAO_1.updateMeal(
+      databaseDAO.updateMeal(
           mealData.getActualMealId(),
           nameField.getText().trim(),
           nameSwedishField.getText().trim(),

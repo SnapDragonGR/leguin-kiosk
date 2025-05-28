@@ -5,6 +5,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.Product.DatabaseDAO_1;
 
 import java.sql.SQLException;
 
@@ -13,28 +14,28 @@ public class DeleteConfirmationMealController {
   @FXML private Text confirmText;
   @FXML private Button confirmButton;
 
-  private DatabaseDAO_1 DatabaseDAO_1;
-  private MealSearchController.MealData mealData;
-  private MealSearchController parentController;
+  private DatabaseDAO_1 databaseDAO;
+  private org.example.MealSearchController.MealData mealData;
+  private org.example.MealSearchController parentController;
 
   public void initialize() {
-    DatabaseDAO_1 = new DatabaseDAO_1();
+    databaseDAO = new DatabaseDAO_1();
   }
 
-  public void setMealData(MealSearchController.MealData mealData) {
+  public void setMealData(org.example.MealSearchController.MealData mealData) {
     this.mealData = mealData;
     confirmText.setText("Are you sure you want to delete the meal '" +
         mealData.getMealName() + "'?\n\nThis will also remove all associated products.");
   }
 
-  public void setParentController(MealSearchController parentController) {
+  public void setParentController(org.example.MealSearchController parentController) {
     this.parentController = parentController;
   }
 
   @FXML
   private void handleConfirm() {
     try {
-      DatabaseDAO_1.deleteMealCompletely(mealData.getActualMealId());
+      databaseDAO.deleteMealCompletely(mealData.getActualMealId());
 
       showInfo("Success", "Meal deleted successfully.");
 

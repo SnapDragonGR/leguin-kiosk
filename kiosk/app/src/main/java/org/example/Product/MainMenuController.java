@@ -1,6 +1,7 @@
 package org.example.Product;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,9 +10,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -21,11 +21,24 @@ public class MainMenuController implements Initializable {
     @FXML private Button viewButton;
     @FXML private Button editButton;
     @FXML private Button createMeal;
+    @FXML private Button editMeal;
     private DatabaseDAO_1 databaseDAO;
+
+    @FXML private TabPane mainTabPane;
+    @FXML private Tab productsTab;
+    @FXML private Tab mealsTab;
+    @FXML private AnchorPane productsContent;
+    @FXML private AnchorPane mealsContent;
+
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        DatabaseDAO_1= new DatabaseDAO_1();
+        {
+            loadProductsTab();
+            loadMealsTab();
+        }
+
+        databaseDAO = new DatabaseDAO_1();
     }
 
     @FXML
@@ -137,7 +150,7 @@ public class MainMenuController implements Initializable {
 
 
     @FXML
-    private void handleCreateMealbutton(ActionEvent event) {
+    private void handleCreatemeal(ActionEvent event) {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/mealAdd.fxml"));
             Parent root = loader.load();
@@ -162,4 +175,67 @@ public class MainMenuController implements Initializable {
             e.printStackTrace();
         }
     }
+    private void loadProductsTab() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/product_search.fxml"));
+            Node productSearchPane = loader.load(); // Changed from AnchorPane to Node
+
+            // Make the loaded content fill the tab
+            AnchorPane.setTopAnchor(productSearchPane, 0.0);
+            AnchorPane.setBottomAnchor(productSearchPane, 0.0);
+            AnchorPane.setLeftAnchor(productSearchPane, 0.0);
+            AnchorPane.setRightAnchor(productSearchPane, 0.0);
+
+            productsContent.getChildren().clear();
+            productsContent.getChildren().add(productSearchPane);
+
+        } catch (IOException e) {
+            System.err.println("Error loading Products tab: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void loadMealsTab() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealSearch.fxml"));
+            Node mealSearchPane = loader.load(); // Changed from AnchorPane to Node
+
+            // Make the loaded content fill the tab
+            AnchorPane.setTopAnchor(mealSearchPane, 0.0);
+            AnchorPane.setBottomAnchor(mealSearchPane, 0.0);
+            AnchorPane.setLeftAnchor(mealSearchPane, 0.0);
+            AnchorPane.setRightAnchor(mealSearchPane, 0.0);
+
+            mealsContent.getChildren().clear();
+            mealsContent.getChildren().add(mealSearchPane);
+
+        } catch (IOException e) {
+            System.err.println("Error loading Meals tab: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleEditMealPopup(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealSearch.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Edit Meal");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(((Node) event.getSource()).getScene().getWindow());
+
+            stage.showAndWait();
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                    "Could not open Edit Meal view",
+                    "Error: " + e.getMessage(),
+                    Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
 }

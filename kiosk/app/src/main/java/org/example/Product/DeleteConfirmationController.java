@@ -1,4 +1,4 @@
-package org.example.Product;
+package org.example;
 
 import java.sql.SQLException;
 
@@ -8,6 +8,8 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.Product.DatabaseDAO_1;
+import org.example.Product.ProductSearchController;
 
 public class DeleteConfirmationController {
 
