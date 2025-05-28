@@ -12,7 +12,8 @@
 
 	<center>
 		<VBox alignment="CENTER" spacing="30"
-			  style="-fx-background-color: white; -fx-background-radius: 15; -fx-max-width: 800;">
+			  style="-fx-background-color: white; -fx-background-radius:
+					 15; -fx-max-width: 800; -fx-max-height: 1000;">
 			<padding>
 				<Insets top="40" right="40" bottom="40" left="40"/>
 			</padding>
