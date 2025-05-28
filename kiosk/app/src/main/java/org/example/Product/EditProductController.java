@@ -27,6 +27,7 @@ public class EditProductController {
   private final DatabaseDAO_1 dao = new DatabaseDAO_1();
   private String tableName;
   private int productId;
+  private ProductSearchController parentController;
 
   /**
    * Initialize the controller with product data
@@ -44,6 +45,10 @@ public class EditProductController {
     priceField.setText(String.valueOf(price));
     stockField.setText(String.valueOf(stock));
     dietField.setText(dietRestriction);
+  }
+
+  public void setParentController(ProductSearchController parentController) {
+    this.parentController = parentController;
   }
 
   @FXML
@@ -81,7 +86,12 @@ public class EditProductController {
       // 5. If we get here, assume success
       showAlert("Success", "Product updated successfully");
 
-      // 6. Close the window after successful update
+      // 6. Refresh parent table if available
+      if (parentController != null) {
+        parentController.refreshTable();
+      }
+
+      // 7. Close the window after successful update
       Stage stage = (Stage) idField.getScene().getWindow();
       stage.close();
 
