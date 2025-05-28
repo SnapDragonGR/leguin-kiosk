@@ -36,11 +36,8 @@ public class AdminMenuController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-    {
         loadProductsTab();
         loadMealsTab();
-    }
-
         databaseDAO = new DatabaseManager();
     }
 
