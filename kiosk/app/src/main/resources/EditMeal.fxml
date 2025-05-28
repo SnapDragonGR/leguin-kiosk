@@ -5,7 +5,7 @@
 <?import javafx.geometry.Insets?>
 
 <VBox spacing="15.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.Product.EditMealController" prefWidth="800.0" prefHeight="700.0">
+      fx:controller="org.example.Product.EditMealController" prefWidth="900.0" prefHeight="750.0">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
@@ -52,89 +52,176 @@
 
     <!-- Meal Products Management -->
     <TitledPane text="Meal Products" expanded="true" VBox.vgrow="ALWAYS">
-        <TabPane fx:id="productTabPane" prefHeight="350.0">
+        <TabPane fx:id="productTabPane" prefHeight="400.0">
             <!-- Burger Tab -->
             <Tab fx:id="burgerTab" text="Burgers" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="burgerTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableBurgerTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <!-- Products in Meal -->
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="burgerTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateBurgerBtn" text="Update Count" onAction="#onUpdateBurgerCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeBurgerBtn" text="Remove" onAction="#onRemoveBurger"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <!-- Transfer Buttons -->
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addBurgerBtn" text="Add →" onAction="#onAddBurger" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <!-- Available Products -->
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableBurgerTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
 
             <!-- Drink Tab -->
             <Tab fx:id="drinkTab" text="Drinks" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="drinkTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableDrinkTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="drinkTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateDrinkBtn" text="Update Count" onAction="#onUpdateDrinkCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeDrinkBtn" text="Remove" onAction="#onRemoveDrink"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addDrinkBtn" text="Add →" onAction="#onAddDrink" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableDrinkTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
 
             <!-- Fries Tab -->
             <Tab fx:id="friesTab" text="Fries" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="friesTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableFriesTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="friesTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateFriesBtn" text="Update Count" onAction="#onUpdateFriesCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeFriesBtn" text="Remove" onAction="#onRemoveFries"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addFriesBtn" text="Add →" onAction="#onAddFries" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableFriesTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
 
             <!-- Sauce Tab -->
             <Tab fx:id="sauceTab" text="Sauces" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="sauceTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableSauceTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="sauceTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateSauceBtn" text="Update Count" onAction="#onUpdateSauceCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeSauceBtn" text="Remove" onAction="#onRemoveSauce"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addSauceBtn" text="Add →" onAction="#onAddSauce" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableSauceTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
 
             <!-- Nugget Tab -->
             <Tab fx:id="nuggetTab" text="Nuggets" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="nuggetTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableNuggetTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="nuggetTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateNuggetBtn" text="Update Count" onAction="#onUpdateNuggetCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeNuggetBtn" text="Remove" onAction="#onRemoveNugget"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addNuggetBtn" text="Add →" onAction="#onAddNugget" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableNuggetTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
 
             <!-- Dessert Tab -->
             <Tab fx:id="dessertTab" text="Desserts" closable="false">
-                <HBox spacing="10.0">
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="dessertTable" prefHeight="280.0" />
-                    </VBox>
-                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                        <Label text="Available Products:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="availableDessertTable" prefHeight="280.0" />
-                    </VBox>
-                </HBox>
+                <VBox spacing="10.0">
+                    <HBox spacing="10.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Products in Meal:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="dessertTable" prefHeight="250.0" />
+                            <HBox spacing="5.0" alignment="CENTER_LEFT">
+                                <Button fx:id="updateDessertBtn" text="Update Count" onAction="#onUpdateDessertCount"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                                <Button fx:id="removeDessertBtn" text="Remove" onAction="#onRemoveDessert"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="20.0" alignment="CENTER" prefWidth="100.0">
+                            <Button fx:id="addDessertBtn" text="Add →" onAction="#onAddDessert" prefWidth="80.0"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Available Products:" style="-fx-font-weight: bold;" />
+                            <TableView fx:id="availableDessertTable" prefHeight="250.0" />
+                        </VBox>
+                    </HBox>
+                </VBox>
             </Tab>
         </TabPane>
     </TitledPane>
