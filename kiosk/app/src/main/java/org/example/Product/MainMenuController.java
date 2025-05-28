@@ -20,6 +20,7 @@ public class MainMenuController implements Initializable {
     @FXML private Label headerLabel;
     @FXML private Button viewButton;
     @FXML private Button editButton;
+    @FXML private Button createMeal;
     private DatabaseDAO_1 databaseDAO;
 
     @Override
@@ -128,6 +129,34 @@ public class MainMenuController implements Initializable {
         } catch (IOException e) {
             showAlert("FXML Error",
                     "Could not open search view",
+                    "Error: " + e.getMessage(),
+                    Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void handleCreateMealbutton(ActionEvent event) {
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mealAdd.fxml"));
+            Parent root = loader.load();
+
+            // Create and configure the new stage
+            Stage mealStage = new Stage();
+            mealStage.setTitle("Create New Meal");
+            mealStage.setScene(new Scene(root));
+
+            // Set modality to block interaction with other windows
+            mealStage.initModality(Modality.APPLICATION_MODAL);
+            mealStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            // Show the window
+            mealStage.showAndWait();
+
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                    "Could not open meal creation view",
                     "Error: " + e.getMessage(),
                     Alert.AlertType.ERROR);
             e.printStackTrace();

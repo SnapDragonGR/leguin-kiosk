@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="327.0" prefWidth="674.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.category.mealAddProductController">
+   <children>
+      <AnchorPane layoutX="1.0" layoutY="-1.0" prefHeight="832.0" prefWidth="998.0">
+         <children>
+            <Text fontSmoothingType="LCD" layoutX="407.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add product in meal" wrappingWidth="177.712890625">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Text>
+            <GridPane layoutX="19.0" layoutY="73.0" prefHeight="182.0" prefWidth="410.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="157.03702545166016" minWidth="10.0" prefWidth="105.43777465820312" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="215.9217529296875" minWidth="10.0" prefWidth="171.56222534179688" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="46.0" minHeight="10.0" prefHeight="38.19236755371094" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="45.30763244628906" minHeight="10.0" prefHeight="37.69236755371094" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="45.80763244628906" minHeight="10.0" prefHeight="41.12022399902344" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="34.87977600097656" minHeight="10.0" prefHeight="34.87977600097656" vgrow="SOMETIMES" />
+
+              </rowConstraints>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Product 1:" wrappingWidth="110.49368286132812">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Text>
+                  <Text layoutX="10.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product 2:" wrappingWidth="110.49368286132812" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Text>
+                  <Text layoutX="10.0" layoutY="107.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product 3:" wrappingWidth="110.49368286132812" GridPane.rowIndex="2">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Text>
+                  <Text layoutX="10.0" layoutY="130.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product 4:" wrappingWidth="110.49368286132812" GridPane.rowIndex="3">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Text>
+                  <TextField fx:id="productId1" promptText="Product Id" GridPane.columnIndex="1" />
+                  <TextField fx:id="productId2" layoutX="253.0" layoutY="20.0" prefHeight="26.0" prefWidth="164.0" promptText="Product Id" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="productId3" layoutX="253.0" layoutY="66.0" promptText="Product Id" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="productId4" layoutX="253.0" layoutY="112.0" promptText="Product Id" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               </children>
+            </GridPane>
+            <ImageView fitHeight="194.0" fitWidth="307.0" layoutX="555.0" layoutY="66.0" pickOnBounds="true" preserveRatio="true" />
+            <Button layoutX="17.0" layoutY="294.0" mnemonicParsing="false" onAction="#handleAddMealProduct" prefHeight="36.0" prefWidth="114.0" text="Add Products" />
+            <VBox alignment="TOP_CENTER" layoutX="14.0" layoutY="337.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="591.0" prefWidth="961.0" spacing="15.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label prefHeight="29.0" prefWidth="156.0" text="View Products" textAlignment="CENTER">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label text="Category Type:">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="productTypeComboBox" prefHeight="30.0" prefWidth="200.0" />
+                        <TextField fx:id="searchField" prefHeight="30.0" prefWidth="350.0" promptText="Enter product name to search" />
+                        <Button mnemonicParsing="false" onAction="#handleSearch" prefHeight="30.0" text="Search" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="productTable" prefHeight="400.0" prefWidth="860.0" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
+                        <TableColumn fx:id="nameColumn" prefWidth="150.0" text="Name" />
+                        <TableColumn fx:id="nameSwedishColumn" prefWidth="150.0" text="Name (Swedish)" />
+                        <TableColumn fx:id="descriptionColumn" prefWidth="200.0" text="Description" />
+                        <TableColumn fx:id="descriptionSwedishColumn" prefWidth="250.0" text="Description (Swedish)" />
+                        <TableColumn fx:id="priceColumn" prefWidth="100.0" text="Price" />
+                        <TableColumn fx:id="stockColumn" prefWidth="100.0" text="Stock" />
+                        <TableColumn fx:id="dietColumn" prefWidth="150.0" text="Diet Restriction" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

@@ -74,6 +74,49 @@ public class Meal {
     public String getDietRestriction() {
         return dietRestriction;
     }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setNameSwedish(String nameSwedish) {
+        this.nameSwedish = nameSwedish;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setDescriptionSwedish(String descriptionSwedish) {
+        this.descriptionSwedish = descriptionSwedish;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public void setDietRestriction(String dietRestriction) {
+        this.dietRestriction = dietRestriction;
+    }
+
+    public void setImage(byte[] image) {
+        this.image = image;
+    }
+
+    public void setKidsSize(boolean kidsSize) {
+        this.kidsSize = kidsSize;
+    }
+
+    public void setComponents(List<MealComponent> components) {
+        this.components = components;
+    }
 
 
     @Override
