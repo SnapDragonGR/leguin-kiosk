@@ -29,4 +29,10 @@ public class Cart {
 			.mapToInt(x -> x.getKey().price * x.getValue())
 			.sum();
 	}
+
+	public int total(Item x) {
+		if (!items.containsKey(x))
+			return 0;
+		return x.price * items.get(x);
+	}
 }
