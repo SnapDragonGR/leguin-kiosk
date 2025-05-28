@@ -2,68 +2,108 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17"
-			xmlns:fx="http://javafx.com/fxml/1"
-			fx:controller="org.example.ui.CheckoutCartController"
-			style="-fx-background-color: #E5E5E5;">
-
+<BorderPane
+	xmlns="http://javafx.com/javafx/17"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="org.example.ui.CheckoutCartController"
+	style="-fx-background-color: #E5E5E5;"
+>
+	<!-- Header -->
 	<top>
-		<HBox alignment="CENTER" spacing="50.0">
-			<padding>
-				<Insets top="20" right="20" bottom="20" left="20"/>
-			</padding>
-			<Button fx:id="back" prefHeight="60.0" prefWidth="150.0"
-					style="-fx-font-size: 28px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;" />
-			<Button fx:id="cartBtn" prefHeight="60.0" prefWidth="250.0" mouseTransparent="true"
-					style="-fx-font-size: 28px; -fx-background-color: #333333; -fx-text-fill: white; -fx-background-radius: 15;" />
-			<Button fx:id="modify" prefHeight="60.0" prefWidth="150.0"
-					style="-fx-font-size: 28px; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;" />
-		</HBox>
+		<Text
+			fx:id="titleText"
+			style="-fx-font-size: 48px; -fx-fill: #333333;"
+			BorderPane.alignment="CENTER"
+		>
+			<BorderPane.margin>
+				<Insets top="20" bottom="20" />
+			</BorderPane.margin>
+		</Text>
 	</top>
 
+	<!-- Cart Contents -->
 	<center>
 		<VBox alignment="CENTER">
-			<padding>
-				<Insets left="200" right="200"/>
-			</padding>
-			<ScrollPane fx:id="scroll" fitToWidth="true"
-						style="-fx-background-color: white; -fx-background: white; -fx-background-radius: 15;"
-						maxWidth="600" maxHeight="500" VBox.vgrow="ALWAYS">
-					<VBox fx:id="vboxItems" spacing="15" alignment="CENTER" maxWidth="550">
-						<padding>
-							<Insets top="20" right="20" bottom="20" left="20"/>
-						</padding>
-					</VBox>
+			<ScrollPane
+				fx:id="scroll"
+				fitToWidth="true"
+				maxWidth="600"
+				maxHeight="500"
+				VBox.vgrow="ALWAYS"
+				style="
+					-fx-background: white;
+					-fx-background-color: white;
+					-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
+				"
+			>
+				<VBox
+					fx:id="vboxItems"
+					alignment="CENTER"
+					maxWidth="600"
+					spacing="15"
+				>
+					<padding>
+						<Insets top="20" right="20" bottom="20" left="20"/>
+					</padding>
+				</VBox>
 			</ScrollPane>
+
+			<Text
+				fx:id="totalPrice"
+				style="
+					-fx-fill: black;
+					-fx-font-size: 26px;
+					-fx-padding: 20 0 0 0;
+				"
+			/>
 		</VBox>
 	</center>
 
+	<!-- Footer -->
 	<bottom>
-		<VBox alignment="CENTER">
+		<HBox
+			alignment="CENTER"
+			spacing="50.0"
+			style="-fx-background-color: #FFFFFF;"
+		>
 			<padding>
-				<Insets top="20" bottom="20"/>
+				<Insets top="20" right="40" bottom="20" left="40"/>
 			</padding>
-			<HBox alignment="CENTER" spacing="30.0" maxWidth="800" style="-fx-background-color: transparent;">
-				<padding>
-					<Insets left="20" right="20"/>
-				</padding>
-				<Button fx:id="coupon" prefHeight="80.0" prefWidth="200.0"
-						style="-fx-font-size: 28px; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 15;" />
-				<Region HBox.hgrow="ALWAYS" />
-				<Button fx:id="finalPrice" prefHeight="80.0" prefWidth="250.0" mouseTransparent="true"
-						style="-fx-font-size: 28px; -fx-background-color: #333333; -fx-text-fill: white; -fx-background-radius: 15;" />
-				<Button fx:id="checkout" prefHeight="80.0" prefWidth="200.0"
-						style="-fx-font-size: 28px; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;" />
-			</HBox>
-		</VBox>
+			<Button
+				fx:id="back"
+				style="
+					-fx-font-size: 28px;
+					-fx-padding: 15 30;
+					-fx-background-color: #2196F3;
+					-fx-text-fill: white;
+					-fx-background-radius: 15;
+				"
+			/>
+			<Button
+				fx:id="home"
+				onAction="#handleHome"
+				style="
+					-fx-font-size: 28px;
+					-fx-padding: 15 30;
+					-fx-background-color: #4CAF50;
+					-fx-text-fill: white;
+					-fx-background-radius: 15;
+				"
+			/>
+			<Button
+				fx:id="checkout"
+				onAction="#handleCheckout"
+				style="
+					-fx-font-size: 28px;
+					-fx-padding: 15 30;
+					-fx-background-color: #2196F3;
+					-fx-text-fill: white;
+					-fx-background-radius: 15;
+				"
+			/>
+		</HBox>
 	</bottom>
-
-	<TextField fx:id="couponText" alignment="CENTER" visible="false"
-			   style="-fx-font-size: 24px; -fx-background-radius: 15; -fx-max-width: 400;">
-		<BorderPane.margin>
-			<Insets top="250"/>
-		</BorderPane.margin>
-	</TextField>
 </BorderPane>
