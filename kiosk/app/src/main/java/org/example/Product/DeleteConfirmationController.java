@@ -1,4 +1,4 @@
-package org.example.Product;
+package org.example;
 
 import java.sql.SQLException;
 
@@ -16,7 +16,8 @@ public class DeleteConfirmationController {
 
   private String tableName;
   private int productId;
-  private DatabaseDAO_1 dao = new DatabaseDAO_1();
+  private DatabaseDAO dao = new DatabaseDAO();
+  private ProductSearchController parentController;
 
   public void initData(String tableName, int id, String productName) {
     this.tableName = tableName;
@@ -24,11 +25,23 @@ public class DeleteConfirmationController {
     confirmText.setText("Are you sure you want to delete \"" + productName + "\" (ID: " + id + ")?");
   }
 
+  public void setParentController(ProductSearchController parentController) {
+    this.parentController = parentController;
+  }
+
   @FXML
   private void handleConfirm() {
     try {
       // Execute deletion
       dao.deleteProduct(tableName, tableName + "_id", productId);
+
+      // Show success message
+      showSuccessDialog("Product deleted successfully!");
+
+      // Refresh parent table if available
+      if (parentController != null) {
+        parentController.refreshTable();
+      }
 
       // Close the dialog
       Stage stage = (Stage) confirmButton.getScene().getWindow();
@@ -50,6 +63,15 @@ public class DeleteConfirmationController {
         javafx.scene.control.Alert.AlertType.ERROR);
     alert.setTitle("Error");
     alert.setHeaderText("Delete Operation Failed");
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
+
+  private void showSuccessDialog(String message) {
+    javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
+        javafx.scene.control.Alert.AlertType.INFORMATION);
+    alert.setTitle("Success");
+    alert.setHeaderText("Operation Completed");
     alert.setContentText(message);
     alert.showAndWait();
   }

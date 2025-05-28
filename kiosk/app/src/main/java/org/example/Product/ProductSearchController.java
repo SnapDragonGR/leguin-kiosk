@@ -220,10 +220,12 @@ public class ProductSearchController implements Initializable {
           selectedProduct.getDietRestriction()
       );
 
+      // Set parent controller for refresh
+      controller.setParentController(this);
+
       Stage stage = new Stage();
       stage.setTitle("Edit Product");
       stage.setScene(new Scene(root));
-      stage.setOnHidden(e -> loadProducts(currentTableName));
 
       // Get current window to set as owner
       Stage currentStage = (Stage) editButton.getScene().getWindow();
@@ -259,10 +261,12 @@ public class ProductSearchController implements Initializable {
           selectedProduct.getName()
       );
 
+      // Set parent controller for refresh
+      controller.setParentController(this);
+
       Stage stage = new Stage();
       stage.setTitle("Confirm Delete");
       stage.setScene(new Scene(root));
-      stage.setOnHidden(e -> loadProducts(currentTableName));
 
       // Get current window to set as owner
       Stage currentStage = (Stage) deleteButton.getScene().getWindow();
@@ -281,6 +285,11 @@ public class ProductSearchController implements Initializable {
   private void handleCancel(ActionEvent event) {
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.close();
+  }
+
+  // Method to refresh the table after edit/delete operations
+  public void refreshTable() {
+    loadProducts(currentTableName);
   }
 
   private void showAlert(String title, String header, String content, Alert.AlertType type) {
