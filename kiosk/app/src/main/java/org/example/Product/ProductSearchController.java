@@ -29,7 +29,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import org.example.DeleteConfirmationController;
+
 
 public class ProductSearchController implements Initializable {
 

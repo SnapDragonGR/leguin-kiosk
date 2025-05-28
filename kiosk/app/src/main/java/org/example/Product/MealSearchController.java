@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;

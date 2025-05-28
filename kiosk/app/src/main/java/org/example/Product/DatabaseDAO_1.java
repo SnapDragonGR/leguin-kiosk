@@ -34,71 +34,6 @@ public class DatabaseDAO_1 {
         return rows;
     }
 
-    /**
-     * Get a single record by ID
-     */
-    public Map<String, Object> getRecordById(String tableName, String primaryKey, Object keyValue) throws SQLException {
-        String sql = "SELECT * FROM " + tableName + " WHERE " + primaryKey + " = ?";
-
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setObject(1, keyValue);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    ResultSetMetaData meta = rs.getMetaData();
-                    int colCount = meta.getColumnCount();
-                    Map<String, Object> row = new HashMap<>();
-
-                    for (int i = 1; i <= colCount; i++) {
-                        row.put(meta.getColumnName(i), rs.getObject(i));
-                    }
-                    return row;
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Create a new product record
-     */
-    public int createProduct(String tableName, Map<String, Object> productData) throws SQLException {
-        StringBuilder sql = new StringBuilder("INSERT INTO " + tableName + " (");
-        StringBuilder values = new StringBuilder("VALUES (");
-        List<Object> params = new ArrayList<>();
-
-        for (String column : productData.keySet()) {
-            sql.append(column).append(", ");
-            values.append("?, ");
-            params.add(productData.get(column));
-        }
-
-        // Remove trailing commas
-        sql.setLength(sql.length() - 2);
-        values.setLength(values.length() - 2);
-
-        sql.append(") ").append(values).append(")");
-
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString(), Statement.RETURN_GENERATED_KEYS)) {
-
-            for (int i = 0; i < params.size(); i++) {
-                ps.setObject(i + 1, params.get(i));
-            }
-
-            ps.executeUpdate();
-
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new SQLException("Creating record failed, no ID obtained.");
-                }
-            }
-        }
-    }
 
     /**
      * Update product data - WORKING VERSION
@@ -153,47 +88,6 @@ public class DatabaseDAO_1 {
 
     // ==================== MEAL CRUD OPERATIONS ====================
 
-    /**
-     * Create a new meal - CORRECTED VERSION
-     */
-    public int createMeal(String mealName, String mealNameSwedish, String mealDescription,
-                          String mealDescriptionSwedish, double mealPrice, int mealStock,
-                          String mealDietRestriction, byte[] mealImage, boolean kidsSizeMeal) throws SQLException {
-        String sql = "INSERT INTO meal (meal_name, meal_name_swedish, meal_description, " +
-                "meal_description_swedish, meal_price, meal_stock, meal_diet_restriction, " +
-                "meal_image, kids_size_meal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setString(1, mealName);
-            ps.setString(2, mealNameSwedish);
-            ps.setString(3, mealDescription);
-            ps.setString(4, mealDescriptionSwedish);
-            ps.setDouble(5, mealPrice);
-            ps.setInt(6, mealStock);
-            ps.setString(7, mealDietRestriction);
-            if (mealImage != null) {
-                ps.setBytes(8, mealImage);
-            } else {
-                ps.setNull(8, Types.BLOB);
-            }
-            ps.setInt(9, kidsSizeMeal ? 1 : 0);
-
-            int rowsAffected = ps.executeUpdate();
-            if (rowsAffected == 0) {
-                throw new SQLException("Creating meal failed, no rows affected.");
-            }
-
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new SQLException("Creating meal failed, no ID obtained.");
-                }
-            }
-        }
-    }
 
     /**
      * Update meal - CORRECTED VERSION
@@ -205,12 +99,12 @@ public class DatabaseDAO_1 {
         String sql;
         if (mealImage != null) {
             sql = "UPDATE meal SET meal_name = ?, meal_name_swedish = ?, meal_description = ?, " +
-                    "meal_description_swedish = ?, meal_price = ?, meal_stock = ?, " +
-                    "meal_diet_restriction = ?, meal_image = ?, kids_size_meal = ? WHERE meal_id = ?";
+                "meal_description_swedish = ?, meal_price = ?, meal_stock = ?, " +
+                "meal_diet_restriction = ?, meal_image = ?, kids_size_meal = ? WHERE meal_id = ?";
         } else {
             sql = "UPDATE meal SET meal_name = ?, meal_name_swedish = ?, meal_description = ?, " +
-                    "meal_description_swedish = ?, meal_price = ?, meal_stock = ?, " +
-                    "meal_diet_restriction = ?, kids_size_meal = ? WHERE meal_id = ?";
+                "meal_description_swedish = ?, meal_price = ?, meal_stock = ?, " +
+                "meal_diet_restriction = ?, kids_size_meal = ? WHERE meal_id = ?";
         }
 
         try (Connection conn = DBConnection_1.getConnection();
@@ -238,6 +132,57 @@ public class DatabaseDAO_1 {
                 throw new SQLException("Update failed, no rows affected. Meal may not exist.");
             }
         }
+    }
+
+    /**
+     * Remove a specific product from a meal
+     */
+    public void removeProductFromMeal(String tableName, int mealId, int productId, String productIdColumn) throws SQLException {
+        String sql = "DELETE FROM " + tableName + " WHERE meal_id = ? AND " + productIdColumn + " = ?";
+
+        try (Connection conn = DBConnection_1.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, mealId);
+            ps.setInt(2, productId);
+
+            int rowsAffected = ps.executeUpdate();
+            if (rowsAffected == 0) {
+                throw new SQLException("No product relationship found to delete.");
+            }
+        }
+    }
+
+    /**
+     * Get meal products with details for a specific meal and product type
+     */
+    public List<Map<String, Object>> getMealProductsWithDetails(int mealId, String productType) throws SQLException {
+        String sql = "SELECT mp.*, p.* FROM meal_" + productType + " mp " +
+            "JOIN " + productType + " p ON mp." + productType + "_id = p." + productType + "_id " +
+            "WHERE mp.meal_id = ?";
+
+        List<Map<String, Object>> results = new ArrayList<>();
+
+        try (Connection conn = DBConnection_1.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, mealId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                ResultSetMetaData meta = rs.getMetaData();
+                int colCount = meta.getColumnCount();
+
+                while (rs.next()) {
+                    Map<String, Object> row = new HashMap<>();
+                    for (int i = 1; i <= colCount; i++) {
+                        row.put(meta.getColumnName(i), rs.getObject(i));
+                    }
+                    results.add(row);
+                }
+            }
+        }
+
+        return results;
     }
 
     /**
@@ -351,8 +296,8 @@ public class DatabaseDAO_1 {
                     }
 
                     String filename = "src/main/resources/images/" +
-                            tableName + "_" + itemId + "_" +
-                            itemName.toLowerCase().replace(" ", "-").replace("/", "-") + ".png";
+                        tableName + "_" + itemId + "_" +
+                        itemName.toLowerCase().replace(" ", "-").replace("/", "-") + ".png";
 
                     try (FileOutputStream fos = new FileOutputStream(filename)) {
                         byte[] imageBytes = blob.getBytes(1, (int) blob.length());
@@ -410,33 +355,6 @@ public class DatabaseDAO_1 {
 
     // ==================== SEARCH METHODS ====================
 
-    /**
-     * Search records by column value
-     */
-    public List<Map<String, Object>> searchRecords(String tableName, String columnName, String searchValue) throws SQLException {
-        String sql = "SELECT * FROM " + tableName + " WHERE " + columnName + " LIKE ?";
-        List<Map<String, Object>> results = new ArrayList<>();
-
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, "%" + searchValue + "%");
-
-            try (ResultSet rs = ps.executeQuery()) {
-                ResultSetMetaData meta = rs.getMetaData();
-                int colCount = meta.getColumnCount();
-
-                while (rs.next()) {
-                    Map<String, Object> row = new HashMap<>();
-                    for (int i = 1; i <= colCount; i++) {
-                        row.put(meta.getColumnName(i), rs.getObject(i));
-                    }
-                    results.add(row);
-                }
-            }
-        }
-        return results;
-    }
 
     // ==================== UTILITY METHODS ====================
 
@@ -452,51 +370,7 @@ public class DatabaseDAO_1 {
         }
     }
 
-    /**
-     * Get table column names
-     */
-    public List<String> getTableColumns(String tableName) throws SQLException {
-        List<String> columns = new ArrayList<>();
-        String sql = "SELECT * FROM " + tableName + " LIMIT 0";
 
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            ResultSetMetaData meta = rs.getMetaData();
-            int colCount = meta.getColumnCount();
-
-            for (int i = 1; i <= colCount; i++) {
-                columns.add(meta.getColumnName(i));
-            }
-        }
-        return columns;
-    }
-
-
-    // ========== ADDITIONAL METHODS FROM SECOND CLASS ==========
-
-    public void editProduct(String table, String primaryKey, Object keyValue, Map<String, Object> updatedRow) throws SQLException {
-        StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
-        List<Object> values = new ArrayList<>();
-
-        for (Map.Entry<String, Object> entry : updatedRow.entrySet()) {
-            if (entry.getKey() != primaryKey) {
-                sql.append(entry.getKey()).append(" = ?, ");
-                values.add(entry.getValue());
-            }
-        }
-        sql.setLength(sql.length() - 2);
-        sql.append("WHERE").append(primaryKey).append(" = ?");
-        values.add(keyValue);
-        try (Connection conn = DBConnection_1.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
-            for (int i = 0; i < values.size(); i++) {
-                ps.setObject(i + 1, values.get(i));
-            }
-            ps.executeUpdate();
-        }
-    }
 
     public int addProduct(String tableName, Product_1 product) {
         int generatedId = -1;

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Product;
 
 import java.sql.SQLException;
 
