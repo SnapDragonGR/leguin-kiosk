@@ -25,35 +25,23 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class AdminMenuController implements Initializable, RefreshableController {
-    @FXML private Label headerLabel;
-    @FXML private Button viewButton;
-    @FXML private Button editButton;
-    @FXML private Button addButton;
-    @FXML private Button createMeal;
-    @FXML private Button editMeal;
-    private DatabaseManager databaseDAO;
-
-    @FXML private Tab productsTab;
-    @FXML private Tab mealsTab;
-    @FXML private AnchorPane productsContent;
-    @FXML private AnchorPane mealsContent;
-
-    @FXML private ComboBox<String> productTypeComboBox;
+    @FXML private Label categoryTypeLabel, headerLabel, headerLabel1,
+		titleLabel;
+	@FXML private Tab mealsTab, productsTab;
+	@FXML private AnchorPane mealsContent, productsContent;
+	@FXML private ComboBox<String> productTypeComboBox;
+    @FXML private Button addButton, backButton, createMeal, createMealButton,
+		deleteButton, editButton, editButton1, editMeal, searchButton, viewButton;
     @FXML private TextField searchField;
     @FXML private TableView<MealSearchController.MealData> productTable;
-    @FXML private TableColumn<MealSearchController.MealData, String> idColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> nameColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> nameSwedishColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> descriptionColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> descriptionSwedishColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> priceColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> stockColumn;
-    @FXML private TableColumn<MealSearchController.MealData, String> dietColumn;
-    @FXML private Button deleteButton;
-    @FXML private Button backButton;
-    @FXML private Button createMealButton;
+    @FXML private TableColumn<MealSearchController.MealData, String>
+		descriptionColumn, descriptionSwedishColumn, dietColumn, idColumn,
+		nameColumn, nameSwedishColumn, priceColumn, stockColumn;
+
+	private DatabaseManager databaseDAO;
     private ObservableList<MealSearchController.MealData> mealList;
 
     @Override
@@ -61,6 +49,7 @@ public class AdminMenuController implements Initializable, RefreshableController
         databaseDAO = new DatabaseManager();
         mealList = FXCollections.observableArrayList();
 
+		setupTranslations();
         setupTableColumns();
         setupComboBox();
         loadAllMeals();
@@ -79,24 +68,42 @@ public class AdminMenuController implements Initializable, RefreshableController
         editButton.setDisable(false);
     }
 
+	private void setupTranslations() {
+		titleLabel.setText($("LeGuin Admin Panel"));
+		headerLabel.setText($("Product Management"));
+		headerLabel1.setText($("Meal Management"));
+		productsTab.setText($("Products"));
+		mealsTab.setText($("Meals"));
+		categoryTypeLabel.setText($("Category Type:"));
+		addButton.setText($("Add Product"));
+		editButton.setText($("Edit Product"));
+		viewButton.setText($("View Product"));
+		searchButton.setText($("Search"));
+		searchField.setPromptText($("Enter meal name to search"));
+		createMealButton.setText($("Create"));
+		idColumn.setText($("ID"));
+		nameColumn.setText($("Name"));
+		nameSwedishColumn.setText($("Name (Swedish)"));
+		descriptionColumn.setText($("Description"));
+		descriptionSwedishColumn.setText($("Description (Swedish)"));
+		priceColumn.setText($("Price"));
+		stockColumn.setText($("Stock"));
+		dietColumn.setText($("Diet Restriction"));
+		deleteButton.setText($("Delete"));
+		editButton1.setText($("Edit"));
+	}
+
     @FXML
     private void handleViewButton(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ViewProduct.fxml"));
             Parent root = loader.load();
-
-            // Create a new stage for the view product window
             Stage stage = new Stage();
-            stage.setTitle("View Products");
+            stage.setTitle($("View Products"));
             stage.setScene(new Scene(root));
-
             stage.initModality(Modality.WINDOW_MODAL);
             stage.initOwner(((Node) event.getSource()).getScene().getWindow());
-
-            // Show the window
             stage.showAndWait();
-
-
         } catch (IOException e) {
             showAlert("Database Error",
                 "Could not retrieve products",
@@ -115,12 +122,11 @@ public class AdminMenuController implements Initializable, RefreshableController
             Parent root = loader.load();
 
             Stage addStage = new Stage();
-            addStage.setTitle("Add Product");
+            addStage.setTitle($("Add Product"));
             addStage.setScene(new Scene(root));
             addStage.initModality(Modality.APPLICATION_MODAL);
             addStage.initOwner(((Node)event.getSource()).getScene().getWindow());
             addStage.show();
-
         } catch (IOException e) {
             showAlert("FXML Error",
                 "Could not open add product view",
@@ -151,12 +157,11 @@ public class AdminMenuController implements Initializable, RefreshableController
             Parent root = loader.load();
 
             Stage searchStage = new Stage();
-            searchStage.setTitle("Search Products");
+            searchStage.setTitle($("Search Products"));
             searchStage.setScene(new Scene(root));
             searchStage.initModality(Modality.APPLICATION_MODAL);
             searchStage.initOwner(((Node)event.getSource()).getScene().getWindow());
             searchStage.show();
-
         } catch (IOException e) {
             showAlert("FXML Error",
                 "Could not open search view",
@@ -166,25 +171,18 @@ public class AdminMenuController implements Initializable, RefreshableController
         }
     }
 
-
     @FXML
     private void handleCreateMeal(ActionEvent event) {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAdd.fxml"));
             Parent root = loader.load();
 
-            // Create and configure the new stage
-            Stage mealStage = new Stage();
-            mealStage.setTitle("Create New Meal");
-            mealStage.setScene(new Scene(root));
-
-            // Set modality to block interaction with other windows
-            mealStage.initModality(Modality.APPLICATION_MODAL);
-            mealStage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
-            // Show the window
-            mealStage.showAndWait();
-
+            Stage stage = new Stage();
+            stage.setTitle($("Create New Meal"));
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+            stage.showAndWait();
         } catch (IOException e) {
             showAlert("FXML Error",
                 "Could not open meal creation view",
@@ -195,7 +193,7 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
     private void loadProductsTab() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/product_search.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductSearch.fxml"));
             Node productSearchPane = loader.load(); // Changed from AnchorPane to Node
 
             // Make the loaded content fill the tab
@@ -206,7 +204,6 @@ public class AdminMenuController implements Initializable, RefreshableController
 
             productsContent.getChildren().clear();
             productsContent.getChildren().add(productSearchPane);
-
         } catch (IOException e) {
             System.err.println("Error loading Products tab: " + e.getMessage());
             e.printStackTrace();
@@ -218,13 +215,11 @@ public class AdminMenuController implements Initializable, RefreshableController
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealSearch.fxml"));
             Parent root = loader.load();
-
             Stage stage = new Stage();
-            stage.setTitle("Edit Meal");
+            stage.setTitle($("Edit Meal"));
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
             stage.showAndWait();
         } catch (IOException e) {
             showAlert("FXML Error",
@@ -244,21 +239,20 @@ public class AdminMenuController implements Initializable, RefreshableController
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("mealPrice"));
         stockColumn.setCellValueFactory(new PropertyValueFactory<>("mealStock"));
         dietColumn.setCellValueFactory(new PropertyValueFactory<>("mealDietRestriction"));
-
         productTable.setItems(mealList);
     }
 
     private void setupComboBox() {
         ObservableList<String> categories = FXCollections.observableArrayList(
-            "All Meals",
-            "Kids Size",
-            "Regular Size",
-            "Vegetarian",
-            "Vegan",
-            "Gluten-Free"
+            $("All Meals"),
+			$("Kids Size"),
+			$("Regular Size"),
+			$("Vegetarian"),
+			$("Vegan"),
+			$("Gluten-Free")
         );
         productTypeComboBox.setItems(categories);
-        productTypeComboBox.setValue("All Meals");
+        productTypeComboBox.setValue($("All Meals"));
     }
 
     private void loadAllMeals() {
@@ -321,29 +315,26 @@ public class AdminMenuController implements Initializable, RefreshableController
 
                 // Check category filter
                 boolean matchesCategory = true;
-                if (!"All Meals".equals(selectedCategory)) {
-                    switch (selectedCategory) {
-					case "Kids Size":
+                if (!$("All Meals").equals(selectedCategory)) {
+                    if (selectedCategory.equals($("Kids Size"))) {
 						matchesCategory = isKidsSize;
-						break;
-					case "Regular Size":
+					} else if (selectedCategory.equals($("Regular Size"))) {
 						matchesCategory = !isKidsSize;
-						break;
-					case "Vegetarian":
+					} else if (selectedCategory.equals($("Vegetarian"))) {
 						matchesCategory =
 						  dietRestriction != null
-						  && dietRestriction.toLowerCase().contains("vegetarian");
-						break;
-					case "Vegan":
+						  && dietRestriction.toLowerCase().contains(
+							  $("Vegetarian").toLowerCase());
+					} else if (selectedCategory.equals($("Vegan"))) {
 						matchesCategory =
 						  dietRestriction != null
-						  && dietRestriction.toLowerCase().contains("vegan");
-						break;
-					case "Gluten-Free":
+						  && dietRestriction.toLowerCase().contains(
+							  $("Vegan").toLowerCase());
+					} else if (selectedCategory.equals($("Gluten-Free"))) {
 						matchesCategory =
 						  dietRestriction != null
-						  && dietRestriction.toLowerCase().contains("gluten-free");
-						break;
+						  && dietRestriction.toLowerCase().contains(
+							  $("Gluten-Free").toLowerCase());
                     }
                 }
 
@@ -379,7 +370,7 @@ public class AdminMenuController implements Initializable, RefreshableController
     private void handleEdit() {
         MealSearchController.MealData selectedMeal = productTable.getSelectionModel().getSelectedItem();
         if (selectedMeal == null) {
-            showWarning("No Selection", "Please select a meal to edit.");
+            showWarning($("No Selection"), $("Please select a meal to edit."));
             return;
         }
 
@@ -392,7 +383,7 @@ public class AdminMenuController implements Initializable, RefreshableController
             editController.setParentController(this);
 
             Stage editStage = new Stage();
-            editStage.setTitle("Edit Meal");
+            editStage.setTitle($("Edit Meal"));
             editStage.setScene(new Scene(root));
             editStage.initModality(Modality.WINDOW_MODAL);
             editStage.initOwner(productTable.getScene().getWindow());
@@ -406,7 +397,7 @@ public class AdminMenuController implements Initializable, RefreshableController
     private void handleDelete() {
         MealSearchController.MealData selectedMeal = productTable.getSelectionModel().getSelectedItem();
         if (selectedMeal == null) {
-            showWarning("No Selection", "Please select a meal to delete.");
+            showWarning($("No Selection"), $("Please select a meal to delete."));
             return;
         }
 
@@ -419,7 +410,7 @@ public class AdminMenuController implements Initializable, RefreshableController
             deleteController.setParentController(this);
 
             Stage deleteStage = new Stage();
-            deleteStage.setTitle("Confirm Delete");
+            deleteStage.setTitle($("Confirm Delete"));
             deleteStage.setScene(new Scene(root));
             deleteStage.initModality(Modality.WINDOW_MODAL);
             deleteStage.initOwner(productTable.getScene().getWindow());
@@ -434,6 +425,7 @@ public class AdminMenuController implements Initializable, RefreshableController
         Stage stage = (Stage) productTable.getScene().getWindow();
         stage.close();
     }
+
     @Override
     public void refreshTable() {
         loadAllMeals();
