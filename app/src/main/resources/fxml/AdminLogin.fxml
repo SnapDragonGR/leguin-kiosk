@@ -17,15 +17,15 @@
 				<Image url="@/images/leguin-logo.png" />
 			</image>
 		</ImageView>
-		<Text fontSmoothingType="LCD" layoutX="115.0" layoutY="112.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Admin Login" textAlignment="CENTER">
+		<Text fx:id="titleText" fontSmoothingType="LCD" layoutX="115.0" layoutY="112.0" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER">
 			<font>
 				<Font size="20.0" />
 			</font>
 		</Text>
-		<TextField fx:id="usernameField" layoutX="95.0" layoutY="142.0" promptText="Username" />
-		<PasswordField fx:id="passwordField" layoutX="97.0" layoutY="191.0" prefHeight="26.0" prefWidth="151.0" promptText="Password" />
+		<TextField fx:id="usernameField" layoutX="95.0" layoutY="142.0" />
+		<PasswordField fx:id="passwordField" layoutX="97.0" layoutY="191.0" prefHeight="26.0" prefWidth="151.0" />
 		<HBox layoutX="142.0" layoutY="245.0" />
-			<Button layoutX="7.0" layoutY="9.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
-			<Button layoutX="131.0" layoutY="243.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: orange;" text="Login 😼" />
+			<Button fx:id="backBtn" layoutX="7.0" layoutY="9.0" mnemonicParsing="false" onAction="#handleBack" />
+			<Button fx:id="loginBtn" layoutX="131.0" layoutY="243.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: orange;" />
 	</children>
 </Pane>
