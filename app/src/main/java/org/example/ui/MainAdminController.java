@@ -27,7 +27,7 @@ public class MainAdminController implements Initializable {
 
 	private void loadProductsTab() {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/ProductSearch.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductSearch.fxml"));
 			Node productSearchPane = loader.load(); // Changed from AnchorPane to Node
 
 			// Make the loaded content fill the tab
@@ -47,7 +47,7 @@ public class MainAdminController implements Initializable {
 
 	private void loadMealsTab() {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealSearch.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealSearch.fxml"));
 			Node mealSearchPane = loader.load(); // Changed from AnchorPane to Node
 
 			// Make the loaded content fill the tab

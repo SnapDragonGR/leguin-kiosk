@@ -36,15 +36,13 @@ public class AdminMenuController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        loadProductsTab();
-        loadMealsTab();
         databaseDAO = new DatabaseManager();
     }
 
     @FXML
     private void handleViewButton(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/viewProduct.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ViewProduct.fxml"));
             Parent root = loader.load();
 
             // Create a new stage for the view product window
@@ -69,10 +67,9 @@ public class AdminMenuController implements Initializable {
     @FXML
     private void handleAddButton(ActionEvent event) {
         try {
-            URL fxmlLocation = getClass().getResource("/add_product.fxml");
-            if (fxmlLocation == null) {
-                throw new IOException("FXML file not found at: /add_product.fxml");
-            }
+            URL fxmlLocation = getClass().getResource("/fxml/AddProduct.fxml");
+            if (fxmlLocation == null)
+                throw new IOException("FXML file not found at: /fxml/AddProduct.fxml");
 
             FXMLLoader loader = new FXMLLoader(fxmlLocation);
             Parent root = loader.load();
@@ -93,25 +90,6 @@ public class AdminMenuController implements Initializable {
         }
     }
 
-    // @FXML
-    private void openDynamicProductForm(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/dynamic_add_product.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-            stage.setTitle("Dynamic Product Form");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.WINDOW_MODAL);
-            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-            stage.show();
-        } catch (IOException e) {
-            showAlert("Error", "Could not open dynamic form: ", e.getMessage(), Alert.AlertType.ERROR);
-            e.printStackTrace();
-        }
-    }
-
-
     // Universal alert method
     private void showAlert(String title, String header, String content, Alert.AlertType type) {
         Alert alert = new Alert(type);
@@ -125,10 +103,9 @@ public class AdminMenuController implements Initializable {
     private void handleEditButton(ActionEvent event) {
         try {
             // Changed to open search window instead of direct edit
-            URL fxmlLocation = getClass().getResource("/product_search.fxml");
-            if (fxmlLocation == null) {
-                throw new IOException("FXML file not found at: /product_search.fxml");
-            }
+            URL fxmlLocation = getClass().getResource("/fxml/ProductSearch.fxml");
+            if (fxmlLocation == null)
+                throw new IOException("FXML file not found at: /fxml/ProductSearch.fxml");
 
             FXMLLoader loader = new FXMLLoader(fxmlLocation);
             Parent root = loader.load();
@@ -153,7 +130,7 @@ public class AdminMenuController implements Initializable {
     @FXML
     private void handleCreateMeal(ActionEvent event) {
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mealAdd.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAdd.fxml"));
             Parent root = loader.load();
 
             // Create and configure the new stage
@@ -196,38 +173,17 @@ public class AdminMenuController implements Initializable {
         }
     }
 
-    // @FXML
-    private void loadMealsTab() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealSearch.fxml"));
-            Node mealSearchPane = loader.load(); // Changed from AnchorPane to Node
-
-            // Make the loaded content fill the tab
-            AnchorPane.setTopAnchor(mealSearchPane, 0.0);
-            AnchorPane.setBottomAnchor(mealSearchPane, 0.0);
-            AnchorPane.setLeftAnchor(mealSearchPane, 0.0);
-            AnchorPane.setRightAnchor(mealSearchPane, 0.0);
-
-            mealsContent.getChildren().clear();
-            mealsContent.getChildren().add(mealSearchPane);
-
-        } catch (IOException e) {
-            System.err.println("Error loading Meals tab: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
     @FXML
     private void handleEditMealPopup(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealSearch.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealSearch.fxml"));
             Parent root = loader.load();
 
             Stage stage = new Stage();
             stage.setTitle("Edit Meal");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.initOwner(((Node) event.getSource()).getScene().getWindow());
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
 
             stage.showAndWait();
         } catch (IOException e) {

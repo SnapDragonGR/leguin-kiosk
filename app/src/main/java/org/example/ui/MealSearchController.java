@@ -3,22 +3,18 @@ package org.example.ui;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.event.ActionEvent;
+import javafx.fxml.*;
+import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import javafx.scene.layout.*;
+import javafx.stage.*;
 
 import org.example.*;
 import org.example.ui.*;
@@ -37,6 +33,8 @@ public class MealSearchController implements Initializable {
 	@FXML private TableColumn<MealData, String> dietColumn;
 	@FXML private Button deleteButton;
 	@FXML private Button editButton;
+	@FXML private Button backButton;
+	@FXML private Button createMealButton;
 
 	private DatabaseManager databaseDAO;
 	private ObservableList<MealData> mealList;
@@ -209,7 +207,7 @@ public class MealSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/EditMeal.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/EditMeal.fxml"));
 			Parent root = loader.load();
 
 			EditMealController editController = loader.getController();
@@ -237,7 +235,7 @@ public class MealSearchController implements Initializable {
 		}
 
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/DeleteConfirmationMeal.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DeleteConfirmationMeal.fxml"));
 			Parent root = loader.load();
 
 			DeleteConfirmationMealController deleteController = loader.getController();
@@ -282,6 +280,30 @@ public class MealSearchController implements Initializable {
 		alert.showAndWait();
 	}
 
+	@FXML
+	private void handleCreateMeal(ActionEvent event) {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAdd.fxml"));
+			Parent root = loader.load();
+
+			// Create and configure the new stage
+			Stage mealStage = new Stage();
+			mealStage.setTitle("Create New Meal");
+			mealStage.setScene(new Scene(root));
+
+			// Set modality to block interaction with other windows
+			mealStage.initModality(Modality.APPLICATION_MODAL);
+			mealStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+			// Show the window
+			mealStage.showAndWait();
+		} catch (IOException e) {
+			showWarning("FXML Error",
+				"Could not open meal creation view");
+			e.printStackTrace();
+		}
+	}
+
 	// Inner class for meal data representation
 	public static class MealData {
 		private final SimpleStringProperty mealId;
@@ -298,9 +320,9 @@ public class MealSearchController implements Initializable {
 		private final int actualMealStock;
 
 		public MealData(Integer mealId, String mealName, String mealNameSwedish,
-            String mealDescription, String mealDescriptionSwedish,
-            Integer mealPrice, Integer mealStock, String mealDietRestriction,
-            boolean kidsSizeMeal) {
+			String mealDescription, String mealDescriptionSwedish,
+			Integer mealPrice, Integer mealStock, String mealDietRestriction,
+			boolean kidsSizeMeal) {
 			this.actualMealId = mealId;
 			this.actualMealPrice = mealPrice;
 			this.actualMealStock = mealStock;

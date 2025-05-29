@@ -46,7 +46,5 @@ public class App extends Application {
 		if (itmsHavePic) {
 			System.out.println("All items have their picture");
 		}
-
 	}
-
 }

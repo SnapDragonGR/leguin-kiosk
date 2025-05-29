@@ -108,7 +108,7 @@ public class AddMealController {
 
                 // Open product addition window
                 try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/MealAddProduct.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAddProduct.fxml"));
                     Parent root = loader.load();
 
                     MealAddProductController controller = loader.getController();
