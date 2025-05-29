@@ -104,6 +104,7 @@ public class ItemPageController {
 		var xs = itemPane.getChildren();
 		xs.clear();
 		itemsToDisplay.stream()
+			.sorted(Item::compare)
 			.map(this::createItemCard)
 			.forEachOrdered(xs::add);
 	}

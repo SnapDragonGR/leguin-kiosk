@@ -46,6 +46,10 @@ public class Babel {
 		return lang;
 	}
 
+	public static Locale locale() {
+		return lang == Language.SV ? svLoc : enLoc;
+	}
+
 	public static void toggle() {
 		lang = lang.other();
 	}
@@ -55,8 +59,6 @@ public class Babel {
 			System.err.printf("Missing translation for ‘%s’.\n", fmt);
 		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
-		return String.format(
-			lang == Language.SV ? svLoc : enLoc,
-			fmt, args);
+		return String.format(locale(), fmt, args);
 	}
 }

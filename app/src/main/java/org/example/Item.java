@@ -1,9 +1,7 @@
 package org.example;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.text.Collator;
+import java.util.*;
 
 public class Item {
 	public int price, stock;
@@ -51,7 +49,11 @@ public class Item {
 		return getClass().getResource(imagePath) != null;
 	}
 
-
+	public static int compare(Item x, Item y) {
+		return Collator
+			.getInstance(Babel.locale())
+			.compare(x.getName(), y.getName());
+	}
 
 	// #regionregion set-get
 
