@@ -45,8 +45,8 @@
 	</GridPane>
 
 	<HBox alignment="CENTER_LEFT" spacing="10.0">
-	    <Label text="Selected Image:"/>
-	    <Label fx:id="selectedFileLabel" text="No image selected"/>
+		<Label text="Selected Image:"/>
+		<Label fx:id="selectedFileLabel" text="No image selected"/>
 	</HBox>
 	<HBox alignment="CENTER_RIGHT" spacing="10.0" prefHeight="50.0">
 		<Button text="Cancel" onAction="#onCancelClicked" prefWidth="100.0" />
