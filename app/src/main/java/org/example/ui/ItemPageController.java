@@ -92,10 +92,12 @@ public class ItemPageController {
 		String path = "/images/" + name.toLowerCase().replace(" ", "-") + ".png";
 		InputStream is = getClass().getResourceAsStream(path);
 		if (is == null) {
-			System.err.println("Could not find image: " + path);
-			return new Image("data:image/png;base64,"
-							 + "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAA"
-							 + "AC0lEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==");
+			if (!name.equals("placeholder"))
+				return loadImage("placeholder");
+			return new Image(
+				"data:image/png;base64,"
+				+ "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAA"
+				+ "AC0lEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==");
 		}
 		return new Image(is);
 	}
