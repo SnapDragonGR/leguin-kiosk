@@ -13,8 +13,8 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `admin_table` (
   `admin_ID` INT NOT NULL AUTO_INCREMENT,
-  `admin_username` VARCHAR(45) NOT NULL,
-  `admin_password` VARCHAR(45) NOT NULL,
+  `admin_username` VARCHAR(64) NOT NULL,
+  `admin_password` VARCHAR(64) NOT NULL,
   PRIMARY KEY (`admin_ID`),
   UNIQUE INDEX `admin_ID_UNIQUE` (`admin_ID` ASC) VISIBLE,
   UNIQUE INDEX `admin_username_UNIQUE` (`admin_username` ASC) VISIBLE)

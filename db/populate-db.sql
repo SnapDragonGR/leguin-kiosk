@@ -3,7 +3,8 @@ INSERT IGNORE INTO admin_table (
   admin_username,
   admin_password
 ) VALUES
-  (1, 'admin', '69');
+  (1, '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
+      'c75cb66ae28d8ebc6eded002c28a8ba0d06d3a78c6b5cbf9b2ade051f0775ac4');
 
 INSERT IGNORE INTO bread (
   bread_id,
@@ -225,7 +226,10 @@ INSERT IGNORE INTO translations (
   ('Total: %,d kr', 'Totalt: %,d kr'),
   ('Total Price: %,d kr', 'Totalpris: %,d kr'),
   ('Admin Login', 'Adminsloggning'),
-  ('Login 😼', 'Logga in 😼'),
+  ('Login %s', 'Logga in %s'),
+  ('Login Failed', 'Inloggning misslyckades'),
+  ('Invalid username or password',
+   'Ogiltigt användarnamn eller lösenord'),
   ('Username', 'Användarnamn'),
   ('Password', 'Lösenord'),
   ('Order Summary', 'Ordersammanfattning'),
