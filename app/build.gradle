@@ -1,53 +1,47 @@
 plugins {
 	id 'application'
-	id 'org.openjfx.javafxplugin' version '0.1.0'
-}
-
-def javafxVersion = "23"
-
-javafx {
-	version = "$javafxVersion"
-	modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
+	id 'org.openjfx.javafxplugin' version '0.0.13'
 }
 
 repositories {
 	mavenCentral()
 }
 
-dependencies {
-	testImplementation libs.junit.jupiter
+javafx {
+	version = "21.0.2"
+	modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.base', 'javafx.graphics', 'javafx.media' ]
+}
 
+dependencies {
+	// Use JUnit Jupiter for testing.
+	testImplementation libs.junit.jupiter
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
+	// This dependency is used by the application.
 	implementation libs.guava
 
+	// MySQL connector
 	implementation group: 'com.mysql', name: 'mysql-connector-j', version: '9.2.0'
 
-	implementation "org.openjfx:javafx-controls:$javafxVersion"
-	implementation "org.openjfx:javafx-fxml:$javafxVersion"
-	implementation "org.openjfx:javafx-media:$javafxVersion"
-
-	implementation 'com.sun.mail:jakarta.mail:2.0.1'
+	// Jakarta Mail API for email functionality
+	implementation 'jakarta.mail:jakarta.mail-api:2.1.2'
+	implementation 'org.eclipse.angus:angus-mail:2.0.2'
 }
 
+// Apply a specific Java toolchain to ease working on different environments.
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+		languageVersion = JavaLanguageVersion.of(23)
 	}
-}
-
-allprojects {
-	gradle.projectsEvaluated {
-		tasks.withType(JavaCompile) {
-			options.compilerArgs << "-Xlint:deprecation"
-		}
-	}
+	modularity.inferModulePath = false
 }
 
 application {
-	mainClass = 'org.example.App'
+	// Define the main class for the application.
+	mainClass = 'org.example.Launcher'
 }
 
 tasks.named('test') {
+	// Use JUnit Platform for unit tests.
 	useJUnitPlatform()
 }
