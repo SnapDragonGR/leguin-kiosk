@@ -76,7 +76,7 @@ public class AdminMenuController implements Initializable, RefreshableController
 
         // Initially disable buttons
         deleteButton.setDisable(true);
-        editButton.setDisable(true);
+        editButton.setDisable(false);
     }
 
     @FXML
