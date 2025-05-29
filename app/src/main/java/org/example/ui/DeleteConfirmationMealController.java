@@ -15,7 +15,7 @@ public class DeleteConfirmationMealController {
 	@FXML private Button confirmButton;
 
 	private DatabaseManager databaseDAO;
-	private MealSearchController parentController;
+	private RefreshableController parentController;
 	private MealSearchController.MealData mealData;
 
 	public void initialize() {
@@ -28,7 +28,7 @@ public class DeleteConfirmationMealController {
 							mealData.getMealName() + "'?\n\nThis will also remove all associated products.");
 	}
 
-	public void setParentController(MealSearchController parentController) {
+	public void setParentController(RefreshableController parentController) {
 		this.parentController = parentController;
 	}
 

@@ -21,7 +21,7 @@ public class EditMealController {
 	@FXML private TextField stockField;
 
 	private DatabaseManager databaseDAO;
-	private MealSearchController parentController;
+	private RefreshableController parentController;
 	private MealSearchController.MealData mealData;
 
 	public void initialize() {
@@ -33,7 +33,7 @@ public class EditMealController {
 		populateFields();
 	}
 
-	public void setParentController(MealSearchController parentController) {
+	public void setParentController(RefreshableController parentController) {
 		this.parentController = parentController;
 	}
 

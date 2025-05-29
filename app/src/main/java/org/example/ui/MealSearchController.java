@@ -19,7 +19,7 @@ import javafx.stage.*;
 import org.example.*;
 import org.example.ui.*;
 
-public class MealSearchController implements Initializable {
+public class MealSearchController implements Initializable, RefreshableController {
 	@FXML private ComboBox<String> productTypeComboBox;
 	@FXML private TextField searchField;
 	@FXML private TableView<MealData> productTable;
@@ -260,6 +260,7 @@ public class MealSearchController implements Initializable {
 		stage.close();
 	}
 
+	@Override
 	public void refreshTable() {
 		loadAllMeals();
 	}
