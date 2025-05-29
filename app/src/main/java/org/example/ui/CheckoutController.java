@@ -37,7 +37,7 @@ public class CheckoutController {
 		titleText.setText($("Checkout"));
 		totalLabel.setText($("Total: %,d kr", total));
 
-		PauseTransition autoReturn = new PauseTransition(Duration.seconds(15));
+		PauseTransition autoReturn = new PauseTransition(Duration.seconds(10));
 		autoReturn.setOnFinished(e -> SceneManager.getInstance().goHome());
 
 		cashButton.setOnAction(e -> {

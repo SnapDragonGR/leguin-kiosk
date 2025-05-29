@@ -51,7 +51,7 @@ public class MealAddProductController implements Initializable {
 
         // Set up product type combo box
         ObservableList<String> productTypes = FXCollections.observableArrayList(
-            "burger", "drink", "fries", "sauce", "nugget", "dessert"
+                "burger", "drink", "fries", "sauce", "nugget", "dessert"
         );
         productTypeComboBox.setItems(productTypes);
         productTypeComboBox.getSelectionModel().selectFirst();
@@ -59,12 +59,12 @@ public class MealAddProductController implements Initializable {
 
         // Add listener to combo box to reload products when selection changes
         productTypeComboBox.getSelectionModel().selectedItemProperty().addListener(
-            (observable, oldValue, newValue) -> {
-                if (newValue != null) {
-                    currentTableName = newValue;
-                    loadProducts(currentTableName);
+                (observable, oldValue, newValue) -> {
+                    if (newValue != null) {
+                        currentTableName = newValue;
+                        loadProducts(currentTableName);
+                    }
                 }
-            }
         );
 
         // Add listener to search field
@@ -77,11 +77,11 @@ public class MealAddProductController implements Initializable {
 
         // Add listener for table selection to auto-fill product IDs
         productTable.getSelectionModel().selectedItemProperty().addListener(
-            (obs, oldSelection, newSelection) -> {
-                if (newSelection != null) {
-                    autoFillProductId(newSelection.getId());
+                (obs, oldSelection, newSelection) -> {
+                    if (newSelection != null) {
+                        autoFillProductId(newSelection.getId());
+                    }
                 }
-            }
         );
     }
 
@@ -91,57 +91,110 @@ public class MealAddProductController implements Initializable {
 
     @FXML
     public void handleAddMealProduct(ActionEvent event) {
+        System.out.println("=== handleAddMealProduct called ===");
         try {
             boolean anySuccess = false;
+            Set<String> processedProducts = new HashSet<>(); // Track "table-id" combinations
+            String[] fieldValues = {
+                    productId1.getText().trim(),
+                    productId2.getText().trim(),
+                    productId3.getText().trim(),
+                    productId4.getText().trim()
+            };
 
-            if (!productId1.getText().isEmpty()) {
-                int productId = Integer.parseInt(productId1.getText());
-                if (addProductToMeal(productId)) {
-                    anySuccess = true;
-                }
-            }
+            for (int i = 0; i < fieldValues.length; i++) {
+                String fieldValue = fieldValues[i];
+                if (!fieldValue.isEmpty()) {
+                    try {
+                        String tableType = null;
+                        int productId;
 
-            if (!productId2.getText().isEmpty()) {
-                int productId = Integer.parseInt(productId2.getText());
-                if (addProductToMeal(productId)) {
-                    anySuccess = true;
-                }
-            }
+                        // Check if format is "table-id" (e.g., "drink-1")
+                        if (fieldValue.contains("-")) {
+                            String[] parts = fieldValue.split("-");
+                            if (parts.length == 2) {
+                                tableType = parts[0].toLowerCase();
+                                productId = Integer.parseInt(parts[1]);
 
-            if (!productId3.getText().isEmpty()) {
-                int productId = Integer.parseInt(productId3.getText());
-                if (addProductToMeal(productId)) {
-                    anySuccess = true;
-                }
-            }
+                                // Validate table type
+                                String[] validTables = {"burger", "drink", "fries", "sauce", "nugget", "dessert"};
+                                boolean validTable = false;
+                                for (String validTableName : validTables) {
+                                    if (validTableName.equals(tableType)) {
+                                        validTable = true;
+                                        break;
+                                    }
+                                }
+                                if (!validTable) {
+                                    showAlert(Alert.AlertType.ERROR, "Invalid Input",
+                                            "Invalid table type '" + tableType + "' in field " + (i + 1) +
+                                                    "\nValid formats: burger-1, drink-2, fries-3, etc.");
+                                    continue;
+                                }
+                            } else {
+                                throw new NumberFormatException("Invalid format");
+                            }
+                        } else {
+                            // NEW: Use the currently selected category instead of searching all tables
+                            productId = Integer.parseInt(fieldValue);
+                            tableType = (String) productTypeComboBox.getValue();
 
-            if (!productId4.getText().isEmpty()) {
-                int productId = Integer.parseInt(productId4.getText());
-                if (addProductToMeal(productId)) {
-                    anySuccess = true;
+                            if (tableType == null) {
+                                showAlert(Alert.AlertType.WARNING, "No Category Selected",
+                                        "Please select a category from the dropdown first.");
+                                continue;
+                            }
+
+                            System.out.println("Using selected category: " + tableType + " for product ID: " + productId);
+                        }
+
+                        if (tableType == null) {
+                            showAlert(Alert.AlertType.WARNING, "Product Not Found",
+                                    "Product ID " + productId + " not found in any table");
+                            continue;
+                        }
+
+                        String productKey = tableType + "-" + productId;
+
+                        // Check for duplicates
+                        if (processedProducts.contains(productKey)) {
+                            System.out.println("Skipping duplicate: " + productKey);
+                            continue;
+                        }
+
+                        processedProducts.add(productKey);
+                        System.out.println("Processing: " + productKey);
+
+                        if (addProductToMealFromTable(productId, tableType)) {
+                            anySuccess = true;
+                        }
+                    } catch (NumberFormatException e) {
+                        showAlert(Alert.AlertType.ERROR, "Invalid Input",
+                                "Field " + (i + 1) + " contains invalid format: " + fieldValue +
+                                        "\nUse either: '123' or 'table-123' (e.g., 'drink-1')");
+                    }
                 }
             }
 
             if (anySuccess) {
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Products added to meal successfully!");
+                showAlert(Alert.AlertType.INFORMATION, "Success",
+                        "Products added to meal successfully!");
                 clearProductFields();
             } else {
-                showAlert(Alert.AlertType.WARNING, "No Products Added", "Please enter at least one valid product ID.");
+                showAlert(Alert.AlertType.WARNING, "No Products Added",
+                        "Please enter at least one valid product.");
             }
-        } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Invalid Input", "Please enter valid numeric product IDs.");
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Error", "An error occurred: " + e.getMessage());
         }
+        System.out.println("=== End of handleAddMealProduct ===");
     }
+
+
 
     @FXML
     public void handleSearch(ActionEvent event) {
         filterProducts(searchField.getText());
-    }
-
-    private boolean addProductToMeal(int productId) {
-        int stock = 1; // Default stock of 1 for each product in the meal
-        String tableName = "meal_" + currentTableName;
-        return MealsCRUD.addProductMeal(tableName, currentTableName, mealId, productId, stock);
     }
 
     private void loadProducts(String tableName) {
@@ -162,7 +215,7 @@ public class MealAddProductController implements Initializable {
                 String dietRestriction = rs.getString(tableName + "_diet_restriction");
 
                 items.add(new ProductItem(id, name, nameSwedish, description,
-                    descriptionSwedish, price, stock, dietRestriction));
+                        descriptionSwedish, price, stock, dietRestriction));
             }
 
             allProducts = FXCollections.observableArrayList(items);
@@ -171,7 +224,7 @@ public class MealAddProductController implements Initializable {
 
         } catch (SQLException e) {
             showAlert(Alert.AlertType.ERROR, "Database Error",
-                "Could not load products from the database: " + e.getMessage());
+                    "Could not load products from the database: " + e.getMessage());
         }
     }
 
@@ -186,8 +239,8 @@ public class MealAddProductController implements Initializable {
 
         for (ProductItem item : allProducts) {
             if (item.getName().toLowerCase().contains(lowerCaseFilter) ||
-                item.getNameSwedish().toLowerCase().contains(lowerCaseFilter) ||
-                String.valueOf(item.getId()).contains(lowerCaseFilter)) {
+                    item.getNameSwedish().toLowerCase().contains(lowerCaseFilter) ||
+                    String.valueOf(item.getId()).contains(lowerCaseFilter)) {
                 filteredList.add(item);
             }
         }
@@ -235,7 +288,7 @@ public class MealAddProductController implements Initializable {
         private final String dietRestriction;
 
         public ProductItem(int id, String name, String nameSwedish, String description,
-            String descriptionSwedish, int price, int stock, String dietRestriction) {
+                           String descriptionSwedish, int price, int stock, String dietRestriction) {
             this.id = id;
             this.name = name;
             this.nameSwedish = nameSwedish;
@@ -255,5 +308,54 @@ public class MealAddProductController implements Initializable {
         public int getPrice() { return price; }
         public int getStock() { return stock; }
         public String getDietRestriction() { return dietRestriction; }
+    }
+
+
+    private boolean addProductToMealFromTable(int productId, String tableType) {
+        System.out.println("Adding product ID " + productId + " from table " + tableType + " to meal " + mealId);
+
+        // Verify the product exists in the specified table
+        if (!doesProductExist(tableType, productId)) {
+            System.out.println("Product ID " + productId + " not found in table " + tableType);
+            return false;
+        }
+
+        int stock = 1; // Default stock of 1 for each product in the meal
+
+        // Use the NEW method that accepts productType parameter
+        return MealsCRUD.addProductToMeal(mealId, productId, stock, tableType);
+    }
+
+    private boolean doesProductExist(String tableName, int productId) {
+        try (Connection conn = new DatabaseManager().getConnection()) {
+            String query = "SELECT 1 FROM " + tableName + " WHERE " + tableName + "_id = ?";
+            System.out.println("Executing: " + query + " with productId: " + productId);
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, productId);
+            ResultSet rs = stmt.executeQuery();
+
+            return rs.next();
+        } catch (SQLException e) {
+            System.out.println("Error checking product existence: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // Update your existing findProductType method to use the new doesProductExist method
+    private String findProductType(int productId) {
+        String[] productTypes = {"burger", "drink", "fries", "sauce", "nugget", "dessert"};
+
+        System.out.println("Looking for product ID: " + productId + " in all tables");
+
+        for (String productType : productTypes) {
+            System.out.println("Checking table: " + productType);
+            if (doesProductExist(productType, productId)) {
+                System.out.println("Found product ID " + productId + " in table: " + productType);
+                return productType;
+            }
+        }
+        System.out.println("Product ID " + productId + " not found in any table");
+        return null;
     }
 }

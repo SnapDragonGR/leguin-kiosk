@@ -38,12 +38,11 @@ public class MealsCRUD {
     }
 
     private static boolean doesProductExist(String productType, int productId) {
-        // Handle potential pluralization or different naming conventions
-        String tableName = productType; // or productType + "s" if your tables are plural
-        String idColumn = productType + "_id"; // or adjust if different
+        String tableName = productType;
+        String idColumn = productType + "_id";
 
         String query = String.format("SELECT 1 FROM %s WHERE %s = ?", tableName, idColumn);
-        System.out.println("Executing: " + query); // Debug output
+        System.out.println("Executing: " + query + " with productId: " + productId); // Enhanced debug output
 
         try (Connection conn = new DatabaseManager().getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -57,22 +56,47 @@ public class MealsCRUD {
         }
     }
 
-    public static boolean addProductMeal(String tableName, String productType, int mealId, int productId, int stock) {
-        // Check if the product exists first
-        if(!doesProductExist(productType, productId)) {
+    /**
+     * Finds which product table contains the given product ID
+     */
+    private static String findProductType(int productId) {
+        String[] productTypes = {"burger", "drink", "fries", "sauce", "nugget", "dessert"};
+
+        System.out.println("Looking for product ID: " + productId + " in all tables");
+
+        for (String productType : productTypes) {
+            System.out.println("Checking table: " + productType);
+            if (doesProductExist(productType, productId)) {
+                System.out.println("Found product ID " + productId + " in table: " + productType);
+                return productType;
+            }
+        }
+        System.out.println("Product ID " + productId + " not found in any table");
+        return null;
+    }
+
+    /**
+     * NEW METHOD: Add product to meal with specified product type
+     */
+    public static boolean addProductToMeal(int mealId, int productId, int stock, String productType) {
+        // Verify the product exists in the specified table
+        if (!doesProductExist(productType, productId)) {
             System.err.println("Product ID " + productId + " not found in table " + productType);
             return false;
         }
 
+        String tableName = "meal_" + productType;
         String productIdColumn = productType + "_id";
         String countColumn = "meal_" + productType + "_count";
 
         // Use INSERT ... ON DUPLICATE KEY UPDATE to handle duplicate entries
         String query = String.format(
-            "INSERT INTO %s (meal_id, %s, %s) VALUES (?, ?, ?) " +
-            "ON DUPLICATE KEY UPDATE %s = %s + VALUES(%s)",
-            tableName, productIdColumn, countColumn, countColumn, countColumn, countColumn
+                "INSERT INTO %s (meal_id, %s, %s) VALUES (?, ?, ?) " +
+                        "ON DUPLICATE KEY UPDATE %s = %s + VALUES(%s)",
+                tableName, productIdColumn, countColumn, countColumn, countColumn, countColumn
         );
+
+        System.out.println("Adding product ID " + productId + " from table " + productType + " to meal " + mealId);
 
         try (Connection conn = new DatabaseManager().getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -89,58 +113,27 @@ public class MealsCRUD {
         }
     }
 
-    // Alternative method if you want to check for existing entries first
-    public static boolean addProductMealWithCheck(String tableName, String productType, int mealId, int productId, int stock) {
-        // Check if the product exists first
-        if(!doesProductExist(productType, productId)) {
-            System.err.println("Product ID " + productId + " not found in table " + productType);
+    /**
+     * UPDATED METHOD: Auto-detects the product type (kept for backward compatibility)
+     * This method should only be used when you don't know the product type
+     */
+    public static boolean addProductToMeal(int mealId, int productId, int stock) {
+        // Find which table this product belongs to
+        String productType = findProductType(productId);
+        if (productType == null) {
+            System.err.println("Product ID " + productId + " not found in any table");
             return false;
         }
 
-        String productIdColumn = productType + "_id";
-        String countColumn = "meal_" + productType + "_count";
+        // Call the new method with the detected product type
+        return addProductToMeal(mealId, productId, stock, productType);
+    }
 
-        try (Connection conn = new DatabaseManager().getConnection()) {
-            // First check if the combination already exists
-            String checkQuery = String.format("SELECT %s FROM %s WHERE meal_id = ? AND %s = ?",
-                countColumn, tableName, productIdColumn);
-
-            try (PreparedStatement checkStmt = conn.prepareStatement(checkQuery)) {
-                checkStmt.setInt(1, mealId);
-                checkStmt.setInt(2, productId);
-
-                try (ResultSet rs = checkStmt.executeQuery()) {
-                    if (rs.next()) {
-                        // Record exists, update the count
-                        int currentCount = rs.getInt(1);
-                        String updateQuery = String.format("UPDATE %s SET %s = ? WHERE meal_id = ? AND %s = ?",
-                            tableName, countColumn, productIdColumn);
-
-                        try (PreparedStatement updateStmt = conn.prepareStatement(updateQuery)) {
-                            updateStmt.setInt(1, currentCount + stock);
-                            updateStmt.setInt(2, mealId);
-                            updateStmt.setInt(3, productId);
-
-                            return updateStmt.executeUpdate() > 0;
-                        }
-                    } else {
-                        // Record doesn't exist, insert new one
-                        String insertQuery = String.format("INSERT INTO %s (meal_id, %s, %s) VALUES (?, ?, ?)",
-                            tableName, productIdColumn, countColumn);
-
-                        try (PreparedStatement insertStmt = conn.prepareStatement(insertQuery)) {
-                            insertStmt.setInt(1, mealId);
-                            insertStmt.setInt(2, productId);
-                            insertStmt.setInt(3, stock);
-
-                            return insertStmt.executeUpdate() > 0;
-                        }
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
+    /**
+     * Legacy method - kept for backward compatibility but now just calls the simplified version
+     */
+    public static boolean addProductMeal(String tableName, String productType, int mealId, int productId, int stock) {
+        // Just use the new simplified method that auto-detects product type
+        return addProductToMeal(mealId, productId, stock);
     }
 }
