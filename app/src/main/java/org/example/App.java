@@ -11,23 +11,28 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 
 public class App extends Application {
-	@Override
 
+
+	@Override
 	public void start(Stage stage) throws IOException {
-		try {
-			Babel.initialize(new DatabaseManager().getConnection());  // ✅ Moved here
-		} catch (SQLException e) {
-			System.err.println("Failed to initialize Babel");
-			System.exit(1);
-		}
+		// Temporarily disable Babel initialization for testing
+
+    try {
+        Babel.initialize(new DatabaseManager().getConnection());
+    } catch (SQLException e) {
+        System.err.println("Failed to initialize Babel");
+        System.exit(1);
+    }
+
 
 		SceneManager.getInstance().setMainStage(stage);
-		stage.setTitle($("Kiosk"));
+		stage.setTitle("Kiosk");
 		stage.setWidth(1920);
 		stage.setHeight(1080);
 		stage.show();
 		SceneManager.getInstance().loadWelcomePage();
 	}
+
 
 
 	public static void main(String[] args) {
