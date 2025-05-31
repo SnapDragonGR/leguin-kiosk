@@ -5,40 +5,80 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import org.example.*;
 
-public class EditProductController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class EditProductController implements Initializable {
 	@FXML private Label selectedFileLabel;
-	@FXML private TextArea descField, descSwedishField;
+	@FXML private TextField descField, descSwedishField;
 	@FXML private TextField dietField, idField, nameField, nameSwedishField,
-		priceField, stockField;
+			priceField, stockField, sizeField;
+	@FXML private ChoiceBox<String> categoryField;
 
 	private int productId;
 	private String tableName;
 	private File currentImageFile;
 	private final DatabaseManager dao = new DatabaseManager();
-	private ProductSearchController parentController;
+	private AdminMenuController parentController;
+
+	// Product categories - same as AddProductController
+	private final ObservableList<String> categories = FXCollections.observableArrayList(
+			"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
+			"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
+			"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
+	);
+
+	// Diet options - same as AddProductController
+	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free", "Halal", "Kosher", "Sugar Free"};
+
+	// Size options - same as AddProductController
+	private final String[] sizeOptions = {"S", "M", "Std", "L", "XL"};
+
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+		// Set up the category choice box
+		categoryField.setItems(categories);
+
+		// Set up tooltips for fields
+		dietField.setPromptText("e.g., Vegetarian, Vegan, Gluten-Free");
+		sizeField.setPromptText("e.g., Small, Medium, Standard, Large, Extra Large");
+	}
 
 	/**
 	 * Initialize the controller with product data
 	 */
 	public void initData(String tableName, int id, String name, String nameSwedish,
-		String description, String descriptionSwedish,
-		int price, int stock, String dietRestriction)
+						 String description, String descriptionSwedish,
+						 int price, int stock, String dietRestriction)
 	{
 		this.tableName = tableName;
 		this.productId = id;
+
+		// Set category
+		categoryField.setValue(tableName);
+
+		// Populate fields
 		idField.setText(String.valueOf(id));
 		nameField.setText(name);
 		nameSwedishField.setText(nameSwedish);
@@ -47,10 +87,26 @@ public class EditProductController {
 		priceField.setText(String.valueOf(price));
 		stockField.setText(String.valueOf(stock));
 		dietField.setText(dietRestriction);
-        selectedFileLabel.setText("No file selected");
+
+		selectedFileLabel.setText("No file selected");
 	}
 
-	public void setParentController(ProductSearchController parentController) {
+	/**
+	 * Enhanced initData method that includes size
+	 */
+	public void initData(String tableName, int id, String name, String nameSwedish,
+						 String description, String descriptionSwedish,
+						 int price, int stock, String dietRestriction, String size)
+	{
+		// Call the original initData method
+		initData(tableName, id, name, nameSwedish, description, descriptionSwedish,
+				price, stock, dietRestriction);
+
+		// Set the size field
+		sizeField.setText(size != null ? size : "");
+	}
+
+	public void setParentController(AdminMenuController parentController) {
 		this.parentController = parentController;
 	}
 
@@ -59,19 +115,29 @@ public class EditProductController {
 		try {
 			// 1. Validate all inputs first
 			if (nameField.getText().trim().isEmpty()
-				|| nameSwedishField.getText().trim().isEmpty()
-				|| descField.getText().trim().isEmpty()
-				|| descSwedishField.getText().trim().isEmpty()
-				|| priceField.getText().trim().isEmpty()
-				|| stockField.getText().trim().isEmpty())
+					|| nameSwedishField.getText().trim().isEmpty()
+					|| descField.getText().trim().isEmpty()
+					|| descSwedishField.getText().trim().isEmpty()
+					|| priceField.getText().trim().isEmpty()
+					|| stockField.getText().trim().isEmpty())
 			{
-				showAlert("Error", "Required fields cannot be empty", AlertType.INFORMATION);
+				showAlert("Error", "Required fields cannot be empty", AlertType.WARNING);
 				return;
 			}
 
 			// 2. Parse numbers (will throw NumberFormatException if invalid)
 			int price = Integer.parseInt(priceField.getText().trim());
 			int stock = Integer.parseInt(stockField.getText().trim());
+
+			if (price <= 0) {
+				showAlert("Input Error", "Price must be greater than zero.", AlertType.ERROR);
+				return;
+			}
+
+			if (stock < 0) {
+				showAlert("Input Error", "Stock cannot be negative.", AlertType.ERROR);
+				return;
+			}
 
 			// 3. Prepare update data
 			Map<String, Object> updatedData = new HashMap<>();
@@ -83,35 +149,36 @@ public class EditProductController {
 			updatedData.put(tableName + "_stock", stock);
 			updatedData.put(tableName + "_diet_restriction", dietField.getText().trim());
 
+
 			// 4. Execute update
 			dao.updateProductData(tableName, tableName + "_id", productId, updatedData);
 
 			String name = nameField.getText().trim();
 
+			// 5. Handle image update if a new image was selected
 			if (currentImageFile != null) {
 				dao.saveItemPicToDB(name, tableName, currentImageFile.getAbsolutePath());
 				dao.loadItemPics(tableName, name);
 			}
 
-			// 5. If we get here, assume success
-			showAlert("Success", "Product updated successfully",
-				AlertType.INFORMATION);
+			// 6. If we get here, assume success
+			showAlert("Success", "Product updated successfully", AlertType.INFORMATION);
 
-			// 6. Refresh parent table if available
+			// 7. Refresh parent table if available
 			if (parentController != null)
-				parentController.refreshTable();
+				parentController.refreshProductTable();
 
-			// 7. Close the window after successful update
+			// 8. Close the window after successful update
 			Stage stage = (Stage)idField.getScene().getWindow();
 			stage.close();
 
 		} catch (NumberFormatException e) {
 			showAlert("Input Error",
-				"Price must be a valid number and Stock must be a whole number",
-				AlertType.ERROR);
+					"Price and Stock must be valid numbers",
+					AlertType.ERROR);
 		} catch (SQLException e) {
 			showAlert("Database Error", "Failed to update: " + e.getMessage(),
-				AlertType.ERROR);
+					AlertType.ERROR);
 			e.printStackTrace();
 		}
 	}
@@ -122,12 +189,54 @@ public class EditProductController {
 		stage.close();
 	}
 
-	private void showAlert(String title, String message, AlertType type) {
-		Alert alert = new Alert(type);
-		alert.setTitle(title);
-		alert.setHeaderText(null);
-		alert.setContentText(message);
-		alert.showAndWait();
+	@FXML
+	private void handleDietOptions(ActionEvent event) {
+		Stage dietOptionsStage = new Stage();
+		dietOptionsStage.setTitle("Diet Restriction Options");
+
+		VBox vbox = new VBox(10);
+		vbox.setPadding(new Insets(20));
+
+		for (String option : dietOptions) {
+			Button btn = new Button(option);
+			btn.setPrefWidth(200);
+			btn.setOnAction(e -> {
+				dietField.setText(option);
+				dietOptionsStage.close();
+			});
+			vbox.getChildren().add(btn);
+		}
+
+		Scene scene = new Scene(vbox);
+		dietOptionsStage.setScene(scene);
+		dietOptionsStage.initModality(Modality.WINDOW_MODAL);
+		dietOptionsStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+		dietOptionsStage.showAndWait();
+	}
+
+	@FXML
+	private void handleSizeOptions(ActionEvent event) {
+		Stage sizeOptionsStage = new Stage();
+		sizeOptionsStage.setTitle("Size Options");
+
+		VBox vbox = new VBox(10);
+		vbox.setPadding(new Insets(20));
+
+		for (String option : sizeOptions) {
+			Button btn = new Button(option);
+			btn.setPrefWidth(200);
+			btn.setOnAction(e -> {
+				sizeField.setText(option);
+				sizeOptionsStage.close();
+			});
+			vbox.getChildren().add(btn);
+		}
+
+		Scene scene = new Scene(vbox);
+		sizeOptionsStage.setScene(scene);
+		sizeOptionsStage.initModality(Modality.WINDOW_MODAL);
+		sizeOptionsStage.initOwner(((Node)event.getSource()).getScene().getWindow());
+		sizeOptionsStage.showAndWait();
 	}
 
 	@FXML
@@ -136,7 +245,7 @@ public class EditProductController {
 
 		fileChooser.setTitle("Select image");
 		fileChooser.getExtensionFilters().addAll(
-			new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+				new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
 		);
 
 		Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
@@ -146,14 +255,21 @@ public class EditProductController {
 			// Check max size 50 MB
 			if (selectedFile.length() > 50_000_000) {
 				showAlert("Error", "File too large. Maximum size is 50MB.",
-					Alert.AlertType.ERROR);
-				throw new IllegalArgumentException("Error file too large");
+						Alert.AlertType.ERROR);
+				return;
 			}
 
 			currentImageFile = selectedFile;
-
 			selectedFileLabel.setText("Selected: " + selectedFile.getName());
 			System.out.println("Selected file: " + selectedFile.getAbsolutePath());
 		}
+	}
+
+	private void showAlert(String title, String message, AlertType type) {
+		Alert alert = new Alert(type);
+		alert.setTitle(title);
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
 	}
 }
