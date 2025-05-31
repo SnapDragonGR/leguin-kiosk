@@ -1,4 +1,4 @@
-package org.example.ui;
+/*package org.example.ui;
 
 import java.io.IOException;
 import java.net.URL;
@@ -64,4 +64,4 @@ public class MainAdminController implements Initializable {
 			e.printStackTrace();
 		}
 	}
-}
+}*/
