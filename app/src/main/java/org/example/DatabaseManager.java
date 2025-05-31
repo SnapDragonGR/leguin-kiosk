@@ -25,10 +25,10 @@ import java.util.Set;
 
 public class DatabaseManager {
 	private final String
-		url = String.format("jdbc:mysql://127.0.0.1:3306/%s",
-			getenvOr("LEGUIN_DB", "mydb")),
+		url = String.format("jdbc:mysql://localhost:3306/admin_table",
+			getenvOr("LEGUIN_DB", "admin_table")),
 		user = getenvOr("LEGUIN_USER", "root"),
-		password = getenvOr("LEGUIN_PASSWD", "");
+		password = getenvOr("LEGUIN_PASSWD", "010580sis");
 
 	private String getenvOr(String envvar, String dflt) {
 		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);
@@ -830,4 +830,42 @@ public class DatabaseManager {
             m.put(tableName + "_id", product.getProductId());
         }
 	}
+
+
+    public void updateBurgerBreadId(String productName, String category, int breadId) {
+        // SQL to update the bread_id for the specific burger product
+        String sql = "UPDATE products SET bread_id = ? WHERE name = ? AND category = ?";
+        // Your database update logic here
+    }
+
+
+    public void addBurgerProduct(Product product, int breadId) throws SQLException {
+        String sql = "INSERT INTO burger (burger_name, burger_name_swedish, burger_description, " +
+                "burger_description_swedish, burger_price, burger_stock, burger_diet_restriction, " +
+                "kids_size_burger, bread_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            System.out.println("Executing SQL: " + sql);
+
+            statement.setString(1, product.getProductName());
+            statement.setString(2, product.getProductSwedishName());
+            statement.setString(3, product.getProductDescription());
+            statement.setString(4, product.getProductSwedishDescription());
+            statement.setInt(5, product.getProductPrice());
+            statement.setInt(6, product.getProductStock());
+            statement.setString(7, product.getProductDietRestriction());
+            statement.setString(8, product.getProductSize());
+            statement.setInt(9, breadId); // Include bread_id in the INSERT
+
+            int rowsAffected = statement.executeUpdate();
+            if (rowsAffected > 0) {
+                System.out.println("Burger product inserted successfully with bread_id: " + breadId);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error inserting burger product: " + e.getMessage());
+            throw e;
+        }
+    }
 }
