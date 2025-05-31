@@ -366,21 +366,4 @@ public class MealAddProductController implements Initializable {
             return false;
         }
     }
-
-    // Update your existing findProductType method to use the new doesProductExist method
-    private String findProductType(int productId) {
-        String[] productTypes = {"burger", "drink", "fries", "sauce", "nugget", "dessert"};
-
-        System.out.println("Looking for product ID: " + productId + " in all tables");
-
-        for (String productType : productTypes) {
-            System.out.println("Checking table: " + productType);
-            if (doesProductExist(productType, productId)) {
-                System.out.println("Found product ID " + productId + " in table: " + productType);
-                return productType;
-            }
-        }
-        System.out.println("Product ID " + productId + " not found in any table");
-        return null;
-    }
 }

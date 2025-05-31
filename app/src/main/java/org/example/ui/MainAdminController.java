@@ -27,7 +27,7 @@ public class MainAdminController implements Initializable {
 
 	private void loadProductsTab() {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductSearch.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/öProductSearch.fxml"));
 			Node productSearchPane = loader.load(); // Changed from AnchorPane to Node
 
 			// Make the loaded content fill the tab

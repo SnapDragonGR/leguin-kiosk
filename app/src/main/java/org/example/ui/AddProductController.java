@@ -2,6 +2,7 @@ package org.example.ui;
 
 import java.io.File;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 import javafx.collections.FXCollections;
@@ -27,7 +28,7 @@ import org.example.*;
 
 public class AddProductController implements Initializable {
 	@FXML private TextField nameField, swNameField, priceField, dietField,
-		stockField, descField, sizeField, swDescField;
+			stockField, descField, sizeField, swDescField, breadIdField;
 	@FXML private Label selectedFileLabel;
 	@FXML private ChoiceBox<String> categoryField;
 
@@ -36,9 +37,9 @@ public class AddProductController implements Initializable {
 
 	// Product categories
 	private final ObservableList<String> categories = FXCollections.observableArrayList(
-		"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
-		"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
-		"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
+			"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
+			"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
+			"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
 	);
 
 	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free", "Halal", "Kosher", "Sugar Free"};
@@ -54,6 +55,18 @@ public class AddProductController implements Initializable {
 		// Set up tooltips for fields
 		dietField.setPromptText("e.g., Vegetarian, Vegan, Gluten-Free");
 		sizeField.setPromptText("e.g., Small, Medium, Standard, Large, Extra Large");
+
+		// Add listener to category field to handle automatic bread_id selection
+		categoryField.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+			if ("burger".equals(newValue)) {
+				breadIdField.setText("1");
+			} else {
+				breadIdField.clear(); // Clear bread_id for non-burger categories
+			}
+		});
+
+		// Set initial bread_id to 1 since default category is "burger"
+		breadIdField.setText("1");
 	}
 
 	@FXML
@@ -71,8 +84,7 @@ public class AddProductController implements Initializable {
 			String category = categoryField.getValue();
 
 			// Parse numeric values
-			int price, stock;
-
+			int price, stock, breadId = 0;
 			try {
 				price = Integer.parseInt(priceField.getText().trim());
 				if (price <= 0) {
@@ -95,20 +107,43 @@ public class AddProductController implements Initializable {
 				return;
 			}
 
+			// Parse bread_id if provided (especially for burgers)
+			if ("burger".equals(category)) {
+				try {
+					if (!breadIdField.getText().trim().isEmpty()) {
+						breadId = Integer.parseInt(breadIdField.getText().trim());
+						if (breadId <= 0) {
+							showAlert("Input Error", "Bread ID must be greater than zero for burgers.", Alert.AlertType.ERROR);
+							return;
+						}
+					} else {
+						showAlert("Input Error", "Bread ID is required for burgers.", Alert.AlertType.ERROR);
+						return;
+					}
+				} catch (NumberFormatException e) {
+					showAlert("Input Error", "Please enter a valid number for bread ID.", Alert.AlertType.ERROR);
+					return;
+				}
+			}
+
 			String diet = dietField.getText().trim();
 			String desc = descField.getText().trim();
 			String size = sizeField.getText().trim();
 			String swDesc = swDescField.getText().trim();
 
-			// Add the product to the database
-			dao.addProduct(category, new Product(0, name, swName, price, diet,
-				stock, desc, size, swDesc));
+			// Create product with bread_id for burgers
+			if ("burger".equals(category)) {
+				// Use a burger-specific method or pass breadId as parameter
+				dao.addBurgerProduct(new Product(0, name, swName, price, diet, stock, desc, size, swDesc), breadId);
+			} else {
+				// Use the regular method for other products
+				dao.addProduct(category, new Product(0, name, swName, price, diet, stock, desc, size, swDesc));
+			}
 
 			if (currentImageFile != null) {
 				dao.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
 				dao.loadItemPics(category, name);
 			}
-
 
 			showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
 			clearFields(); // Clear the fields after successful addition
@@ -121,14 +156,15 @@ public class AddProductController implements Initializable {
 
 	private boolean isAnyFieldEmpty() {
 		return nameField.getText().trim().isEmpty()
-			   || swNameField.getText().trim().isEmpty()
-			   || priceField.getText().trim().isEmpty()
-			   || dietField.getText().trim().isEmpty()
-			   || stockField.getText().trim().isEmpty()
-			   || sizeField.getText().trim().isEmpty()
-			   || descField.getText().trim().isEmpty()
-			   || swDescField.getText().trim().isEmpty()
-			   || categoryField.getValue() == null;
+				|| swNameField.getText().trim().isEmpty()
+				|| priceField.getText().trim().isEmpty()
+				|| dietField.getText().trim().isEmpty()
+				|| stockField.getText().trim().isEmpty()
+				|| sizeField.getText().trim().isEmpty()
+				|| descField.getText().trim().isEmpty()
+				|| swDescField.getText().trim().isEmpty()
+				|| categoryField.getValue() == null;
+		// Note: breadIdField is not required for all categories, so not included in validation
 	}
 
 	private void showAlert(String title, String message, Alert.AlertType alertType) {
@@ -153,7 +189,9 @@ public class AddProductController implements Initializable {
 		sizeField.clear();
 		descField.clear();
 		swDescField.clear();
+		breadIdField.clear();
 		categoryField.setValue("burger"); // Reset to default category
+		// bread_id will be automatically set to 1 by the listener
 	}
 
 	@FXML
@@ -212,7 +250,7 @@ public class AddProductController implements Initializable {
 
 		fileChooser.setTitle("Select image");
 		fileChooser.getExtensionFilters().addAll(
-			new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+				new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
 		);
 
 		Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
@@ -221,7 +259,7 @@ public class AddProductController implements Initializable {
 		if (selectedFile != null) {
 			if (selectedFile.length() > 50_000_000) {
 				showAlert("Error", "File too large. Maximum size is 50 MB.",
-					Alert.AlertType.ERROR);
+						Alert.AlertType.ERROR);
 				throw new IllegalArgumentException("Error file too large");
 			}
 
@@ -232,91 +270,4 @@ public class AddProductController implements Initializable {
 		}
 	}
 
-	private void handlePreviewProduct(ActionEvent event) {
-		try {
-			// Check if all fields are filled
-			if (isAnyFieldEmpty()) {
-				showAlert("Input Error", "All fields are required for preview.", Alert.AlertType.ERROR);
-				return;
-			}
-
-			// Retrieve field values
-			String name = nameField.getText().trim();
-			String swName = swNameField.getText().trim();
-			String category = categoryField.getValue();
-			int price, stock;
-
-			try {
-				price = Integer.parseInt(priceField.getText().trim());
-			} catch (NumberFormatException e) {
-				showAlert("Input Error", "Please enter a valid number for price.", Alert.AlertType.ERROR);
-				return;
-			}
-
-			try {
-				stock = Integer.parseInt(stockField.getText().trim());
-			} catch (NumberFormatException e) {
-				showAlert("Input Error", "Please enter a valid number for stock.", Alert.AlertType.ERROR);
-				return;
-			}
-
-			String diet = dietField.getText().trim();
-			String desc = descField.getText().trim();
-			String size = sizeField.getText().trim();
-			String swDesc = swDescField.getText().trim();
-
-			// Create a preview dialog
-			Stage previewStage = new Stage();
-			previewStage.setTitle("Product Preview");
-			previewStage.initModality(Modality.WINDOW_MODAL);
-			previewStage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
-			VBox previewBox = new VBox(10);
-			previewBox.setPadding(new Insets(20));
-
-			// Add product details to the preview
-			previewBox.getChildren().addAll(
-				new Label("Category: " + category),
-				new Label("Name: " + name),
-				new Label("Swedish Name: " + swName),
-				new Label(String.format("Price: %,d kr", price)),
-				new Label("Diet Restriction: " + diet),
-				new Label(String.format("Stock: %,d", stock)),
-				new Label("Size: " + size),
-				new Label("Description: " + desc),
-				new Label("Swedish Description: " + swDesc)
-			);
-
-			// Add confirmation buttons
-			Button confirmButton = new Button("Confirm & Add");
-			confirmButton.setOnAction(e -> {
-				try {
-					// Add the product to the database
-					dao.addProduct(category, new Product(0, name, swName, price, diet, stock, desc, size, swDesc));
-					showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
-					clearFields();
-					previewStage.close();
-				} catch (Exception ex) {
-					showAlert("Error", "Failed to add product: " + ex.getMessage(), Alert.AlertType.ERROR);
-					ex.printStackTrace();
-				}
-			});
-
-			Button cancelButton = new Button("Cancel");
-			cancelButton.setOnAction(e -> previewStage.close());
-
-			// Layout for buttons
-			HBox buttonBox = new javafx.scene.layout.HBox(10);
-			buttonBox.getChildren().addAll(confirmButton, cancelButton);
-			buttonBox.setPadding(new Insets(10, 0, 0, 0));
-			previewBox.getChildren().add(buttonBox);
-
-			Scene previewScene = new Scene(previewBox, 400, 450);
-			previewStage.setScene(previewScene);
-			previewStage.showAndWait();
-		} catch (Exception e) {
-			showAlert("Error", "Failed to preview product: " + e.getMessage(), Alert.AlertType.ERROR);
-			e.printStackTrace();
-		}
-	}
 }
