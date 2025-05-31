@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -18,84 +17,53 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="1000.0" maxWidth="1800.0" minHeight="800.0" minWidth="1200.0" prefHeight="1000.0" prefWidth="1800.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.AdminMenuController">
+<AnchorPane maxHeight="1800.0" maxWidth="1950.0" minHeight="1000.0" minWidth="1200.0" prefHeight="1000.0" prefWidth="1800.0" style="-fx-background-color: #FAFAFA;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.AdminMenuController">
 	<children>
 		<!-- Header Section with Logo -->
 		<VBox AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 			<children>
-				<HBox alignment="CENTER" prefHeight="100.0" style="-fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0; -fx-padding: 25;">
+				<HBox alignment="CENTER" prefHeight="87.0" prefWidth="1800.0" style="-fx-background-color: #FF5722; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0; -fx-padding: 25;">
 					<children>
-						<!-- Company Logo -->
-						<ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+						<Region prefHeight="60.0" prefWidth="362.0" />
+						<Region prefHeight="200.0" prefWidth="200.0" />
+						<ImageView fitHeight="91.0" fitWidth="76.0" pickOnBounds="true" preserveRatio="true">
 							<image>
 								<Image url="@../images/leguin-logo.png" />
 							</image>
 						</ImageView>
-
 						<Region prefWidth="20.0" />
-
-						<!-- Company Name -->
-						<Label prefHeight="35.0" prefWidth="250.0" text="LeGuin Admin Panel" textFill="#333333">
+						<Label prefHeight="65.0" prefWidth="284.0" text="LeGuin Admin Panel" textFill="WHITE">
 							<font>
 								<Font name="System Bold" size="24.0" />
 							</font>
 						</Label>
+						<Region prefHeight="200.0" prefWidth="200.0" />
+						<Region prefHeight="60.0" prefWidth="283.0" />
+						<Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" prefHeight="54.0" prefWidth="152.0" style="-fx-background-color: #E53935; -fx-text-fill: white;" text="Logout">
+							<font>
+								<Font size="19.0" />
+							</font>
+						</Button>
 					</children>
 				</HBox>
 			</children>
 		</VBox>
 
 		<!-- Main Content Area -->
-		<TabPane fx:id="mainTabPane" layoutY="100.0" style="-fx-background-color: transparent;" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="100.0">
+		<TabPane fx:id="mainTabPane" layoutY="100.0" style="-fx-background-color: #FFE0B2; -fx-tab-min-width: 150px; -fx-tab-max-height: 40px; -fx-font-size: 16px;" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="100.0">
 			<tabs>
-				<Tab fx:id="productsTab" style="-fx-background-color: white;" text="Products">
+				<!-- Products Tab -->
+				<Tab fx:id="productsTab" text="Products">
 					<content>
-						<AnchorPane fx:id="productsContent" style="-fx-background-color: white;">
+						<AnchorPane fx:id="productsContent" prefHeight="892.0" prefWidth="1812.0" style="-fx-background-color: #FFE0B2;">
 							<children>
-								<VBox alignment="CENTER" spacing="40.0" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="40.0">
-									<children>
-
-										<!-- Button Section -->
-										<HBox alignment="CENTER" spacing="50.0">
-											<children>
-												<Button fx:id="addButton" mnemonicParsing="false" onAction="#handleAddButton" prefHeight="70.0" prefWidth="200.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 18;" text="Add Product" />
-
-												<Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="70.0" prefWidth="200.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 18;" text="Edit Product" />
-
-												<Button fx:id="viewButton" mnemonicParsing="false" onAction="#handleViewButton" prefHeight="70.0" prefWidth="200.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 18;" text="View Products" />
-											</children>
-										</HBox>
-									</children>
-									<padding>
-										<Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-									</padding>
-								</VBox>
-								<!-- Products Header -->
-								<Label fx:id="headerLabel" layoutX="700.0" prefHeight="50.0" prefWidth="400.0" text="Product Management" textAlignment="CENTER" textFill="#333333">
-									<font>
-										<Font name="System Bold" size="32.0" />
-									</font>
-								</Label>
-
-								<Separator layoutX="1.0" layoutY="45.0" prefHeight="8.0" prefWidth="1750.0" />
-							</children>
-						</AnchorPane>
-					</content>
-				</Tab>
-
-				<Tab fx:id="mealsTab" style="-fx-background-color: white;" text="Meals">
-					<content>
-						<AnchorPane fx:id="mealsContent" prefHeight="900.0" prefWidth="1750.0" style="-fx-background-color: white;">
-							<children>
-
 								<Separator layoutX="2.0" layoutY="50.0" prefHeight="12.0" prefWidth="1750.0" />
-								<!-- Meals Header -->
-								<Label layoutX="750.0" layoutY="15.0" text="Meal Management" textAlignment="CENTER" textFill="#333333">
+								<Label layoutX="720.0" layoutY="10.0" text="Product Management" textAlignment="CENTER" textFill="#333333">
 									<font>
 										<Font name="System Bold" size="32.0" />
 									</font>
 								</Label>
-								<HBox alignment="CENTER" layoutX="75.0" layoutY="100.0" prefHeight="60.0" prefWidth="1600.0" spacing="20.0">
+								<HBox alignment="CENTER" layoutX="75.0" layoutY="95.0" prefHeight="60.0" prefWidth="1600.0" spacing="20.0">
 									<children>
 										<Label text="Category Type:">
 											<font>
@@ -103,27 +71,75 @@
 											</font>
 										</Label>
 										<ComboBox fx:id="productTypeComboBox" prefHeight="45.0" prefWidth="220.0" />
-										<TextField fx:id="searchField" prefHeight="45.0" prefWidth="500.0" promptText="Enter meal name to search" />
-										<Button mnemonicParsing="false" onAction="#handleSearch" prefHeight="45.0" prefWidth="100.0" text="Search" />
-										<Button fx:id="createMealButton" mnemonicParsing="false" onAction="#handleCreateMeal" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Create" />
+										<TextField fx:id="productSearchField" prefHeight="45.0" prefWidth="500.0" promptText="Enter product name to search" />
+										<Button mnemonicParsing="false" onAction="#handleProductSearch" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white;" text="Search" />
+										<Button fx:id="createProductButton" mnemonicParsing="false" onAction="#handleCreateProduct" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #009688; -fx-text-fill: white;" text="Add Product" />
 									</children>
 								</HBox>
-								<TableView fx:id="productTable" layoutX="50.0" layoutY="200.0" prefHeight="600.0" prefWidth="1650.0">
+								<TableView fx:id="productTable" layoutX="97.0" layoutY="191.0" prefHeight="660.0" prefWidth="1650.0">
 									<columns>
-										<TableColumn fx:id="idColumn" prefWidth="100.0" text="ID" />
-										<TableColumn fx:id="nameColumn" prefWidth="230.0" text="Name" />
-										<TableColumn fx:id="nameSwedishColumn" prefWidth="230.0" text="Name (Swedish)" />
-										<TableColumn fx:id="descriptionColumn" prefWidth="280.0" text="Description" />
-										<TableColumn fx:id="descriptionSwedishColumn" prefWidth="320.0" text="Description (Swedish)" />
-										<TableColumn fx:id="priceColumn" prefWidth="120.0" text="Price" />
-										<TableColumn fx:id="stockColumn" prefWidth="100.0" text="Stock" />
-										<TableColumn fx:id="dietColumn" prefWidth="200.0" text="Diet Restriction" />
+										<TableColumn fx:id="productIdColumn" prefWidth="100.0" text="ID" />
+										<TableColumn fx:id="productNameColumn" prefWidth="200.0" text="Name" />
+										<TableColumn fx:id="productNameSwedishColumn" prefWidth="200.0" text="Name (Swedish)" />
+										<TableColumn fx:id="productDescriptionColumn" prefWidth="250.0" text="Description" />
+										<TableColumn fx:id="productDescriptionSwedishColumn" prefWidth="300.0" text="Description (Swedish)" />
+										<TableColumn fx:id="productPriceColumn" prefWidth="120.0" text="Price" />
+										<TableColumn fx:id="productStockColumn" prefWidth="100.0" text="Stock" />
+										<TableColumn fx:id="productDietColumn" prefWidth="200.0" text="Diet Restriction" />
+										<TableColumn fx:id="productImageColumn" prefWidth="180.0" text="Image" />
 									</columns>
 								</TableView>
-								<HBox alignment="CENTER_RIGHT" layoutX="50.0" layoutY="820.0" prefHeight="60.0" prefWidth="1650.0" spacing="25.0">
+								<HBox alignment="CENTER_RIGHT" layoutX="44.0" layoutY="855.0" prefHeight="60.0" prefWidth="1650.0" spacing="25.0">
 									<children>
-										<Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDelete" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 16;" text="Delete" />
-										<Button fx:id="editButton1" layoutX="730.0" layoutY="17.0" mnemonicParsing="false" onAction="#handleEdit" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16;" text="Edit" />
+										<Button fx:id="productDeleteButton" mnemonicParsing="false" onAction="#handleDelete" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #E53935; -fx-text-fill: white; -fx-font-size: 16;" text="Delete" />
+										<Button fx:id="productEditButton" mnemonicParsing="false" onAction="#handleProductEdit" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white; -fx-font-size: 16;" text="Edit Product" />
+									</children>
+								</HBox>
+							</children>
+						</AnchorPane>
+					</content>
+				</Tab>
+
+				<!-- Meals Tab -->
+				<Tab fx:id="mealsTab" text="Meals">
+					<content>
+						<AnchorPane fx:id="mealsContent" prefHeight="900.0" prefWidth="1750.0" style="-fx-background-color: #FFE0B2;">
+							<children>
+								<Separator layoutX="2.0" layoutY="50.0" prefHeight="12.0" prefWidth="1750.0" />
+								<Label layoutX="750.0" layoutY="9.0" text="Meal Management" textAlignment="CENTER" textFill="#333333">
+									<font>
+										<Font name="System Bold" size="32.0" />
+									</font>
+								</Label>
+								<HBox alignment="CENTER" layoutX="75.0" layoutY="95.0" prefHeight="60.0" prefWidth="1600.0" spacing="20.0">
+									<children>
+										<Label text="Category Type:">
+											<font>
+												<Font size="18.0" />
+											</font>
+										</Label>
+										<ComboBox fx:id="mealTypeComboBox" prefHeight="45.0" prefWidth="220.0" />
+										<TextField fx:id="mealSearchField" prefHeight="45.0" prefWidth="500.0" promptText="Enter meal name to search" />
+										<Button mnemonicParsing="false" onAction="#handleMealSearch" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white;" text="Search" />
+										<Button fx:id="createMealButton" mnemonicParsing="false" onAction="#handleCreateMeal" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #009688; -fx-text-fill: white;" text="Create" />
+									</children>
+								</HBox>
+								<TableView fx:id="mealTable" layoutX="100.0" layoutY="190.0" prefHeight="662.0" prefWidth="1650.0">
+									<columns>
+										<TableColumn fx:id="mealIdColumn" prefWidth="100.0" text="ID" />
+										<TableColumn fx:id="mealNameColumn" prefWidth="230.0" text="Name" />
+										<TableColumn fx:id="mealNameSwedishColumn" prefWidth="230.0" text="Name (Swedish)" />
+										<TableColumn fx:id="mealDescriptionColumn" prefWidth="280.0" text="Description" />
+										<TableColumn fx:id="mealDescriptionSwedishColumn" prefWidth="320.0" text="Description (Swedish)" />
+										<TableColumn fx:id="mealPriceColumn" prefWidth="120.0" text="Price" />
+										<TableColumn fx:id="mealStockColumn" prefWidth="100.0" text="Stock" />
+										<TableColumn fx:id="mealDietColumn" prefWidth="200.0" text="Diet Restriction" />
+									</columns>
+								</TableView>
+								<HBox alignment="CENTER_RIGHT" layoutX="50.0" layoutY="856.0" prefHeight="60.0" prefWidth="1650.0" spacing="25.0">
+									<children>
+										<Button fx:id="mealDeleteButton" mnemonicParsing="false" onAction="#handleMealDelete" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #E53935; -fx-text-fill: white; -fx-font-size: 16;" text="Delete" />
+										<Button fx:id="mealEditButton" mnemonicParsing="false" onAction="#handleMealEdit" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white; -fx-font-size: 16;" text="Edit" />
 									</children>
 								</HBox>
 							</children>
