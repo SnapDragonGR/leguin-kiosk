@@ -36,8 +36,7 @@ public class AddProductController implements Initializable {
 	// Product categories
 	private final ObservableList<String> categories = FXCollections.observableArrayList(
 			"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
-			"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
-			"meal_nugget", "meal_sauce", "meat", "nugget", "sauce", "vegetable"
+			"drink", "fries", "meat", "nugget", "sauce", "vegetable"
 	);
 
 	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free", "Halal", "Kosher", "Sugar Free"};
