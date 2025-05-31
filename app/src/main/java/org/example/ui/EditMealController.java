@@ -1,5 +1,6 @@
 package org.example.ui;
 
+import java.io.*;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,9 +11,12 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.*;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import org.example.*;
@@ -28,6 +32,10 @@ public class EditMealController {
 	@FXML private TextField nameSwedishField;
 	@FXML private TextField priceField;
 	@FXML private TextField stockField;
+
+	// Image controls
+	@FXML private ImageView imageView;
+	@FXML private Button chooseImageBtn;
 
 	// Product Tables - Products in meal
 	@FXML private TableView<MealProduct> burgerTable;
@@ -57,6 +65,10 @@ public class EditMealController {
 	private RefreshableController parentController;
 	private AdminMenuController.MealData mealData;
 
+	// Image management - to hold the raw bytes of the selected image
+	private byte[] imageBytes;
+	private boolean imageChanged = false;
+
 	// Observable lists for each product type
 	private ObservableList<MealProduct> burgerProducts = FXCollections.observableArrayList();
 	private ObservableList<MealProduct> drinkProducts = FXCollections.observableArrayList();
@@ -78,11 +90,98 @@ public class EditMealController {
 		setupButtonStates();
 	}
 
+	// Image event handler - similar to your AddMealController
+	@FXML
+	public void handleChooseImage(ActionEvent event) {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Select Meal Image");
+		fileChooser.getExtensionFilters().addAll(
+				new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+		);
+		File selectedFile = fileChooser.showOpenDialog(imageView.getScene().getWindow());
+
+		if (selectedFile != null) {
+			try (FileInputStream fis = new FileInputStream(selectedFile);
+				 ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+
+				byte[] buf = new byte[1024];
+				int bytesRead;
+				while ((bytesRead = fis.read(buf)) != -1) {
+					bos.write(buf, 0, bytesRead);
+				}
+
+				imageBytes = bos.toByteArray();
+				imageView.setImage(new Image(new FileInputStream(selectedFile)));
+				imageChanged = true;
+
+			} catch (IOException e) {
+				showError("Image Error", "Could not load image: " + e.getMessage());
+			}
+		}
+	}
+
 	public void setMealData(AdminMenuController.MealData mealData) {
 		this.mealData = mealData;
+
+		// Debug logging
+		System.out.println("=== Setting meal data ===");
+		System.out.println("Meal ID: " + mealData.getActualMealId());
+		System.out.println("Meal Name: " + mealData.getMealName());
+
+		byte[] imageData = mealData.getImage();
+		if (imageData != null) {
+			System.out.println("Image data found. Size: " + imageData.length + " bytes");
+			// Print first few bytes for verification
+			if (imageData.length > 0) {
+				System.out.print("First 10 bytes: ");
+				for (int i = 0; i < Math.min(10, imageData.length); i++) {
+					System.out.print(String.format("%02X ", imageData[i]));
+				}
+				System.out.println();
+			}
+		} else {
+			System.out.println("No image data (null)");
+		}
+
 		populateFields();
+		loadMealImage(); // Load existing image
 		loadMealProducts();
 		loadAvailableProducts();
+	}
+
+	private void loadMealImage() {
+		try {
+			// Get existing image from mealData
+			byte[] existingImageBytes = mealData.getImage();
+
+			System.out.println("Loading image for meal ID: " + mealData.getActualMealId());
+
+			if (existingImageBytes != null && existingImageBytes.length > 0) {
+				System.out.println("Found image data. Size: " + existingImageBytes.length + " bytes");
+
+				// Create Image from byte array
+				ByteArrayInputStream bis = new ByteArrayInputStream(existingImageBytes);
+				Image image = new Image(bis);
+
+				// Check if image loaded successfully
+				if (!image.isError()) {
+					imageView.setImage(image);
+					imageBytes = existingImageBytes; // Keep the original bytes
+					imageChanged = false; // Mark as not changed since we're loading existing
+					System.out.println("Image loaded and displayed successfully");
+				} else {
+					System.err.println("Error creating JavaFX Image from byte array");
+					System.err.println("Image error: " + image.getException());
+				}
+			} else {
+				System.out.println("No image data found for this meal (null or empty array)");
+				// Set a placeholder or leave empty
+				imageView.setImage(null);
+			}
+		} catch (Exception e) {
+			System.err.println("Failed to load existing image: " + e.getMessage());
+			e.printStackTrace();
+		}
 	}
 
 	public void setParentController(RefreshableController parentController) {
@@ -101,6 +200,98 @@ public class EditMealController {
 		kidsSizeCheckBox.setSelected(mealData.isKidsSizeMeal());
 	}
 
+	@FXML
+	private void onUpdateClicked() {
+		if (!validateFields()) {
+			return;
+		}
+
+		try {
+			// Update meal with image if it was changed
+			byte[] imageToSave = imageChanged ? imageBytes : null;
+
+			databaseDAO.updateMeal(
+					mealData.getActualMealId(),
+					nameField.getText().trim(),
+					nameSwedishField.getText().trim(),
+					descField.getText().trim(),
+					descSwedishField.getText().trim(),
+					Integer.parseInt(priceField.getText().trim()),
+					Integer.parseInt(stockField.getText().trim()),
+					dietField.getText().trim(),
+					imageToSave, // Pass the image bytes if changed
+					kidsSizeCheckBox.isSelected()
+			);
+
+			showInfo("Success", "Meal updated successfully.");
+
+			if (parentController != null) {
+				parentController.refreshTable();
+			}
+
+			onCancelClicked();
+
+		} catch (SQLException e) {
+			showError("Update Error", "Failed to update meal: " + e.getMessage());
+		} catch (NumberFormatException e) {
+			showError("Invalid Input", "Please check price and stock values.");
+		}
+	}
+
+	private boolean validateFields() {
+		if (nameField.getText().trim().isEmpty()) {
+			showError("Validation Error", "Meal name is required.");
+			return false;
+		}
+
+		try {
+			int price = Integer.parseInt(priceField.getText().trim());
+			if (price < 0) {
+				showError("Validation Error", "Price must be positive.");
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			showError("Validation Error", "Please enter a valid price.");
+			return false;
+		}
+
+		try {
+			int stock = Integer.parseInt(stockField.getText().trim());
+			if (stock < 0) {
+				showError("Validation Error", "Stock must be positive.");
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			showError("Validation Error", "Please enter a valid stock number.");
+			return false;
+		}
+
+		return true;
+	}
+
+	@FXML
+	private void onCancelClicked() {
+		Stage stage = (Stage) nameField.getScene().getWindow();
+		stage.close();
+	}
+
+	private void showError(String title, String message) {
+		Alert alert = new Alert(Alert.AlertType.ERROR);
+		alert.setTitle(title);
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
+
+	private void showInfo(String title, String message) {
+		Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		alert.setTitle(title);
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
+
+	// Keep all your existing product management methods...
 	private void setupProductTables() {
 		// Setup meal product tables (products already in the meal)
 		setupMealProductTable(burgerTable);
@@ -486,94 +677,6 @@ public class EditMealController {
 			System.err.println("Could not convert value to double: " + value);
 			return 0.0;
 		}
-	}
-
-	@FXML
-	private void onUpdateClicked() {
-		if (!validateFields()) {
-			return;
-		}
-
-		try {
-			databaseDAO.updateMeal(
-					mealData.getActualMealId(),
-					nameField.getText().trim(),
-					nameSwedishField.getText().trim(),
-					descField.getText().trim(),
-					descSwedishField.getText().trim(),
-					Integer.parseInt(priceField.getText().trim()),
-					Integer.parseInt(stockField.getText().trim()),
-					dietField.getText().trim(),
-					null, // No image update in this version
-					kidsSizeCheckBox.isSelected()
-			);
-
-			showInfo("Success", "Meal updated successfully.");
-
-			if (parentController != null) {
-				parentController.refreshTable();
-			}
-
-			onCancelClicked();
-
-		} catch (SQLException e) {
-			showError("Update Error", "Failed to update meal: " + e.getMessage());
-		} catch (NumberFormatException e) {
-			showError("Invalid Input", "Please check price and stock values.");
-		}
-	}
-
-	private boolean validateFields() {
-		if (nameField.getText().trim().isEmpty()) {
-			showError("Validation Error", "Meal name is required.");
-			return false;
-		}
-
-		try {
-			int price = Integer.parseInt(priceField.getText().trim());
-			if (price < 0) {
-				showError("Validation Error", "Price must be positive.");
-				return false;
-			}
-		} catch (NumberFormatException e) {
-			showError("Validation Error", "Please enter a valid price.");
-			return false;
-		}
-
-		try {
-			int stock = Integer.parseInt(stockField.getText().trim());
-			if (stock < 0) {
-				showError("Validation Error", "Stock must be positive.");
-				return false;
-			}
-		} catch (NumberFormatException e) {
-			showError("Validation Error", "Please enter a valid stock number.");
-			return false;
-		}
-
-		return true;
-	}
-
-	@FXML
-	private void onCancelClicked() {
-		Stage stage = (Stage) nameField.getScene().getWindow();
-		stage.close();
-	}
-
-	private void showError(String title, String message) {
-		Alert alert = new Alert(Alert.AlertType.ERROR);
-		alert.setTitle(title);
-		alert.setHeaderText(null);
-		alert.setContentText(message);
-		alert.showAndWait();
-	}
-
-	private void showInfo(String title, String message) {
-		Alert alert = new Alert(Alert.AlertType.INFORMATION);
-		alert.setTitle(title);
-		alert.setHeaderText(null);
-		alert.setContentText(message);
-		alert.showAndWait();
 	}
 
 	// Inner classes for table data
