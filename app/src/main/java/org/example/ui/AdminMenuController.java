@@ -329,26 +329,13 @@ public class AdminMenuController implements Initializable, RefreshableController
 
         if (result.isPresent() && result.get() == yesButton) {
             try {
-                // Load the welcome screen
-                FXMLLoader loader =
-                    new FXMLLoader(getClass().getResource("/fxml/WelcomePage.fxml"));
-                Parent welcomeRoot = loader.load();
+                // Use SceneManager instead of manual scene loading
+                SceneManager.getInstance().goHome();
 
-                // Get the current stage
-                Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-                // Create new scene with welcome screen
-                Scene welcomeScene = new Scene(welcomeRoot);
-                currentStage.setScene(welcomeScene);
-                currentStage.setTitle("LeGuin - Welcome");
 
-                // Center the stage on screen
-                currentStage.centerOnScreen();
 
-                // Show success message briefly
-                showLogoutSuccessMessage();
-
-            } catch (IOException e) {
+            } catch (Exception e) {
                 showAlert("Navigation Error",
                     "Could not return to welcome screen",
                     "Error: " + e.getMessage(),
@@ -361,36 +348,7 @@ public class AdminMenuController implements Initializable, RefreshableController
     /**
      * Shows a brief success message for logout
      */
-    private void showLogoutSuccessMessage() {
-        Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
-        successAlert.setTitle("Logout Successful");
-        successAlert.setHeaderText(null);
-        successAlert.setContentText("You have been logged out successfully.");
 
-        // Auto-close the alert after 1.5 seconds
-        javafx.concurrent.Task<Void> task = new javafx.concurrent.Task<Void>() {
-            @Override
-            protected Void call() throws Exception {
-                Thread.sleep(1500);
-                return null;
-            }
-
-            @Override
-            protected void succeeded() {
-                javafx.application.Platform.runLater(() -> {
-                    if (successAlert.isShowing()) {
-                        successAlert.close();
-                    }
-                });
-            }
-        };
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
-
-        successAlert.show();
-    }
 
     @FXML
     private void handleMealEdit() {
