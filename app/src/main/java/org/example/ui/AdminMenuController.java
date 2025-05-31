@@ -189,6 +189,9 @@ public class AdminMenuController implements Initializable, RefreshableController
                 int mealStock = ((Number) meal.get("meal_stock")).intValue();
                 int kidsSizeValue = ((Number) meal.get("kids_size_meal")).intValue();
 
+                // Load image data
+                byte[] imageBytes = (byte[]) meal.get("meal_image");
+
                 MealData mealData = new MealData(
                     mealId,
                     (String) meal.get("meal_name"),
@@ -198,13 +201,13 @@ public class AdminMenuController implements Initializable, RefreshableController
                     mealPrice,
                     mealStock,
                     (String) meal.get("meal_diet_restriction"),
-                    kidsSizeValue == 1
+                    kidsSizeValue == 1,
+                    imageBytes // Pass the image data
                 );
                 mealList.add(mealData);
             }
         } catch (SQLException e) {
-            showError("Error loading meals",
-                "Failed to load meals from database: " + e.getMessage());
+            showError("Error loading meals", "Failed to load meals from database: " + e.getMessage());
         } catch (ClassCastException e) {
             showError("Data Type Error", "Error processing meal data: " + e.getMessage());
             e.printStackTrace();
@@ -229,10 +232,7 @@ public class AdminMenuController implements Initializable, RefreshableController
                 int kidsSizeValue = ((Number) meal.get("kids_size_meal")).intValue();
                 boolean isKidsSize = kidsSizeValue == 1;
 
-                boolean matchesSearch =
-                    searchText.isEmpty()
-                        || mealName.contains(searchText)
-                        || mealNameSwedish.contains(searchText);
+                boolean matchesSearch = searchText.isEmpty() || mealName.contains(searchText) || mealNameSwedish.contains(searchText);
 
                 boolean matchesCategory = true;
                 if (!"All Meals".equals(selectedCategory)) {
@@ -244,19 +244,13 @@ public class AdminMenuController implements Initializable, RefreshableController
                             matchesCategory = !isKidsSize;
                             break;
                         case "Vegetarian":
-                            matchesCategory =
-                                dietRestriction != null
-                                    && dietRestriction.toLowerCase().contains("vegetarian");
+                            matchesCategory = dietRestriction != null && dietRestriction.toLowerCase().contains("vegetarian");
                             break;
                         case "Vegan":
-                            matchesCategory =
-                                dietRestriction != null
-                                    && dietRestriction.toLowerCase().contains("vegan");
+                            matchesCategory = dietRestriction != null && dietRestriction.toLowerCase().contains("vegan");
                             break;
                         case "Gluten-Free":
-                            matchesCategory =
-                                dietRestriction != null
-                                    && dietRestriction.toLowerCase().contains("gluten-free");
+                            matchesCategory = dietRestriction != null && dietRestriction.toLowerCase().contains("gluten-free");
                             break;
                     }
                 }
@@ -265,6 +259,9 @@ public class AdminMenuController implements Initializable, RefreshableController
                     int mealId = ((Number) meal.get("meal_id")).intValue();
                     int mealPrice = ((Number) meal.get("meal_price")).intValue();
                     int mealStock = ((Number) meal.get("meal_stock")).intValue();
+
+                    // Load image data
+                    byte[] imageBytes = (byte[]) meal.get("meal_image");
 
                     MealData mealData = new MealData(
                         mealId,
@@ -275,7 +272,8 @@ public class AdminMenuController implements Initializable, RefreshableController
                         mealPrice,
                         mealStock,
                         (String) meal.get("meal_diet_restriction"),
-                        isKidsSize
+                        isKidsSize,
+                        imageBytes // Pass the image data
                     );
                     mealList.add(mealData);
                 }
@@ -647,6 +645,7 @@ public class AdminMenuController implements Initializable, RefreshableController
 
     // =========================== DATA CLASSES ===========================
     // MealData class (keep your existing one)
+    // Update your MealData class to properly handle images
     public static class MealData {
         private final SimpleStringProperty mealId;
         private final SimpleStringProperty mealName;
@@ -660,75 +659,49 @@ public class AdminMenuController implements Initializable, RefreshableController
         private final int actualMealId;
         private final int actualMealPrice;
         private final int actualMealStock;
+        private byte[] image; // Add this field
 
         public MealData(Integer mealId, String mealName, String mealNameSwedish,
                         String mealDescription, String mealDescriptionSwedish,
                         Integer mealPrice, Integer mealStock, String mealDietRestriction,
-                        boolean kidsSizeMeal) {
+                        boolean kidsSizeMeal, byte[] image) { // Add image parameter
             this.actualMealId = mealId;
             this.actualMealPrice = mealPrice;
             this.actualMealStock = mealStock;
             this.mealId = new SimpleStringProperty(String.valueOf(mealId));
             this.mealName = new SimpleStringProperty(mealName != null ? mealName : "");
-            this.mealNameSwedish =
-                new SimpleStringProperty(mealNameSwedish != null ? mealNameSwedish : "");
-            this.mealDescription =
-                new SimpleStringProperty(mealDescription != null ? mealDescription : "");
+            this.mealNameSwedish = new SimpleStringProperty(mealNameSwedish != null ? mealNameSwedish : "");
+            this.mealDescription = new SimpleStringProperty(mealDescription != null ? mealDescription : "");
             this.mealDescriptionSwedish = new SimpleStringProperty(
                 mealDescriptionSwedish != null ? mealDescriptionSwedish : "");
             this.mealPrice = new SimpleStringProperty(String.format("%d", mealPrice));
             this.mealStock = new SimpleStringProperty(String.valueOf(mealStock));
-            this.mealDietRestriction =
-                new SimpleStringProperty(mealDietRestriction != null ? mealDietRestriction : "");
+            this.mealDietRestriction = new SimpleStringProperty(mealDietRestriction != null ? mealDietRestriction : "");
             this.kidsSizeMeal = kidsSizeMeal;
+            this.image = image; // Set the image
         }
 
-        public String getMealId() {
-            return mealId.get();
+        // Keep all existing getters...
+        public String getMealId() { return mealId.get(); }
+        public String getMealName() { return mealName.get(); }
+        public String getMealNameSwedish() { return mealNameSwedish.get(); }
+        public String getMealDescription() { return mealDescription.get(); }
+        public String getMealDescriptionSwedish() { return mealDescriptionSwedish.get(); }
+        public String getMealPrice() { return mealPrice.get(); }
+        public String getMealStock() { return mealStock.get(); }
+        public String getMealDietRestriction() { return mealDietRestriction.get(); }
+        public boolean isKidsSizeMeal() { return kidsSizeMeal; }
+        public int getActualMealId() { return actualMealId; }
+        public int getActualMealPrice() { return actualMealPrice; }
+        public int getActualMealStock() { return actualMealStock; }
+
+        // Fix the getImage method
+        public byte[] getImage() {
+            return image;
         }
 
-        public String getMealName() {
-            return mealName.get();
-        }
-
-        public String getMealNameSwedish() {
-            return mealNameSwedish.get();
-        }
-
-        public String getMealDescription() {
-            return mealDescription.get();
-        }
-
-        public String getMealDescriptionSwedish() {
-            return mealDescriptionSwedish.get();
-        }
-
-        public String getMealPrice() {
-            return mealPrice.get();
-        }
-
-        public String getMealStock() {
-            return mealStock.get();
-        }
-
-        public String getMealDietRestriction() {
-            return mealDietRestriction.get();
-        }
-
-        public boolean isKidsSizeMeal() {
-            return kidsSizeMeal;
-        }
-
-        public int getActualMealId() {
-            return actualMealId;
-        }
-
-        public int getActualMealPrice() {
-            return actualMealPrice;
-        }
-
-        public int getActualMealStock() {
-            return actualMealStock;
+        public void setImage(byte[] image) {
+            this.image = image;
         }
     }
 
