@@ -19,7 +19,6 @@ import javafx.stage.*;
 import org.example.*;
 import org.example.ui.*;
 import static org.example.Babel.$;
-import static org.example.Babel.C$;
 
 public class EditMealController {
 	@FXML private Tab burgerTab, dessertTab, drinkTab, friesTab, nuggetTab,
@@ -124,14 +123,14 @@ public class EditMealController {
 		drinkTab.setText("Drinks");
 		editMealLabel.setText($("Edit Meal"));
 		friesTab.setText($("Fries"));
-		mealDescLabel.setText($("Description") + ":");
+		mealDescLabel.setText($("Description (English)") + ":");
 		mealDescSwedishLabel.setText($("Description (Swedish)") + ":");
 		mealDietLabel.setText($("Diet Restriction") + ":");
 		mealIdLabel.setText($("ID") + ":");
 		mealImageLabel.setText($("Image"));
 		mealInfoPane.setText($("Basic Meal Information"));
 		mealKidsSizeLabel.setText($("Kids Size Meal") + ":");
-		mealNameLabel.setText(C$("Language Tag", "Name") + ":");
+		mealNameLabel.setText($("Name (English)") + ":");
 		mealNameSwedishLabel.setText($("Name (Swedish)") + ":");
 		mealPriceLabel.setText($("Price") + ":");
 		mealProductPane.setText($("Meal Products"));
@@ -426,8 +425,11 @@ public class EditMealController {
 		priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
 		priceCol.setPrefWidth(80);
 
-		table.getColumns().clear();
-		table.getColumns().addAll(nameCol, countCol, priceCol);
+		var cols = table.getColumns();
+		cols.clear();
+		cols.add(nameCol);
+		cols.add(countCol);
+		cols.add(priceCol);
 	}
 
 	private void setupAvailableProductTable(TableView<AvailableProduct> table) {
@@ -446,8 +448,11 @@ public class EditMealController {
 		priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
 		priceCol.setPrefWidth(80);
 
-		table.getColumns().clear();
-		table.getColumns().addAll(nameCol, stockCol, priceCol);
+		var cols = table.getColumns();
+		cols.clear();
+		cols.add(nameCol);
+		cols.add(stockCol);
+		cols.add(priceCol);
 	}
 
 	// Button Action Methods for each product type
@@ -478,42 +483,48 @@ public class EditMealController {
 	// Generic handler methods
 	private void handleAddProduct(String productType, AvailableProduct product) {
 		if (product == null) {
-			showError("Selection Error", "Please select a product to add.");
+			showError($("Selection Error"),
+				$("Please select a product to add."));
 			return;
 		}
 
 		TextInputDialog dialog = new TextInputDialog("1");
-		dialog.setTitle("Add Product to Meal");
-		dialog.setHeaderText("Add " + product.getName() + " to meal");
-		dialog.setContentText("Enter quantity:");
+		dialog.setTitle($("Add Product to Meal"));
+		dialog.setHeaderText($("Add ‘%s’ to Meal", product.getName()));
+		dialog.setContentText($("Enter quantity:"));
 
 		dialog.showAndWait().ifPresent(result -> {
 			try {
 				int quantity = Integer.parseInt(result);
 				if (quantity > 0) {
 					// Add the product to the meal using your current database structure
-					addProductToMeal(productType, mealData.getActualMealId(), product.getId(), quantity);
-					showInfo("Success", "Product added to meal successfully!");
+					addProductToMeal(productType, mealData.getActualMealId(),
+						product.getId(), quantity);
+					showInfo($("Success"),
+						$("Product added to meal successfully!"));
 					loadMealProducts(); // Refresh the meal products display
 				} else {
-					showError("Invalid Input", "Quantity must be greater than 0.");
+					showError($("Invalid Input"),
+						$("The quantity must be greater than 0."));
 				}
 			} catch (NumberFormatException e) {
-				showError("Invalid Input", "Please enter a valid number.");
+				showError($("Invalid Input"),
+					$("Please enter a valid number."));
 			}
 		});
 	}
 
 	private void handleUpdateProductCount(String productType, MealProduct mealProduct) {
 		if (mealProduct == null) {
-			showError("Selection Error", "Please select a product to update.");
+			showError($("Selection Error"),
+				$("Please select a product to update."));
 			return;
 		}
 
 		TextInputDialog dialog = new TextInputDialog(String.valueOf(mealProduct.getCount()));
-		dialog.setTitle("Update Product Count");
-		dialog.setHeaderText("Update count for " + mealProduct.getName());
-		dialog.setContentText("Enter new quantity:");
+		dialog.setTitle($("Update Product Count"));
+		dialog.setHeaderText($("Update the count for ‘%s’", mealProduct.getName()));
+		dialog.setContentText($("Enter new quantity:"));
 
 		dialog.showAndWait().ifPresent(result -> {
 			try {
@@ -524,38 +535,49 @@ public class EditMealController {
 						handleRemoveProduct(productType, mealProduct);
 					} else {
 						// Update the product count
-						updateProductInMeal(productType, mealData.getActualMealId(), mealProduct.getId(), newQuantity);
-						showInfo("Success", "Product count updated successfully!");
+						updateProductInMeal(
+							productType, mealData.getActualMealId(),
+							mealProduct.getId(), newQuantity);
+						showInfo($("Success"),
+							$("Product count updated successfully!"));
 						loadMealProducts(); // Refresh the meal products display
 					}
 				} else {
-					showError("Invalid Input", "Quantity cannot be negative.");
+					showError($("Invalid Input"),
+						$("The quantity must be greater than 0."));
 				}
 			} catch (NumberFormatException e) {
-				showError("Invalid Input", "Please enter a valid number.");
+				showError($("Invalid Input"),
+					$("Please enter a valid number."));
 			}
 		});
 	}
 
 	private void handleRemoveProduct(String productType, MealProduct mealProduct) {
 		if (mealProduct == null) {
-			showError("Selection Error", "Please select a product to remove.");
+			showError($("Selection Error"),
+				$("Please select a product to remove."));
 			return;
 		}
 
 		Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
-		confirmDialog.setTitle("Remove Product");
-		confirmDialog.setHeaderText("Remove " + mealProduct.getName() + " from meal?");
-		confirmDialog.setContentText("This action cannot be undone.");
+		confirmDialog.setTitle($("Remove Product"));
+		confirmDialog.setHeaderText($("Remove ‘%s’ from the meal?",
+			mealProduct.getName()));
+		confirmDialog.setContentText($("This action cannot be undone."));
 
 		confirmDialog.showAndWait().ifPresent(response -> {
 			if (response == ButtonType.OK) {
 				try {
-					removeProductFromMeal(productType, mealData.getActualMealId(), mealProduct.getId());
-					showInfo("Success", "Product removed from meal successfully!");
+					removeProductFromMeal(
+						productType, mealData.getActualMealId(),
+						mealProduct.getId());
+					showInfo($("Success"),
+						$("Product removed from meal successfully!"));
 					loadMealProducts(); // Refresh the meal products display
 				} catch (Exception e) {
-					showError("Error", "Failed to remove product from meal: " + e.getMessage());
+					showError($("Error"),
+						$("Failed to remove product from meal: %s", e.getMessage()));
 				}
 			}
 		});
@@ -565,11 +587,10 @@ public class EditMealController {
 	private void addProductToMeal(String productType, int mealId, int productId, int quantity) {
 		try {
 			String tableName = "meal_" + productType;
-			String sql = String.format(
-					"INSERT INTO %s (meal_id, %s_id, meal_%s_count) VALUES (?, ?, ?) " +
-							"ON DUPLICATE KEY UPDATE meal_%s_count = meal_%s_count + ?",
-					tableName, productType, productType, productType, productType
-			);
+			String sql = String.format("""
+				INSERT INTO %s (meal_id, %s_id, meal_%s_count) VALUES (?, ?, ?)
+				ON DUPLICATE KEY UPDATE meal_%s_count = meal_%s_count + ?
+			""", tableName, productType, productType, productType, productType);
 
 			try (var conn = databaseDAO.getConnection();
 				 var ps = conn.prepareStatement(sql)) {
@@ -580,7 +601,8 @@ public class EditMealController {
 				ps.executeUpdate();
 			}
 		} catch (SQLException e) {
-			showError("Database Error", "Failed to add product to meal: " + e.getMessage());
+			showError($("Database Error"),
+				$("Failed to add product to meal: %s", e.getMessage()));
 		}
 	}
 
@@ -588,8 +610,8 @@ public class EditMealController {
 		try {
 			String tableName = "meal_" + productType;
 			String sql = String.format(
-					"UPDATE %s SET meal_%s_count = ? WHERE meal_id = ? AND %s_id = ?",
-					tableName, productType, productType
+				"UPDATE %s SET meal_%s_count = ? WHERE meal_id = ? AND %s_id = ?",
+				tableName, productType, productType
 			);
 
 			try (var conn = databaseDAO.getConnection();
@@ -600,7 +622,8 @@ public class EditMealController {
 				ps.executeUpdate();
 			}
 		} catch (SQLException e) {
-			showError("Database Error", "Failed to update product count: " + e.getMessage());
+			showError($("Database Error"),
+				$("Failed to update product count: %s", e.getMessage()));
 		}
 	}
 
@@ -619,23 +642,23 @@ public class EditMealController {
 				ps.executeUpdate();
 			}
 		} catch (SQLException e) {
-			showError("Database Error", "Failed to remove product from meal: " + e.getMessage());
+			showError($("Database Error"),
+				$("Failed to remove product from meal: %s"));
 		}
 	}
 
 	private void loadMealProducts() {
 		try {
 			int mealId = mealData.getActualMealId();
-
-			loadMealProductsOfType("burger", mealId, burgerProducts);
-			loadMealProductsOfType("drink", mealId, drinkProducts);
-			loadMealProductsOfType("fries", mealId, friesProducts);
-			loadMealProductsOfType("sauce", mealId, sauceProducts);
-			loadMealProductsOfType("nugget", mealId, nuggetProducts);
+			loadMealProductsOfType("burger",  mealId, burgerProducts);
+			loadMealProductsOfType("drink",   mealId, drinkProducts);
+			loadMealProductsOfType("fries",   mealId, friesProducts);
+			loadMealProductsOfType("sauce",   mealId, sauceProducts);
+			loadMealProductsOfType("nugget",  mealId, nuggetProducts);
 			loadMealProductsOfType("dessert", mealId, dessertProducts);
-
 		} catch (Exception e) {
-			showError("Load Error", "Failed to load meal products: " + e.getMessage());
+			showError($("Load Error"),
+				$("Failed to load meal products: %s", e.getMessage()));
 		}
 	}
 
@@ -662,8 +685,10 @@ public class EditMealController {
 					for (Map<String, Object> product : productDetails) {
 						int prodId = convertToInt(product.get(productType + "_id"));
 						if (prodId == productId) {
-							String name = (String) product.get(productType + "_name");
-							double price = convertToDouble(product.get(productType + "_price"));
+							String name = (String)(Babel.language() == Babel.Language.EN
+									? product.get(productType + "_name")
+									: product.get(productType + "_name_swedish"));
+							int price = convertToInt(product.get(productType + "_price"));
 
 							MealProduct mealProduct = new MealProduct(productId, name, count, price);
 							productList.add(mealProduct);
@@ -673,20 +698,22 @@ public class EditMealController {
 				}
 			}
 		} catch (SQLException e) {
-			System.err.println("Error loading meal products of type " + productType + ": " + e.getMessage());
+			System.err.printf("Error loading meal products of type ‘%s’: %s\n",
+				productType, e.getMessage());
 		}
 	}
 
 	private void loadAvailableProducts() {
 		try {
-			loadAvailableProductsOfType("burger", availableBurgers);
-			loadAvailableProductsOfType("drink", availableDrinks);
-			loadAvailableProductsOfType("fries", availableFries);
-			loadAvailableProductsOfType("sauce", availableSauces);
-			loadAvailableProductsOfType("nugget", availableNuggets);
+			loadAvailableProductsOfType("burger",  availableBurgers);
+			loadAvailableProductsOfType("drink",   availableDrinks);
+			loadAvailableProductsOfType("fries",   availableFries);
+			loadAvailableProductsOfType("sauce",   availableSauces);
+			loadAvailableProductsOfType("nugget",  availableNuggets);
 			loadAvailableProductsOfType("dessert", availableDesserts);
 		} catch (Exception e) {
-			showError("Load Error", "Failed to load available products: " + e.getMessage());
+			showError($("Load Error"),
+				$("Failed to load available products: %s", e.getMessage()));
 		}
 	}
 
@@ -697,9 +724,11 @@ public class EditMealController {
 			productList.clear();
 			for (Map<String, Object> row : products) {
 				int id = convertToInt(row.get(productType + "_id"));
-				String name = (String) row.get(productType + "_name");
+				String name = (String)(Babel.language() == Babel.Language.EN
+					? row.get(productType + "_name")
+					: row.get(productType + "_name_swedish"));
 				int stock = convertToInt(row.get(productType + "_stock"));
-				double price = convertToDouble(row.get(productType + "_price"));
+				int price = convertToInt(row.get(productType + "_price"));
 
 				if (id > 0 && name != null && !name.trim().isEmpty()) {
 					AvailableProduct product = new AvailableProduct(id, name, price, stock);
@@ -707,16 +736,21 @@ public class EditMealController {
 				}
 			}
 		} catch (SQLException e) {
-			System.err.println("Error loading available products of type " + productType + ": " + e.getMessage());
+			System.err.printf("Error loading available products of type ‘%s’: %s\n",
+				productType, e.getMessage());
 		}
 	}
 
 	// Utility methods for type conversion
 	private int convertToInt(Object value) {
-		if (value == null) return 0;
-		if (value instanceof Integer) return (Integer) value;
-		if (value instanceof Long) return ((Long) value).intValue();
-		if (value instanceof Number) return ((Number) value).intValue();
+		if (value == null)
+			return 0;
+		if (value instanceof Integer)
+			return (Integer)value;
+		if (value instanceof Long)
+			return ((Long)value).intValue();
+		if (value instanceof Number)
+			return ((Number)value).intValue();
 		try {
 			return Integer.parseInt(value.toString());
 		} catch (NumberFormatException e) {
@@ -725,57 +759,43 @@ public class EditMealController {
 		}
 	}
 
-	private double convertToDouble(Object value) {
-		if (value == null) return 0.0;
-		if (value instanceof Double) return (Double) value;
-		if (value instanceof Float) return ((Float) value).doubleValue();
-		if (value instanceof Integer) return ((Integer) value).doubleValue();
-		if (value instanceof Number) return ((Number) value).doubleValue();
-		try {
-			return Double.parseDouble(value.toString());
-		} catch (NumberFormatException e) {
-			System.err.println("Could not convert value to double: " + value);
-			return 0.0;
-		}
-	}
-
 	// Inner classes for table data
 	public static class MealProduct {
 		private final SimpleIntegerProperty id;
 		private final SimpleStringProperty name;
 		private final SimpleIntegerProperty count;
-		private final SimpleDoubleProperty price;
+		private final SimpleIntegerProperty price;
 
-		public MealProduct(int id, String name, int count, double price) {
+		public MealProduct(int id, String name, int count, int price) {
 			this.id = new SimpleIntegerProperty(id);
 			this.name = new SimpleStringProperty(name);
 			this.count = new SimpleIntegerProperty(count);
-			this.price = new SimpleDoubleProperty(price);
+			this.price = new SimpleIntegerProperty(price);
 		}
 
 		public int getId() { return id.get(); }
 		public String getName() { return name.get(); }
 		public int getCount() { return count.get(); }
-		public double getPrice() { return price.get(); }
+		public int getPrice() { return price.get(); }
 		public void setCount(int count) { this.count.set(count); }
 	}
 
 	public static class AvailableProduct {
 		private final SimpleIntegerProperty id;
 		private final SimpleStringProperty name;
-		private final SimpleDoubleProperty price;
+		private final SimpleIntegerProperty price;
 		private final SimpleIntegerProperty stock;
 
-		public AvailableProduct(int id, String name, double price, int stock) {
+		public AvailableProduct(int id, String name, int price, int stock) {
 			this.id = new SimpleIntegerProperty(id);
 			this.name = new SimpleStringProperty(name);
-			this.price = new SimpleDoubleProperty(price);
+			this.price = new SimpleIntegerProperty(price);
 			this.stock = new SimpleIntegerProperty(stock);
 		}
 
 		public int getId() { return id.get(); }
 		public String getName() { return name.get(); }
-		public double getPrice() { return price.get(); }
+		public int getPrice() { return price.get(); }
 		public int getStock() { return stock.get(); }
 	}
 }

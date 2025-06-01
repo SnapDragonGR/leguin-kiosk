@@ -236,7 +236,9 @@ public class AddBurgerIngredientController implements Initializable {
             // Create arrays for easier processing
             TextField[] productIdFields = {productId1, productId2, productId3};
             TextField[] countFields = {count1, count2, count3};
-            ChoiceBox<String>[] productTableChoices = new ChoiceBox[]{ingredientTable1, ingredientTable2, ingredientTable3};
+            ChoiceBox[] productTableChoices = new ChoiceBox[]{
+				ingredientTable1, ingredientTable2, ingredientTable3
+			};
 
             for (int i = 0; i < productIdFields.length; i++) {
                 String fieldValue = productIdFields[i].getText().trim();
@@ -248,7 +250,7 @@ public class AddBurgerIngredientController implements Initializable {
 
                 try {
                     int productId = Integer.parseInt(fieldValue);
-                    String tableType = productTableChoices[i].getValue();
+                    String tableType = (String)productTableChoices[i].getValue();
 
                     // Get count value (default to 1 if empty)
                     int count = 1;
