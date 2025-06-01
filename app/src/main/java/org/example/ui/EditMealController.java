@@ -6,59 +6,60 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.beans.property.*;
+import javafx.collections.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.*;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
+import javafx.scene.layout.*;
+import javafx.stage.*;
 
 import org.example.*;
 import org.example.ui.*;
+import static org.example.Babel.$;
+import static org.example.Babel.C$;
 
 public class EditMealController {
+	@FXML private Tab burgerTab, dessertTab, drinkTab, friesTab, nuggetTab,
+		sauceTab;
+	@FXML private Label availableProductsLabel, availableProductsLabel1,
+		availableProductsLabel2, availableProductsLabel3,
+		availableProductsLabel4, availableProductsLabel5, editMealLabel,
+		mealDescLabel, mealDescSwedishLabel, mealDietLabel, mealIdLabel,
+		mealImageLabel, mealKidsSizeLabel, mealNameLabel, mealNameSwedishLabel,
+		mealPriceLabel, mealStockLabel, productsInMealLabel,
+		productsInMealLabel1, productsInMealLabel2, productsInMealLabel3,
+		productsInMealLabel4, productsInMealLabel5;
+	@FXML private Button cancelBtn, updateMealBtn;
+
+	@FXML private TitledPane mealInfoPane, mealProductPane;
+
 	@FXML private CheckBox kidsSizeCheckBox;
-	@FXML private TextArea descField;
-	@FXML private TextArea descSwedishField;
-	@FXML private TextField dietField;
-	@FXML private TextField idField;
-	@FXML private TextField nameField;
-	@FXML private TextField nameSwedishField;
-	@FXML private TextField priceField;
-	@FXML private TextField stockField;
+	@FXML private TextArea descField, descSwedishField;
+	@FXML private TextField dietField, idField, nameField, nameSwedishField,
+		priceField, stockField;
 
 	// Image controls
 	@FXML private ImageView imageView;
 	@FXML private Button chooseImageBtn;
 
 	// Product Tables - Products in meal
-	@FXML private TableView<MealProduct> burgerTable;
-	@FXML private TableView<MealProduct> drinkTable;
-	@FXML private TableView<MealProduct> friesTable;
-	@FXML private TableView<MealProduct> sauceTable;
-	@FXML private TableView<MealProduct> nuggetTable;
-	@FXML private TableView<MealProduct> dessertTable;
+	@FXML private TableView<MealProduct> burgerTable, dessertTable, drinkTable,
+		friesTable, nuggetTable, sauceTable;
 
 	// Available Product Tables
-	@FXML private TableView<AvailableProduct> availableBurgerTable;
-	@FXML private TableView<AvailableProduct> availableDrinkTable;
-	@FXML private TableView<AvailableProduct> availableFriesTable;
-	@FXML private TableView<AvailableProduct> availableSauceTable;
-	@FXML private TableView<AvailableProduct> availableNuggetTable;
-	@FXML private TableView<AvailableProduct> availableDessertTable;
+	@FXML private TableView<AvailableProduct> availableBurgerTable,
+		availableDessertTable, availableDrinkTable, availableFriesTable,
+		availableNuggetTable, availableSauceTable;
 
 	// Buttons for each product type
-	@FXML private Button addBurgerBtn, updateBurgerBtn, removeBurgerBtn;
-	@FXML private Button addDrinkBtn, updateDrinkBtn, removeDrinkBtn;
-	@FXML private Button addFriesBtn, updateFriesBtn, removeFriesBtn;
-	@FXML private Button addSauceBtn, updateSauceBtn, removeSauceBtn;
-	@FXML private Button addNuggetBtn, updateNuggetBtn, removeNuggetBtn;
+	@FXML private Button addBurgerBtn,  updateBurgerBtn,  removeBurgerBtn;
+	@FXML private Button addDrinkBtn,   updateDrinkBtn,   removeDrinkBtn;
+	@FXML private Button addFriesBtn,   updateFriesBtn,   removeFriesBtn;
+	@FXML private Button addSauceBtn,   updateSauceBtn,   removeSauceBtn;
+	@FXML private Button addNuggetBtn,  updateNuggetBtn,  removeNuggetBtn;
 	@FXML private Button addDessertBtn, updateDessertBtn, removeDessertBtn;
 
 	private DatabaseManager databaseDAO;
@@ -70,24 +71,92 @@ public class EditMealController {
 	private boolean imageChanged = false;
 
 	// Observable lists for each product type
-	private ObservableList<MealProduct> burgerProducts = FXCollections.observableArrayList();
-	private ObservableList<MealProduct> drinkProducts = FXCollections.observableArrayList();
-	private ObservableList<MealProduct> friesProducts = FXCollections.observableArrayList();
-	private ObservableList<MealProduct> sauceProducts = FXCollections.observableArrayList();
-	private ObservableList<MealProduct> nuggetProducts = FXCollections.observableArrayList();
-	private ObservableList<MealProduct> dessertProducts = FXCollections.observableArrayList();
+	private ObservableList<MealProduct> burgerProducts
+		= FXCollections.observableArrayList();
+	private ObservableList<MealProduct> drinkProducts
+		= FXCollections.observableArrayList();
+	private ObservableList<MealProduct> friesProducts
+		= FXCollections.observableArrayList();
+	private ObservableList<MealProduct> sauceProducts
+		= FXCollections.observableArrayList();
+	private ObservableList<MealProduct> nuggetProducts
+		= FXCollections.observableArrayList();
+	private ObservableList<MealProduct> dessertProducts
+		= FXCollections.observableArrayList();
 
-	private ObservableList<AvailableProduct> availableBurgers = FXCollections.observableArrayList();
-	private ObservableList<AvailableProduct> availableDrinks = FXCollections.observableArrayList();
-	private ObservableList<AvailableProduct> availableFries = FXCollections.observableArrayList();
-	private ObservableList<AvailableProduct> availableSauces = FXCollections.observableArrayList();
-	private ObservableList<AvailableProduct> availableNuggets = FXCollections.observableArrayList();
-	private ObservableList<AvailableProduct> availableDesserts = FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableBurgers
+		= FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableDrinks
+		= FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableFries
+		= FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableSauces
+		= FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableNuggets
+		= FXCollections.observableArrayList();
+	private ObservableList<AvailableProduct> availableDesserts
+		= FXCollections.observableArrayList();
 
 	public void initialize() {
 		databaseDAO = new DatabaseManager();
+		setupTranslations();
 		setupProductTables();
 		setupButtonStates();
+	}
+
+	private void setupTranslations() {
+		addBurgerBtn.setText($("← Add"));
+		addDessertBtn.setText($("← Add"));
+		addDrinkBtn.setText($("← Add"));
+		addFriesBtn.setText($("← Add"));
+		addNuggetBtn.setText($("← Add"));
+		addSauceBtn.setText($("← Add"));
+		availableProductsLabel.setText($("Available Products:"));
+		availableProductsLabel1.setText($("Available Products:"));
+		availableProductsLabel2.setText($("Available Products:"));
+		availableProductsLabel3.setText($("Available Products:"));
+		availableProductsLabel4.setText($("Available Products:"));
+		availableProductsLabel5.setText($("Available Products:"));
+		burgerTab.setText($("Burgers"));
+		cancelBtn.setText($("Cancel"));
+		chooseImageBtn.setText($("Choose Image"));
+		dessertTab.setText($("Desserts"));
+		drinkTab.setText("Drinks");
+		editMealLabel.setText($("Edit Meal"));
+		friesTab.setText($("Fries"));
+		mealDescLabel.setText($("Description") + ":");
+		mealDescSwedishLabel.setText($("Description (Swedish)") + ":");
+		mealDietLabel.setText($("Diet Restriction") + ":");
+		mealIdLabel.setText($("ID") + ":");
+		mealImageLabel.setText($("Image"));
+		mealInfoPane.setText($("Basic Meal Information"));
+		mealKidsSizeLabel.setText($("Kids Size Meal") + ":");
+		mealNameLabel.setText(C$("Language Tag", "Name") + ":");
+		mealNameSwedishLabel.setText($("Name (Swedish)") + ":");
+		mealPriceLabel.setText($("Price") + ":");
+		mealProductPane.setText($("Meal Products"));
+		mealStockLabel.setText($("Stock") + ":");
+		nuggetTab.setText($("Nuggets"));
+		productsInMealLabel.setText($("Products in Meal:"));
+		productsInMealLabel1.setText($("Products in Meal:"));
+		productsInMealLabel2.setText($("Products in Meal:"));
+		productsInMealLabel3.setText($("Products in Meal:"));
+		productsInMealLabel4.setText($("Products in Meal:"));
+		productsInMealLabel5.setText($("Products in Meal:"));
+		removeBurgerBtn.setText($("Remove"));
+		removeDessertBtn.setText($("Remove"));
+		removeDrinkBtn.setText($("Remove"));
+		removeFriesBtn.setText($("Remove"));
+		removeNuggetBtn.setText($("Remove"));
+		removeSauceBtn.setText($("Remove"));
+		sauceTab.setText($("Sauces"));
+		updateBurgerBtn.setText($("Update Count"));
+		updateDessertBtn.setText($("Update Count"));
+		updateDrinkBtn.setText($("Update Count"));
+		updateFriesBtn.setText($("Update Count"));
+		updateMealBtn.setText($("Update Meal"));
+		updateNuggetBtn.setText($("Update Count"));
+		updateSauceBtn.setText($("Update Count"));
 	}
 
 	// Image event handler - similar to your AddMealController
@@ -96,7 +165,7 @@ public class EditMealController {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Select Meal Image");
 		fileChooser.getExtensionFilters().addAll(
-				new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+			new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
 		);
 		File selectedFile = fileChooser.showOpenDialog(imageView.getScene().getWindow());
 
@@ -106,42 +175,21 @@ public class EditMealController {
 
 				byte[] buf = new byte[1024];
 				int bytesRead;
-				while ((bytesRead = fis.read(buf)) != -1) {
+				while ((bytesRead = fis.read(buf)) != -1)
 					bos.write(buf, 0, bytesRead);
-				}
 
 				imageBytes = bos.toByteArray();
 				imageView.setImage(new Image(new FileInputStream(selectedFile)));
 				imageChanged = true;
-
 			} catch (IOException e) {
-				showError("Image Error", "Could not load image: " + e.getMessage());
+				showError($("Image Error"),
+					$("Could not load image: %s", e.getMessage()));
 			}
 		}
 	}
 
 	public void setMealData(AdminMenuController.MealData mealData) {
 		this.mealData = mealData;
-
-		// Debug logging
-		System.out.println("=== Setting meal data ===");
-		System.out.println("Meal ID: " + mealData.getActualMealId());
-		System.out.println("Meal Name: " + mealData.getMealName());
-
-		byte[] imageData = mealData.getImage();
-		if (imageData != null) {
-			System.out.println("Image data found. Size: " + imageData.length + " bytes");
-			// Print first few bytes for verification
-			if (imageData.length > 0) {
-				System.out.print("First 10 bytes: ");
-				for (int i = 0; i < Math.min(10, imageData.length); i++) {
-					System.out.print(String.format("%02X ", imageData[i]));
-				}
-				System.out.println();
-			}
-		} else {
-			System.out.println("No image data (null)");
-		}
 
 		populateFields();
 		loadMealImage(); // Load existing image
@@ -154,11 +202,7 @@ public class EditMealController {
 			// Get existing image from mealData
 			byte[] existingImageBytes = mealData.getImage();
 
-			System.out.println("Loading image for meal ID: " + mealData.getActualMealId());
-
 			if (existingImageBytes != null && existingImageBytes.length > 0) {
-				System.out.println("Found image data. Size: " + existingImageBytes.length + " bytes");
-
 				// Create Image from byte array
 				ByteArrayInputStream bis = new ByteArrayInputStream(existingImageBytes);
 				Image image = new Image(bis);
@@ -168,16 +212,13 @@ public class EditMealController {
 					imageView.setImage(image);
 					imageBytes = existingImageBytes; // Keep the original bytes
 					imageChanged = false; // Mark as not changed since we're loading existing
-					System.out.println("Image loaded and displayed successfully");
 				} else {
-					System.err.println("Error creating JavaFX Image from byte array");
-					System.err.println("Image error: " + image.getException());
+					System.err.printf(
+						"Error creating JavaFX Image from byte array: %s\n",
+						image.getException());
 				}
-			} else {
-				System.out.println("No image data found for this meal (null or empty array)");
-				// Set a placeholder or leave empty
+			} else
 				imageView.setImage(null);
-			}
 		} catch (Exception e) {
 			System.err.println("Failed to load existing image: " + e.getMessage());
 			e.printStackTrace();
@@ -202,67 +243,64 @@ public class EditMealController {
 
 	@FXML
 	private void onUpdateClicked() {
-		if (!validateFields()) {
+		if (!validateFields())
 			return;
-		}
 
 		try {
 			// Update meal with image if it was changed
 			byte[] imageToSave = imageChanged ? imageBytes : null;
 
 			databaseDAO.updateMeal(
-					mealData.getActualMealId(),
-					nameField.getText().trim(),
-					nameSwedishField.getText().trim(),
-					descField.getText().trim(),
-					descSwedishField.getText().trim(),
-					Integer.parseInt(priceField.getText().trim()),
-					Integer.parseInt(stockField.getText().trim()),
-					dietField.getText().trim(),
-					imageToSave, // Pass the image bytes if changed
-					kidsSizeCheckBox.isSelected()
+				mealData.getActualMealId(),
+				nameField.getText().trim(),
+				nameSwedishField.getText().trim(),
+				descField.getText().trim(),
+				descSwedishField.getText().trim(),
+				Integer.parseInt(priceField.getText().trim()),
+				Integer.parseInt(stockField.getText().trim()),
+				dietField.getText().trim(),
+				imageToSave, // Pass the image bytes if changed
+				kidsSizeCheckBox.isSelected()
 			);
 
-			showInfo("Success", "Meal updated successfully.");
-
-			if (parentController != null) {
+			showInfo($("Success"), $("Meal updated successfully."));
+			if (parentController != null)
 				parentController.refreshTable();
-			}
-
 			onCancelClicked();
-
 		} catch (SQLException e) {
-			showError("Update Error", "Failed to update meal: " + e.getMessage());
+			showError($("Update Error"),
+				$("Failed to update meal: %s", e.getMessage()));
 		} catch (NumberFormatException e) {
-			showError("Invalid Input", "Please check price and stock values.");
+			showError($("Invalid Input"),
+				$("Please check price- and stock values."));
 		}
 	}
 
 	private boolean validateFields() {
 		if (nameField.getText().trim().isEmpty()) {
-			showError("Validation Error", "Meal name is required.");
+			showError($("Input Error"), $("The meal’s name is required."));
 			return false;
 		}
 
 		try {
 			int price = Integer.parseInt(priceField.getText().trim());
 			if (price < 0) {
-				showError("Validation Error", "Price must be positive.");
+				showError($("Input Error"), $("The price must be positive."));
 				return false;
 			}
 		} catch (NumberFormatException e) {
-			showError("Validation Error", "Please enter a valid price.");
+			showError($("Input Error"), $("Please enter a valid price."));
 			return false;
 		}
 
 		try {
 			int stock = Integer.parseInt(stockField.getText().trim());
 			if (stock < 0) {
-				showError("Validation Error", "Stock must be positive.");
+				showError($("Input Error"), $("The stock must be positive."));
 				return false;
 			}
 		} catch (NumberFormatException e) {
-			showError("Validation Error", "Please enter a valid stock number.");
+			showError($("Input Error"), $("Please enter a valid stock number."));
 			return false;
 		}
 
@@ -327,45 +365,64 @@ public class EditMealController {
 
 	private void setupButtonStates() {
 		// Add selection listeners to enable/disable buttons based on table selections
-		setupButtonStateForProductType(burgerTable, availableBurgerTable, updateBurgerBtn, removeBurgerBtn, addBurgerBtn);
-		setupButtonStateForProductType(drinkTable, availableDrinkTable, updateDrinkBtn, removeDrinkBtn, addDrinkBtn);
-		setupButtonStateForProductType(friesTable, availableFriesTable, updateFriesBtn, removeFriesBtn, addFriesBtn);
-		setupButtonStateForProductType(sauceTable, availableSauceTable, updateSauceBtn, removeSauceBtn, addSauceBtn);
-		setupButtonStateForProductType(nuggetTable, availableNuggetTable, updateNuggetBtn, removeNuggetBtn, addNuggetBtn);
-		setupButtonStateForProductType(dessertTable, availableDessertTable, updateDessertBtn, removeDessertBtn, addDessertBtn);
+		setupButtonStateForProductType(
+			burgerTable, availableBurgerTable, updateBurgerBtn,
+			removeBurgerBtn, addBurgerBtn);
+		setupButtonStateForProductType(
+			drinkTable, availableDrinkTable, updateDrinkBtn,
+			removeDrinkBtn, addDrinkBtn);
+		setupButtonStateForProductType(
+			friesTable, availableFriesTable, updateFriesBtn,
+			removeFriesBtn, addFriesBtn);
+		setupButtonStateForProductType(
+			sauceTable, availableSauceTable, updateSauceBtn,
+			removeSauceBtn, addSauceBtn);
+		setupButtonStateForProductType(
+			nuggetTable, availableNuggetTable, updateNuggetBtn,
+			removeNuggetBtn, addNuggetBtn);
+		setupButtonStateForProductType(
+			dessertTable, availableDessertTable, updateDessertBtn,
+			removeDessertBtn, addDessertBtn);
 	}
 
-	private void setupButtonStateForProductType(TableView<MealProduct> mealTable,
-												TableView<AvailableProduct> availableTable,
-												Button updateBtn, Button removeBtn, Button addBtn) {
+	private void setupButtonStateForProductType(
+		TableView<MealProduct> mealTable,
+		TableView<AvailableProduct> availableTable,
+		Button updateBtn, Button removeBtn, Button addBtn
+	) {
 		// Initially disable update and remove buttons
 		updateBtn.setDisable(true);
 		removeBtn.setDisable(true);
 		addBtn.setDisable(true);
 
 		// Enable/disable based on meal table selection
-		mealTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-			boolean hasSelection = newSelection != null;
-			updateBtn.setDisable(!hasSelection);
-			removeBtn.setDisable(!hasSelection);
-		});
+		mealTable.getSelectionModel().selectedItemProperty().addListener(
+			(obs, oldSelection, newSelection) -> {
+				boolean hasSelection = newSelection != null;
+				updateBtn.setDisable(!hasSelection);
+				removeBtn.setDisable(!hasSelection);
+			});
 
 		// Enable/disable add button based on available table selection
-		availableTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-			addBtn.setDisable(newSelection == null);
-		});
+		availableTable.getSelectionModel().selectedItemProperty().addListener(
+			(obs, oldSelection, newSelection) -> {
+				addBtn.setDisable(newSelection == null);
+			});
 	}
 
 	private void setupMealProductTable(TableView<MealProduct> table) {
-		TableColumn<MealProduct, String> nameCol = new TableColumn<>("Name");
+		TableColumn<MealProduct, String> nameCol
+			= new TableColumn<>($("Name"));
 		nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 		nameCol.setPrefWidth(150);
 
-		TableColumn<MealProduct, Integer> countCol = new TableColumn<>("Count");
+		TableColumn<MealProduct, Integer> countCol
+			= new TableColumn<>($("Count"));
 		countCol.setCellValueFactory(new PropertyValueFactory<>("count"));
 		countCol.setPrefWidth(80);
 
-		TableColumn<MealProduct, Double> priceCol = new TableColumn<>("Price");
+		TableColumn<MealProduct, Integer> priceCol
+			= new TableColumn<>($("Price"));
 		priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
 		priceCol.setPrefWidth(80);
 
@@ -374,20 +431,23 @@ public class EditMealController {
 	}
 
 	private void setupAvailableProductTable(TableView<AvailableProduct> table) {
-		TableColumn<AvailableProduct, String> nameCol = new TableColumn<>("Name");
+		TableColumn<AvailableProduct, String> nameCol
+			= new TableColumn<>($("Name"));
 		nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 		nameCol.setPrefWidth(150);
 
-		TableColumn<AvailableProduct, Double> priceCol = new TableColumn<>("Price");
-		priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
-		priceCol.setPrefWidth(80);
-
-		TableColumn<AvailableProduct, Integer> stockCol = new TableColumn<>("Stock");
+		TableColumn<AvailableProduct, Integer> stockCol
+			= new TableColumn<>($("Stock"));
 		stockCol.setCellValueFactory(new PropertyValueFactory<>("stock"));
 		stockCol.setPrefWidth(80);
 
+		TableColumn<AvailableProduct, Integer> priceCol
+			= new TableColumn<>($("Price"));
+		priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
+		priceCol.setPrefWidth(80);
+
 		table.getColumns().clear();
-		table.getColumns().addAll(nameCol, priceCol, stockCol);
+		table.getColumns().addAll(nameCol, stockCol, priceCol);
 	}
 
 	// Button Action Methods for each product type

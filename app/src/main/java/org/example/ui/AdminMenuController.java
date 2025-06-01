@@ -30,6 +30,7 @@ import javafx.stage.Stage;
 
 import org.example.*;
 import static org.example.Babel.$;
+import static org.example.Babel.C$;
 
 public class AdminMenuController implements Initializable, RefreshableController {
     private DatabaseManager databaseDAO;
@@ -110,7 +111,7 @@ public class AdminMenuController implements Initializable, RefreshableController
     @FXML
     private AnchorPane mealsContent;
     @FXML
-    private Button logoutButton, searchButton;
+    private Button logoutButton, searchButton, searchButton1;
 	@FXML
 	private Label titleLabel, headerLabel, headerLabel1, categoryTypeLabel;
 
@@ -160,9 +161,18 @@ public class AdminMenuController implements Initializable, RefreshableController
 		createProductButton.setText($("Create"));
 		headerLabel.setText($("Product Management"));
 		headerLabel1.setText($("Meal Management"));
+		logoutButton.setText($("Logout"));
 		mealDeleteButton.setText($("Delete"));
+		mealDescriptionColumn.setText($("Description"));
+		mealDescriptionSwedishColumn.setText($("Description (Swedish)"));
+		mealDietColumn.setText($("Diet Restriction"));
 		mealEditButton.setText($("Edit"));
-		mealSearchField.setPromptText($("Enter meal name to search"));
+		mealIdColumn.setText($("ID"));
+		mealNameColumn.setText(C$("Language Tag", "Name"));
+		mealNameSwedishColumn.setText($("Name (Swedish)"));
+		mealPriceColumn.setText($("Price"));
+		mealSearchField.setPromptText($("Enter a meal name to search"));
+		mealStockColumn.setText($("Stock"));
 		mealsTab.setText($("Meals"));
 		productDeleteButton.setText($("Delete"));
 		productDescriptionColumn.setText($("Description"));
@@ -171,13 +181,14 @@ public class AdminMenuController implements Initializable, RefreshableController
 		productEditButton.setText($("Edit"));
 		productIdColumn.setText($("ID"));
 		productImageColumn.setText($("Image"));
-		productNameColumn.setText($("Name"));
+		productNameColumn.setText(C$("Language Tag", "Name"));
 		productNameSwedishColumn.setText($("Name (Swedish)"));
 		productPriceColumn.setText($("Price"));
-		productSearchField.setPromptText($("Enter product name to search"));
+		productSearchField.setPromptText($("Enter a product name to search"));
 		productStockColumn.setText($("Stock"));
 		productsTab.setText($("Products"));
 		searchButton.setText($("Search"));
+		searchButton1.setText($("Search"));
 		titleLabel.setText($("LeGuin Admin Panel"));
 	}
 
@@ -330,8 +341,8 @@ public class AdminMenuController implements Initializable, RefreshableController
 			$("Vegan"),
 			$("Gluten-Free")
         );
-        productTypeComboBox.setItems(categories);
-        productTypeComboBox.setValue($("All Meals"));
+        mealTypeComboBox.setItems(categories);
+        mealTypeComboBox.setValue($("All Meals"));
     }
 
     private void loadAllMeals() {

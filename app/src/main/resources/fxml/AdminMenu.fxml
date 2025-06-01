@@ -39,7 +39,7 @@
 						</Label>
 						<Region prefHeight="200.0" prefWidth="200.0" />
 						<Region prefHeight="60.0" prefWidth="283.0" />
-						<Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" prefHeight="54.0" prefWidth="152.0" style="-fx-background-color: #E53935; -fx-text-fill: white;" text="Logout">
+						<Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" prefHeight="54.0" prefWidth="152.0" style="-fx-background-color: #E53935; -fx-text-fill: white;">
 							<font>
 								<Font size="19.0" />
 							</font>
@@ -120,20 +120,20 @@
 										</Label>
 										<ComboBox fx:id="mealTypeComboBox" prefHeight="45.0" prefWidth="220.0" />
 										<TextField fx:id="mealSearchField" prefHeight="45.0" prefWidth="500.0" />
-										<Button mnemonicParsing="false" onAction="#handleMealSearch" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white;" text="Search" />
+										<Button fx:id="searchButton1" mnemonicParsing="false" onAction="#handleMealSearch" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #42A5F5; -fx-text-fill: white;" />
 										<Button fx:id="createMealButton" mnemonicParsing="false" onAction="#handleCreateMeal" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #009688; -fx-text-fill: white;" />
 									</children>
 								</HBox>
 								<TableView fx:id="mealTable" layoutX="100.0" layoutY="190.0" prefHeight="662.0" prefWidth="1650.0">
 									<columns>
-										<TableColumn fx:id="mealIdColumn" prefWidth="100.0" text="ID" />
-										<TableColumn fx:id="mealNameColumn" prefWidth="230.0" text="Name" />
-										<TableColumn fx:id="mealNameSwedishColumn" prefWidth="230.0" text="Name (Swedish)" />
-										<TableColumn fx:id="mealDescriptionColumn" prefWidth="280.0" text="Description" />
-										<TableColumn fx:id="mealDescriptionSwedishColumn" prefWidth="320.0" text="Description (Swedish)" />
-										<TableColumn fx:id="mealPriceColumn" prefWidth="120.0" text="Price" />
-										<TableColumn fx:id="mealStockColumn" prefWidth="100.0" text="Stock" />
-										<TableColumn fx:id="mealDietColumn" prefWidth="200.0" text="Diet Restriction" />
+										<TableColumn fx:id="mealIdColumn" prefWidth="100.0" />
+										<TableColumn fx:id="mealNameColumn" prefWidth="230.0" />
+										<TableColumn fx:id="mealNameSwedishColumn" prefWidth="230.0" />
+										<TableColumn fx:id="mealDescriptionColumn" prefWidth="280.0" />
+										<TableColumn fx:id="mealDescriptionSwedishColumn" prefWidth="320.0" />
+										<TableColumn fx:id="mealPriceColumn" prefWidth="120.0" />
+										<TableColumn fx:id="mealStockColumn" prefWidth="100.0" />
+										<TableColumn fx:id="mealDietColumn" prefWidth="200.0" />
 									</columns>
 								</TableView>
 								<HBox alignment="CENTER_RIGHT" layoutX="50.0" layoutY="856.0" prefHeight="60.0" prefWidth="1650.0" spacing="25.0">
