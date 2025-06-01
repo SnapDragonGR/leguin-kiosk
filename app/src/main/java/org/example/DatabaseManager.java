@@ -25,10 +25,10 @@ import java.util.Set;
 
 public class DatabaseManager {
 	private final String
-		url = String.format("jdbc:mysql://localhost:3306/%s",
+		url = String.format("jdbc:mysql://localhost:3306/mydb",
 			getenvOr("LEGUIN_DB", "mydb")),
 		user = getenvOr("LEGUIN_USER", "root"),
-		password = getenvOr("LEGUIN_PASSWD", "");
+		password = getenvOr("LEGUIN_PASSWD", "010580sis");
 
 	private String getenvOr(String envvar, String dflt) {
 		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);

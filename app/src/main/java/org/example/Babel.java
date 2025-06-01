@@ -6,9 +6,8 @@ import java.util.*;
 public class Babel {
 	private static Language lang = Language.EN;
 	private static HashMap<String, String> map;
-	private static final Locale enLoc = Locale.of("en", "UK");
-	private static final Locale svLoc = Locale.of("sv", "SE");
-
+	private static final Locale enLoc = new Locale("en", "UK");
+	private static final Locale svLoc = new Locale("sv", "SE");
 	public enum Language {
 		EN, SV;
 
