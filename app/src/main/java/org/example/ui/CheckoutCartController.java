@@ -1,19 +1,25 @@
 package org.example.ui;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
-import javafx.event.ActionEvent;
+import static org.example.Babel.$;
+import org.example.Cart;
+import org.example.Item;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.*;
 import javafx.scene.Parent;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.text.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.util.Pair;
-
-import org.example.*;
-import static org.example.Babel.$;
 
 public class CheckoutCartController {
 	@FXML private VBox vboxItems;
@@ -82,6 +88,8 @@ public class CheckoutCartController {
 
 			Button addBtn = new Button("+");
 			Button delBtn = new Button("−");
+			Button modifyBtn = null;
+			
 			String buttonStyle = """
 				-fx-background-color: #2196F3;
 				-fx-background-radius: 15;
@@ -91,7 +99,8 @@ public class CheckoutCartController {
 			""";
 			addBtn.setStyle(buttonStyle);
 			delBtn.setStyle(buttonStyle);
-
+			
+		
 			Label price = new Label("");
 			price.setStyle("""
 				-fx-fill: #828282;
@@ -109,8 +118,18 @@ public class CheckoutCartController {
 				quantityBtn.setText($("%,d", ent.getValue()));
 				onItemChange.run();
 			});
-
-			row1.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
+			if(i.getCategory().equals("burger")){
+				modifyBtn = new Button("M");
+				modifyBtn.setStyle(buttonStyle);
+				modifyBtn.setOnAction(e -> {
+					SceneManager.getInstance().goToModify(i);	
+					
+					
+					
+					onItemChange.run();
+				});
+			}	
+			row1.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn, modifyBtn);
 			row.getChildren().addAll(row1, price);
 			vboxItems.getChildren().add(row);
 		}
@@ -139,5 +158,24 @@ public class CheckoutCartController {
 	@FXML
 	private void handleHome() {
 		SceneManager.getInstance().goHome();
+	}
+	public static Item findBaseItem(Item modifiedItem) {
+		// If this is already a base item (no modified ID)
+		if (!modifiedItem.ID.contains("-mod-")) {
+			return modifiedItem;
+		}
+		
+		// Extract the base ID (everything before "-mod-")
+		String baseID = modifiedItem.ID.split("-mod-")[0];
+		
+		// Search through all items in the cart for a matching base item
+		for (Item item : Cart.getInstance().items.keySet()) {
+			if (item.ID.equals(baseID) && !item.ID.contains("-mod-")) {
+				return item;
+			}
+		}
+		
+		// If no base item found, return the modified item itself
+		return modifiedItem;
 	}
 }

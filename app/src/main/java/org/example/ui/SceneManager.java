@@ -70,6 +70,8 @@ public class SceneManager {
 	private static final String ITEM_DETAILS_SCREEN = "itemDetails";
 	private static final String ITEM_SCREEN = "item";
 	private static final String WELCOME_SCREEN = "welcome";
+	public final String MODIFY_SCREEN = "modify";
+	public final String CART_SCREEN = "cart";
 
 	// Saved fields for going back to old screens
 	private String displayNameSave, tableNameSave;
@@ -192,11 +194,26 @@ public class SceneManager {
 			c.setRootAndPreviousView(mainContainer, (Parent)mainContainer.getCenter());
 			c.initialize();
 			mainContainer.setCenter(root);
+			updateHistory(CART_SCREEN);
 		} catch (Exception e) {
 			System.err.println("Error loading checkout cart screen: " + e.getMessage());
 			e.printStackTrace();
 		}
 	}
+	public void goToModify(Item item) {
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ModifyPage.fxml"));
+            Parent root = loader.load();
+            ModifyPageController con = loader.getController();
+            con.setupItem(item);
+            mainContainer.setCenter(root);
+			updateHistory(MODIFY_SCREEN);
+        } catch (IOException e) {
+            System.err.println("Error loading modify page: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 
 	private void updateHistory(String screen) {
 		if (currentScreen.equals(screen))
@@ -222,6 +239,9 @@ public class SceneManager {
 		case ITEM_SCREEN:
 			goToItemScreen(displayNameSave, tableNameSave);
 			break;
+		case CART_SCREEN:
+			goToCheckoutCart();
+
 		case ITEM_DETAILS_SCREEN:
 			// TODO: Reconstruct the previous item screen state.  This would
 			// require storing additional state information.  For now fallback

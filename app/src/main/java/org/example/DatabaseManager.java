@@ -25,10 +25,11 @@ import java.util.Set;
 
 public class DatabaseManager {
 	private final String
-		url = String.format("jdbc:mysql://127.0.0.1:3306/%s",
+		url = String.format("jdbc:mysql://localhost:3306/%s",
 			getenvOr("LEGUIN_DB", "mydb")),
 		user = getenvOr("LEGUIN_USER", "root"),
 		password = getenvOr("LEGUIN_PASSWD", "");
+
 
 	private String getenvOr(String envvar, String dflt) {
 		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);
@@ -830,4 +831,110 @@ public class DatabaseManager {
             m.put(tableName + "_id", product.getProductId());
         }
 	}
+    
+    //Modify loader for burger and its ingredients
+    public Map<Item, Map<Item, Integer>> loadBurgerStructureOptions() {
+        Map<Item, Map<Item, Integer>> burgerStructure = new HashMap<>();
+        Map<String, Item> burgerIdToBurgerItem = new HashMap<>();
+
+        try (Connection conn = getConnection()) {
+            String burgerQuery = "SELECT b.*, br.* FROM burger b " +
+                            "JOIN bread br ON b.bread_id = br.bread_id";
+            try (PreparedStatement stmt = conn.prepareStatement(burgerQuery)) {
+                ResultSet rs = stmt.executeQuery();
+                while (rs.next()) {
+                    String burgerId = String.valueOf(rs.getInt("burger_id"));
+                    
+                    Item burgerItem = new Item(
+                        burgerId,
+                        rs.getString("burger_name"),
+                        rs.getString("burger_name_swedish"),
+                        rs.getString("burger_description"),
+                        rs.getString("burger_description_swedish"),
+                        rs.getInt("burger_price"),
+                        rs.getString("burger_diet_restriction"),
+                        rs.getInt("burger_stock"),
+                        "burger"
+                    );
+                    
+                    Item breadItem = new Item(
+                        String.valueOf(rs.getInt("bread_id")),
+                        rs.getString("bread_name"),
+                        rs.getString("bread_name_swedish"),
+                        rs.getString("bread_description"),
+                        rs.getString("bread_description_swedish"),
+                        rs.getInt("bread_price"),
+                        rs.getString("bread_diet_restriction"),
+                        rs.getInt("bread_stock"),
+                        "bread"
+                    );
+                    
+                    burgerIdToBurgerItem.put(burgerId, burgerItem);
+                    
+                    // Initialize with empty map - bread will be added in loadIngredientsIntoItemStructure
+                    burgerStructure.put(burgerItem, new HashMap<>());
+                }
+            }
+
+            // Now load all ingredients including bread
+            String breadQuery = "SELECT b.burger_id, br.*, 1 as bread_count " +
+                            "FROM burger b JOIN bread br ON b.bread_id = br.bread_id";
+            loadIngredientsIntoItemStructure(conn, breadQuery, "bread", "burger_id", burgerStructure, burgerIdToBurgerItem);
+
+            String meatQuery = "SELECT m.*, bm.burger_id, bm.burger_meat_count AS meat_count FROM meat m " +
+                            "JOIN burger_meat bm ON m.meat_id = bm.meat_id";
+            loadIngredientsIntoItemStructure(conn, meatQuery, "meat", "burger_id", burgerStructure, burgerIdToBurgerItem);
+
+            String vegQuery = "SELECT v.*, bv.burger_id, bv.burger_vegetable_count AS vegetable_count FROM vegetable v " +
+                            "JOIN burger_vegetable bv ON v.vegetable_id = bv.vegetable_id";
+            loadIngredientsIntoItemStructure(conn, vegQuery, "vegetable", "burger_id", burgerStructure, burgerIdToBurgerItem);
+
+            String sauceQuery = "SELECT s.*, bs.burger_id, bs.burger_sauce_count AS sauce_count FROM sauce s " +
+                            "JOIN burger_sauce bs ON s.sauce_id = bs.sauce_id";
+            loadIngredientsIntoItemStructure(conn, sauceQuery, "sauce", "burger_id", burgerStructure, burgerIdToBurgerItem);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return burgerStructure;
+    }
+
+    private void loadIngredientsIntoItemStructure(
+    Connection conn,
+    String query,
+    String itemType,
+    String parentIdColumn,
+    Map<Item, Map<Item, Integer>> itemStructure,
+    Map<String, Item> parentIdToParentItem
+) throws SQLException {
+    try (PreparedStatement stmt = conn.prepareStatement(query)) {
+        ResultSet rs = stmt.executeQuery();
+        while (rs.next()) {
+            String parentId = String.valueOf(rs.getInt(parentIdColumn));
+            Item parentItem = parentIdToParentItem.get(parentId);
+
+            if (parentItem == null) continue;
+
+            int count = rs.getInt(itemType + "_count");
+            Item ingredient = new Item(
+                String.valueOf(rs.getInt(itemType + "_id")),
+                rs.getString(itemType + "_name"),
+                rs.getString(itemType + "_name_swedish"),
+                rs.getString(itemType + "_description"),
+                rs.getString(itemType + "_description_swedish"),
+                rs.getInt(itemType + "_price"),
+                rs.getString(itemType + "_diet_restriction"),
+                rs.getInt(itemType + "_stock"),
+                itemType
+            );
+
+            // Get or create the ingredient map
+            Map<Item, Integer> ingredientMap = itemStructure.computeIfAbsent(
+                parentItem, k -> new HashMap<>());
+            ingredientMap.put(ingredient, count);
+        }
+    }
+}
+
 }
