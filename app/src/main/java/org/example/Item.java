@@ -51,7 +51,7 @@ public class Item {
 
 	public static int compare(Item x, Item y) {
 		return Collator
-			.getInstance(Babel.locale())
+			.getInstance(Babel.language().locale())
 			.compare(x.getName(), y.getName());
 	}
 

@@ -30,7 +30,6 @@ import javafx.stage.Stage;
 
 import org.example.*;
 import static org.example.Babel.$;
-import static org.example.Babel.C$;
 
 public class AdminMenuController implements Initializable, RefreshableController {
     private DatabaseManager databaseDAO;
@@ -163,25 +162,25 @@ public class AdminMenuController implements Initializable, RefreshableController
 		headerLabel1.setText($("Meal Management"));
 		logoutButton.setText($("Logout"));
 		mealDeleteButton.setText($("Delete"));
-		mealDescriptionColumn.setText($("Description"));
+		mealDescriptionColumn.setText($("Description (English)"));
 		mealDescriptionSwedishColumn.setText($("Description (Swedish)"));
 		mealDietColumn.setText($("Diet Restriction"));
 		mealEditButton.setText($("Edit"));
 		mealIdColumn.setText($("ID"));
-		mealNameColumn.setText(C$("Language Tag", "Name"));
+		mealNameColumn.setText($("Name (English)"));
 		mealNameSwedishColumn.setText($("Name (Swedish)"));
 		mealPriceColumn.setText($("Price"));
 		mealSearchField.setPromptText($("Enter a meal name to search"));
 		mealStockColumn.setText($("Stock"));
 		mealsTab.setText($("Meals"));
 		productDeleteButton.setText($("Delete"));
-		productDescriptionColumn.setText($("Description"));
+		productDescriptionColumn.setText($("Description (English)"));
 		productDescriptionSwedishColumn.setText($("Description (Swedish)"));
 		productDietColumn.setText($("Diet Restriction"));
 		productEditButton.setText($("Edit"));
 		productIdColumn.setText($("ID"));
 		productImageColumn.setText($("Image"));
-		productNameColumn.setText(C$("Language Tag", "Name"));
+		productNameColumn.setText($("Name (English)"));
 		productNameSwedishColumn.setText($("Name (Swedish)"));
 		productPriceColumn.setText($("Price"));
 		productSearchField.setPromptText($("Enter a product name to search"));

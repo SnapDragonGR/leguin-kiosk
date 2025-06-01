@@ -124,7 +124,10 @@ public class MealAddProductController implements Initializable {
 
             // Create arrays for easier processing
             TextField[] productIdFields = {productId1, productId2, productId3, productId4};
-            ChoiceBox<String>[] productTableChoices = new ChoiceBox[]{productTable1, productTable2, productTable3, productTable4};
+            ChoiceBox[] productTableChoices = new ChoiceBox[]{
+				productTable1, productTable2,
+				productTable3, productTable4
+			};
 
             for (int i = 0; i < productIdFields.length; i++) {
                 String fieldValue = productIdFields[i].getText().trim();
@@ -162,7 +165,7 @@ public class MealAddProductController implements Initializable {
                         } else {
                             // Use the selected table type from the corresponding ChoiceBox
                             productId = Integer.parseInt(fieldValue);
-                            tableType = productTableChoices[i].getValue();
+                            tableType = (String)productTableChoices[i].getValue();
 
                             if (tableType == null || tableType.isEmpty()) {
                                 showAlert(Alert.AlertType.WARNING, "No Table Selected",

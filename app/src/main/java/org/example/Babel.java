@@ -12,6 +12,13 @@ public class Babel {
 	public enum Language {
 		EN, SV;
 
+		public Locale locale() {
+			return switch (this) {
+				case EN -> enLoc;
+				case SV -> svLoc;
+			};
+		}
+
 		public Language other() {
 			return switch (this) {
 				case EN -> SV;
@@ -46,10 +53,6 @@ public class Babel {
 		return lang;
 	}
 
-	public static Locale locale() {
-		return lang == Language.SV ? svLoc : enLoc;
-	}
-
 	public static void toggle() {
 		lang = lang.other();
 	}
@@ -57,32 +60,8 @@ public class Babel {
 	public static String $(String fmt, Object... args) {
 		if (!map.containsKey(fmt))
 			System.err.printf("Missing translation for ‘%s’.\n", fmt);
-
-		Locale loc = switch (lang) {
-			case Language.EN -> enLoc;
-			case Language.SV -> svLoc;
-		};
 		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
-
-		return String.format(loc, fmt, args);
-	}
-
-	public static String C$(String ctx, String fmt, Object... args) {
-		String key = String.format("[%s]%s", ctx, fmt);
-		if (!map.containsKey(key)) {
-			System.err.printf(
-				"Missing translation for ‘%s’; attempting fallback.\n", key);
-			return $(fmt, args);
-		}
-
-		Locale loc = switch (lang) {
-			case Language.EN -> enLoc;
-			case Language.SV -> svLoc;
-		};
-		if (lang == Language.SV)
-			fmt = map.get(key);
-
-		return String.format(loc, fmt, args);
+		return String.format(lang.locale(), fmt, args);
 	}
 }
