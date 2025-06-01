@@ -4,7 +4,7 @@ import java.sql.*;
 import java.util.*;
 
 public class Babel {
-	private static Language lang = Language.EN;
+	private static Language lang = Language.SV;
 	private static HashMap<String, String> map;
 	private static final Locale enLoc = new Locale("en", "UK");
 	private static final Locale svLoc = new Locale("sv", "SE");
@@ -54,14 +54,34 @@ public class Babel {
 	}
 
 	public static String $(String fmt, Object... args) {
-
-		if (map == null) {
-			throw new IllegalStateException("Babel not initialized. Call Babel.initialize(conn) first.");
-		}
 		if (!map.containsKey(fmt))
 			System.err.printf("Missing translation for ‘%s’.\n", fmt);
+
+		Locale loc = switch (lang) {
+			case EN -> enLoc;
+			case SV -> svLoc;
+		};
 		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
-		return String.format(lang == Language.SV ? svLoc : enLoc, fmt, args);
+
+		return String.format(loc, fmt, args);
+	}
+
+	public static String C$(String ctx, String fmt, Object... args) {
+		String key = String.format("[%s]%s", ctx, fmt);
+		if (!map.containsKey(key)) {
+			System.err.printf(
+				"Missing translation for ‘%s’; attempting fallback.\n", key);
+			return $(fmt, args);
+		}
+
+		Locale loc = switch (lang) {
+			case EN -> enLoc;
+			case SV -> svLoc;
+		};
+		if (lang == Language.SV)
+			fmt = map.get(key);
+
+		return String.format(loc, fmt, args);
 	}
 }

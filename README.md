@@ -54,14 +54,19 @@ SOURCE db/populate-db.sql;
 Once the database is setup, you want to run the project using Gradle and
 the afformentioned environment variables.  You can additionally set the
 `LEGUIN_EMAIL_PASSWD` environment variable if you want to enable email
-support¹.
+support¹, and `LEGUIN_DB` if you are using a database name that isn’t
+`mydb`.
 
 ```
 $ LEGUIN_USER=thomas                    \
   LEGUIN_PASSWD=69                      \
+  LEGUIN_DB=backup-database             \
   LEGUIN_EMAIL_PASSWD=strong-and-secure \
   ./gradlew run
 ```
+
+The default username and password for the admin interface are ‘admin’ and
+‘69’ respectively.
 
 ---
 ¹ The email addresses, host, port, etc. are all hardcoded.
