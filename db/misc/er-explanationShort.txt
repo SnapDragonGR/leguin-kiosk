@@ -1,0 +1,14 @@
+Database structure
+We tried to keep the database as modular as possible, to allow for a wide range of
+expansions later without the need to change the structure of the database. The
+structure is made up of 3 different types of elements. Firstly we have so called concrete
+products like drinks and fries, these are just simply products we sell, they also have
+numerous attributes like name and price. Secondly, we have the “complex” products,
+these are burgers, and meals. We consider them different from the others, because they
+have other products in them. Like a burger can have different sauces, meats, so to be
+efficient and modular we don’t store these as attributes of the burger instead we have
+junction tables with the id of a certain burger and the id of the other item, like the sauce.
+Similarly the meal contains items like drinks, fries and burgers so there are a lot of
+junction tables. Lastly, we have 2 standalone tables, the admin table which just stores
+the admin username and password for logging into the admin panel, and the cart which
+stores purchases.
