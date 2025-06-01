@@ -830,7 +830,14 @@ public class AdminMenuController implements Initializable, RefreshableController
             this.image = image; // Set the image
         }
 
-        // Keep all existing getters...
+		public String getMeal$Name() {
+			return switch (Babel.language()) {
+				case Babel.Language.EN -> mealName.get();
+				case Babel.Language.SV -> mealNameSwedish.get();
+			};
+		}
+
+		// Keep all existing getters...
         public String getMealId() { return mealId.get(); }
         public String getMealName() { return mealName.get(); }
         public String getMealNameSwedish() { return mealNameSwedish.get(); }

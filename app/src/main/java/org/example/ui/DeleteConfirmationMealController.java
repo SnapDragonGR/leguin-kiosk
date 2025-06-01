@@ -3,16 +3,17 @@ package org.example.ui;
 import java.sql.SQLException;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class DeleteConfirmationMealController {
 	@FXML private Text confirmText;
-	@FXML private Button confirmButton;
+	@FXML private Button cancelButton, confirmButton;
+	@FXML private Label confirmDeleteLabel;
 
 	private DatabaseManager databaseDAO;
 	private RefreshableController parentController;
@@ -20,12 +21,18 @@ public class DeleteConfirmationMealController {
 
 	public void initialize() {
 		databaseDAO = new DatabaseManager();
+		confirmDeleteLabel.setText($("Confirm Delete Meal"));
+		cancelButton.setText($("Cancel"));
+		confirmButton.setText($("Delete"));
 	}
 
 	public void setMealData(AdminMenuController.MealData mealData) {
 		this.mealData = mealData;
-		confirmText.setText("Are you sure you want to delete the meal '" +
-							mealData.getMealName() + "'?\n\nThis will also remove all associated products.");
+		confirmText.setText(
+			$("""
+Are you sure you want to delete the meal ‘%s’?
+
+This will also remove all associated products.""", mealData.getMeal$Name()));
 	}
 
 	public void setParentController(RefreshableController parentController) {
@@ -36,23 +43,19 @@ public class DeleteConfirmationMealController {
 	private void handleConfirm() {
 		try {
 			databaseDAO.deleteMealCompletely(mealData.getActualMealId());
-
-			showInfo("Success", "Meal deleted successfully.");
-
-			if (parentController != null) {
+			showInfo($("Success"), $("Meal deleted successfully!"));
+			if (parentController != null)
 				parentController.refreshTable();
-			}
-
 			handleCancel();
-
 		} catch (SQLException e) {
-			showError("Deletion Error", "Failed to delete meal: " + e.getMessage());
+			showError($("Error"),
+				$("Failed to delete meal: %s", e.getMessage()));
 		}
 	}
 
 	@FXML
 	private void handleCancel() {
-		Stage stage = (Stage) confirmText.getScene().getWindow();
+		Stage stage = (Stage)confirmText.getScene().getWindow();
 		stage.close();
 	}
 

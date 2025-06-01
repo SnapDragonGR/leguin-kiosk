@@ -11,10 +11,12 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import org.example.*;
+import static org.example.Babel.$;
 
 public class DeleteConfirmationController {
+	@FXML private Button confirmButton, cancelButton;
+	@FXML private Label confirmDeleteLabel;
 	@FXML private Text confirmText;
-	@FXML private Button confirmButton;
 
 	private String tableName;
 	private int productId;
@@ -24,7 +26,11 @@ public class DeleteConfirmationController {
 	public void initData(String tableName, int id, String productName) {
 		this.tableName = tableName;
 		this.productId = id;
-		confirmText.setText("Are you sure you want to delete \"" + productName + "\" (ID: " + id + ")?");
+		confirmDeleteLabel.setText($("Confirm Delete"));
+		confirmButton.setText("Delete");
+		cancelButton.setText("Cancel");
+		confirmText.setText(
+			$("Are you sure you want to delete ‘%s’ (ID: %d)?", productName, id));
 	}
 
 	public void setParentController(ProductSearchController parentController) {
@@ -37,7 +43,7 @@ public class DeleteConfirmationController {
 			// Execute deletion
 			dao.deleteProduct(tableName, tableName + "_id", productId);
 
-			showSuccessDialog("Product deleted successfully!");
+			showSuccessDialog($("Product deleted successfully!"));
 			if (parentController != null)
 				parentController.refreshTable();
 
@@ -45,7 +51,7 @@ public class DeleteConfirmationController {
 			Stage stage = (Stage)confirmButton.getScene().getWindow();
 			stage.close();
 		} catch (SQLException e) {
-			showErrorDialog("Failed to delete product: " + e.getMessage());
+			showErrorDialog($("Failed to delete product: %s", e.getMessage()));
 		}
 	}
 
@@ -57,16 +63,16 @@ public class DeleteConfirmationController {
 
 	private void showErrorDialog(String message) {
 		Alert a = new Alert(AlertType.ERROR);
-		a.setTitle("Error");
-		a.setHeaderText("Delete Operation Failed");
+		a.setTitle($("Error"));
+		a.setHeaderText($("Delete Operation Failed"));
 		a.setContentText(message);
 		a.showAndWait();
 	}
 
 	private void showSuccessDialog(String message) {
 		Alert a = new Alert(AlertType.INFORMATION);
-		a.setTitle("Success");
-		a.setHeaderText("Delete Operation Completed");
+		a.setTitle($("Success"));
+		a.setHeaderText($("Delete Operation Completed"));
 		a.setContentText(message);
 		a.showAndWait();
 	}

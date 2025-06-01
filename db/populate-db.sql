@@ -113,7 +113,7 @@ INSERT IGNORE INTO meal (
    '2 burgers, fries, and 2 drinks', '2 burgare, pommes, och 2 drycker',
    NULL, 140, 10, 0, '/images/meals/family-meal.png'),
   (3, 'Juggernaut Meal', 'Långtradaremåltid',
-   '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, and 4 drycker',
+   '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, och 4 drycker',
    NULL, 69420, 2, 0, '/images/meals/family-meal.png');
 
 INSERT IGNORE INTO nugget (
@@ -245,6 +245,10 @@ INSERT IGNORE INTO translations (
    'Misslyckades med att uppdatera måltiden: %s.'),
   ('Failed to update product count: %s',
    'Misslyckades med att uppdatera produktantal: %s'),
+  ('Failed to delete product: %s',
+   'Misslyckades med att radera produkten: %s'),
+  ('Failed to delete meal: %s',
+   'Misslyckades med att radera måltiden: %s'),
   ('Final Price', 'Slutpris'),
   ('Fries Menu', 'Pommesmeny'),
   ('Fries', 'Pommes'),
@@ -303,6 +307,15 @@ INSERT IGNORE INTO translations (
    'Produkten har tagits bort från måltiden!'),
   ('Products in Meal:', 'Produkter i måltiden:'),
   ('Products', 'Produkter'),
+  ('Product deleted successfully!', 'Produkten har raderats!'),
+  ('Meal deleted successfully!', 'Måltiden har raderats!'),
+  ('Confirm Delete Meal', 'Bekräfta borttagning av måltid'),
+  ('Are you sure you want to delete the meal ‘%s’?
+
+This will also remove all associated products.',
+  'Är du säker på att du vill ta bort måltiden ”%s”?
+
+Detta kommer även att ta bort alla tillhörande produkter.'),
   ('Regular Size', 'Vanlig storlek'),
   ('Remove Product', 'Ta bort produkt'),
   ('Remove ‘%s’ from the meal?', 'Ta bort ”%s” från måltiden?'),
@@ -338,11 +351,15 @@ INSERT IGNORE INTO translations (
   ('Vegan', 'Vegansk'),
   ('Vegetarian', 'Vegetarisk'),
   ('View Cart', 'Visa varukorgen'),
+  ('Are you sure you want to delete ‘%s’ (ID: %d)?',
+   'Är du säker på att du vill ta bort ”%s” (ID: %d)?'),
   ('View Product', 'Visa produkt'),
   ('View Products', 'Visa produkter'),
   ('We don’t compete, we complete!', 'Vi tävlar ej, vi fullföljer!'),
   ('Welcome to Le Guin’s Burgers!',
    'Välkommen till Le Guins Burgare!'),
+  ('Delete Operation Failed', 'Raderingsåtgärden misslyckades'),
+  ('Delete Operation Completed', 'Raderingsåtgärden är slutförd'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
    '© 2025 Le Guins Burgare. Alla rättigheter förbehållna.'),
   ('← Add', '← Tillägga');
