@@ -20,6 +20,41 @@ kiosks!  Our kiosks include a simple-to-use UI, multilingual support, and
 more while also containing a full-featured administrator UI for
 administering products.
 
+## Features
+
+The Le Guin Burger Kiosk supports the following functionality:
+
+- Dine in or takeout
+- Multilingual support
+  - Currently has first-class support for English and Swedish, but can be
+    easily extended to even more languages
+  - Includes proper formatting of numbers (e.g. 1,234,567.89 vs
+    1.234.567,89)
+- Navigate categories
+- Navigate items within a category
+- View item details, a picture, description, price, and dietary
+  requirements
+- Add products to your cart
+  - Includes a slight delay to avoid over-adding to the cart
+- Tracking of item stocks, to avoid overselling
+- View your cart
+  - The quantity of each item can be edited in the meantime
+- Pay with either cash or card!
+- Call for support from an employee
+  - Plays music!
+  - Sends the staff an informational email
+- Sends the order to restaurant staff via email
+
+The Le Guin Burger Kiosk also has a built-in administrator UI for
+handling your product listing!  It supports the following functionality:
+
+- Adding new products and meals
+- Editing existing products and meals
+- Deleting products and meals
+- Password-protected login
+  - Credentials are hashed using SHA-256
+  - Failed logins have a 1 second delay to avoid brute-force attacks
+
 ## Usage Instructions
 
 To run the kiosk, you first need to setup your MySQL database.  The
