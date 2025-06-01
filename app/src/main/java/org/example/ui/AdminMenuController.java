@@ -458,15 +458,19 @@ public class AdminMenuController implements Initializable, RefreshableController
                 int stock = ((Number) row.get(tableName + "_stock")).intValue();
                 String dietRestriction = (String) row.get(tableName + "_diet_restriction");
 
-                // Use a different variable name
                 String productSize = "";
                 Object sizeObj = row.get(tableName + "_size");
                 if (sizeObj != null) {
                     productSize = (String) sizeObj;
                 }
 
-                boolean hasImage = getClass().getResource("/images/" +
-                    name.toLowerCase().replace(" ", "-") + ".png") != null;
+                // Simplified image check - just look for byte array
+                boolean hasImage = false;
+                Object imageObj = row.get(tableName + "_image");
+                if (imageObj instanceof byte[]) {
+                    byte[] imageBytes = (byte[]) imageObj;
+                    hasImage = imageBytes != null && imageBytes.length > 0;
+                }
 
                 items.add(new ProductItem(
                     tableName, id, name, nameSwedish, description,
