@@ -69,6 +69,7 @@ $ LEGUIN_USER=thomas                    \
 ## Directory Structure
 
 ```
+$ tree -d --gitignore -I gradle
 .
 ├── app
 │   └── src
