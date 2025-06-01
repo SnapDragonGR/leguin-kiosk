@@ -46,7 +46,7 @@ public class CheckoutController {
 			cardButton.setDisable(true);
 			orderLabel.setVisible(true);
 			autoReturn.playFromStart();
-
+			sendOrder(orderNumber);
 			for (var p : cart.items.entrySet()) {
 				Item i = p.getKey();
 				new DatabaseManager().setStock(i, i.stock - p.getValue());
@@ -63,6 +63,27 @@ public class CheckoutController {
 			thanksLabel.setText($("Thank you! Follow the instructions on the terminal."));
 			onCheckout.run();
 		});
+	}
+
+	private void sendOrder(int num) {
+		Cart cart = Cart.getInstance();
+		StringBuilder bob = new StringBuilder(); /* Bob the String Builder */
+
+		bob.append("A new order has been received containing the following:\n");
+		for (var p : cart.items.entrySet()) {
+			bob.append(String.format(Babel.Language.EN.locale(), "- %,d × %s\n",
+				p.getValue(), p.getKey().getEnglishName()));
+		}
+
+		bob.append("\nEn ny beställning har mottagits innehållande följande:\n");
+		for (var p : cart.items.entrySet()) {
+			bob.append(String.format(Babel.Language.SV.locale(), "- %,d × %s\n",
+				p.getValue(), p.getKey().getSwedishName()));
+		}
+
+		Mailer.send(
+			String.format("Order Number %04d — Ordernummer %04d", num, num),
+			bob.toString());
 	}
 
 	@FXML

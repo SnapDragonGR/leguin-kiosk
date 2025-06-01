@@ -39,7 +39,6 @@ public class Mailer {
 			message.setSubject(subject);
 			message.setText(body);
 			Transport.send(message);
-			System.out.println("Email sent!");
 		} catch (MessagingException e) {
 			e.printStackTrace();
 		}

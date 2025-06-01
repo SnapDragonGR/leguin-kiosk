@@ -66,6 +66,10 @@ public class Item {
 		return this.name;
 	}
 
+	public String getSwedishName() {
+		return this.swedishName;
+	}
+
 	public String getDescription() {
 		return Babel.language() == Babel.Language.EN
 			? this.description : this.swedishDescription;
