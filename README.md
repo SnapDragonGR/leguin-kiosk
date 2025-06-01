@@ -39,6 +39,18 @@ $ # The environment variables are the credentials to your database
 $ LEGUIN_USER=thomas LEGUIN_PASSWD=69 ./db/setup
 ```
 
+If you cannot use the above script for whatever reason, you will want to
+login to your database server and run the following code (note that your
+specific database may use a slightly different SQL dialect):
+
+```sql
+DROP DATABASE `mydb`;  -- If you have an existing DB
+CREATE DATABASE `mydb`;
+USE `mydb`;
+SOURCE db/create-tables.sql;
+SOURCE db/populate-db.sql;
+```
+
 Once the database is setup, you want to run the project using gradle and
 the afformentioned environment variables.  You can additionally set the
 `LEGUIN_EMAIL_PASSWD` environment variable if you want to enable email
