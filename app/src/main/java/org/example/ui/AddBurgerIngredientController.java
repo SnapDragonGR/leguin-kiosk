@@ -333,12 +333,6 @@ public class AddBurgerIngredientController implements Initializable {
         }
     }
 
-    // New method to handle Cancel button
-    @FXML
-    void handleCancel(ActionEvent event) {
-        closeWindow();
-    }
-
     // Helper method to close the current window
     private void closeWindow() {
         try {

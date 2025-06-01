@@ -118,7 +118,6 @@ public class MealAddProductController implements Initializable {
 
     @FXML
     public void handleAddMealProduct(ActionEvent event) {
-        System.out.println("=== handleAddMealProduct called ===");
         try {
             boolean anySuccess = false;
             Set<String> processedProducts = new HashSet<>(); // Track "table-id" combinations
@@ -189,7 +188,6 @@ public class MealAddProductController implements Initializable {
                         }
 
                         processedProducts.add(productKey);
-                        System.out.println("Processing: " + productKey);
 
                         if (addProductToMealFromTable(productId, tableType)) {
                             anySuccess = true;
@@ -217,13 +215,6 @@ public class MealAddProductController implements Initializable {
         } catch (Exception e) {
             showAlert(Alert.AlertType.ERROR, "Error", "An error occurred: " + e.getMessage());
         }
-        System.out.println("=== End of handleAddMealProduct ===");
-    }
-
-    // New method to handle Cancel button
-    @FXML
-    public void handleCancel(ActionEvent event) {
-        closeWindow();
     }
 
     // Helper method to close the current window
@@ -346,7 +337,6 @@ public class MealAddProductController implements Initializable {
         alert.showAndWait();
     }
 
-    // Inner class for table items
     public static class ProductItem {
         private final int id;
         private final String name;
@@ -383,15 +373,14 @@ public class MealAddProductController implements Initializable {
     private boolean addProductToMealFromTable(int productId, String tableType) {
         System.out.println("Adding product ID " + productId + " from table " + tableType + " to meal " + mealId);
 
-        // Verify the product exists in the specified table
         if (!doesProductExist(tableType, productId)) {
             System.out.println("Product ID " + productId + " not found in table " + tableType);
             return false;
         }
 
-        int stock = 1; // Default stock of 1 for each product in the meal
+        int stock = 1;
 
-        // Use the NEW method that accepts productType parameter
+
         return MealsCRUD.addProductToMeal(mealId, productId, stock, tableType);
     }
 
