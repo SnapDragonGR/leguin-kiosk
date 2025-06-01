@@ -88,7 +88,7 @@ INSERT IGNORE INTO drink (
    'Lemon-lime soda', '330 ml', 'Citron-lime soda',
    '/images/drinks/sprite.png'),
   (4, 'Palestine Cola', 'Palestina Cola',
-  12, NULL, 1948,
+  12, NULL, 1,
   'Refreshing cola. All proceeds go to Gaza.',
   '330 ml',
   'Uppfriskande cola. Alla intäkter går till Gaza.',
