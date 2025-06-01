@@ -77,16 +77,22 @@ INSERT IGNORE INTO drink (
 ) VALUES
   (1, 'Coca-Cola',  'Coca-Cola',
    15, NULL, 50,
-   'Classic Coke', '330 ml', 'Klassisk Coke',
+   'Classic Coke', '330 ml', 'Klassisk Coke',
    '/images/drinks/coca_cola.png'),
   (2, 'Fanta',     'Fanta',
    14, NULL, 40,
-   'Orange soda', '330 ml', 'Apelsinsoda',
+   'Orange soda', '330 ml', 'Apelsinsoda',
    '/images/drinks/fanta.png'),
   (3, 'Sprite',     'Sprite',
    14, NULL, 45,
-   'Lemon-lime soda', '330 ml', 'Citron-lime soda',
-   '/images/drinks/sprite.png');
+   'Lemon-lime soda', '330 ml', 'Citron-lime soda',
+   '/images/drinks/sprite.png'),
+  (4, 'Palestine Cola', 'Palestina Cola',
+  12, NULL, 1948,
+  'Refreshing cola. All proceeds go to Gaza.',
+  '330 ml',
+  'Uppfriskande cola. Alla intäkter går till Gaza.',
+  '/images/drinks/palestine-cola/png');
 
 INSERT IGNORE INTO meal (
   meal_id,
