@@ -22,7 +22,6 @@ public class CheckoutCartController {
 	@FXML private Button back, home, checkout;
 
 	private BorderPane root;
-	private Parent previousView;
 
 	private void updateTexts() {
 		titleText.setText($("Order Summary"));
@@ -31,14 +30,8 @@ public class CheckoutCartController {
 		checkout.setText($("Checkout"));
 	}
 
-	public void setRootAndPreviousView(BorderPane root, Parent previousView) {
+	public void setRoot(BorderPane root) {
 		this.root = root;
-		this.previousView = previousView;
-
-		back.setOnAction(e -> {
-			if (this.root != null && this.previousView != null)
-				root.setCenter(previousView);
-		});
 	}
 
 	public void initialize() {
@@ -46,14 +39,6 @@ public class CheckoutCartController {
 
 		vboxItems.getChildren().clear();
 		Cart cart = Cart.getInstance();
-
-		List<Pair<Item, Label>> priceLabels = new ArrayList<>();
-		Runnable onItemChange = () -> {
-			for (var p : priceLabels)
-				p.getValue().setText($("Price: %,d kr", cart.total(p.getKey())));
-			checkout.setDisable(cart.emptyp());
-			totalPrice.setText($("Total Price: %,d kr", cart.total()));
-		};
 
 		for (Map.Entry<Item, Integer> ent : cart.items.entrySet()) {
 			Item i = ent.getKey();
@@ -97,7 +82,14 @@ public class CheckoutCartController {
 				-fx-fill: #828282;
 				-fx-font-size: 16px;
 			""");
-			priceLabels.add(new Pair(i, price));
+
+			Runnable onItemChange = () -> {
+				price.setText($("Price: %,d kr", cart.total(i)));
+				checkout.setDisable(cart.emptyp());
+				totalPrice.setText($("Total Price: %,d kr", cart.total()));
+				addBtn.setDisable(cart.count(i) == i.stock);
+				delBtn.setDisable(cart.count(i) == 0);
+			};
 
 			addBtn.setOnAction(e -> {
 				cart.add(i);
@@ -113,8 +105,8 @@ public class CheckoutCartController {
 			row1.getChildren().addAll(delBtn, nameButton, quantityBtn, addBtn);
 			row.getChildren().addAll(row1, price);
 			vboxItems.getChildren().add(row);
+			onItemChange.run();
 		}
-		onItemChange.run();
 	}
 
 	@FXML
@@ -134,6 +126,11 @@ public class CheckoutCartController {
 			alert.setContentText(e.getMessage());
 			alert.showAndWait();
 		}
+	}
+
+	@FXML
+	private void handleBack() {
+		SceneManager.getInstance().goBack();
 	}
 
 	@FXML

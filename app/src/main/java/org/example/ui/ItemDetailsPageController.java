@@ -2,10 +2,6 @@ package org.example.ui;
 
 import java.io.InputStream;
 
-import static org.example.Babel.$;
-import org.example.Cart;
-import org.example.Item;
-
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,6 +9,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
+
+import org.example.*;
+import static org.example.Babel.$;
 
 public class ItemDetailsPageController {
 	private Item currentItem;
@@ -24,14 +23,6 @@ public class ItemDetailsPageController {
 	@FXML
 	private Button backButton, homeButton, addToCartButton, cartButton;
 
-	private final String addToCartButtonStyle = """
-		-fx-background-color: #4CAF50;
-		-fx-background-radius: 15;
-		-fx-font-size: 24px;
-		-fx-padding: 15 30;
-		-fx-text-fill: white;
-	""";
-
 	@FXML
 	public void initialize() {
 		updateText();
@@ -40,28 +31,28 @@ public class ItemDetailsPageController {
 	private void updateText() {
 		backButton.setText($("Back"));
 		homeButton.setText($("Home"));
-		addToCartButton.setText($("Add to Cart"));
 		cartButton.setText($("View Cart"));
+		addToCartButton.setText("Add to Cart");
+	}
+
+	private void updateAddToCart() {
+		boolean oos = currentItem.stock == Cart.getInstance().count(currentItem);
+		addToCartButton.setText($(oos ? "Out of Stock" : "Add to Cart"));
+		addToCartButton.setDisable(oos);
 	}
 
 	private void setAddedToCartState() {
 		var b = addToCartButton;
-		if (b.isDisabled())
-			return;
 		b.setDisable(true);
-		b.setStyle(addToCartButtonStyle + "-fx-background-color: #388E3C;");
 		b.setText($("Added to Cart!"));
 		PauseTransition pause = new PauseTransition(Duration.seconds(1));
-		pause.setOnFinished(e -> {
-			b.setText($("Add to Cart"));
-			b.setStyle(addToCartButtonStyle);
-			b.setDisable(false);
-		});
+		pause.setOnFinished(e -> updateAddToCart());
 		pause.playFromStart();
 	}
 
 	public void setItem(Item item) {
 		this.currentItem = item;
+		updateAddToCart();
 		nameLabel.setText(item.getName());
 		priceLabel.setText($("%,d kr", item.price));
 
@@ -72,7 +63,6 @@ public class ItemDetailsPageController {
 
 		loadItemImage(item.getEnglishName());
 
-		addToCartButton.setStyle(addToCartButtonStyle);
 		addToCartButton.setOnAction(e -> {
 			Cart.getInstance().add(item);
 			setAddedToCartState();

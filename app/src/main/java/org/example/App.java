@@ -37,7 +37,7 @@ public class App extends Application {
 		DatabaseManager db = new DatabaseManager();
 		Item.loadItems().stream().filter(Predicate.not(Item::hasPicture)).forEach(x -> {
 			System.out.printf("Missing picture for ‘%s’\n", x.getEnglishName());
-			db.loadItemPics(x.getCategory(), x.getEnglishName());
+			db.loadItemPics(x.category, x.getEnglishName());
 		});
 	}
 }

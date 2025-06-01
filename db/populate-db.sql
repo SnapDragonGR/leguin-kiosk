@@ -108,7 +108,7 @@ INSERT IGNORE INTO meal (
    NULL, 140, 10, 0, '/images/meals/family-meal.png'),
   (3, 'Juggernaut Meal', 'Långtradaremåltid',
    '5 burgers, cheesy fries, and 4 drinks', '5 burgare, ostiga pommes, and 4 drycker',
-   NULL, 69420, 1, 0, '/images/meals/family-meal.png');
+   NULL, 69420, 2, 0, '/images/meals/family-meal.png');
 
 INSERT IGNORE INTO nugget (
   nugget_id,
@@ -240,6 +240,7 @@ INSERT IGNORE INTO translations (
   ('Nuggets', 'Nuggets'),
   ('Order #: %04d', 'Ordernummer: %04d'),
   ('Order Summary', 'Ordersammanfattning'),
+  ('Out of Stock', 'Slut i lager'),
   ('Password', 'Lösenord'),
   ('Please select a meal to delete.', 'Vänligen välj en måltid att radera'),
   ('Please select a meal to edit.', 'Vänligen välj en måltid att redigera'),

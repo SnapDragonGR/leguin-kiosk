@@ -34,8 +34,16 @@
 			<Label fx:id="priceLabel"
 				   style="-fx-font-size: 24px; -fx-text-fill: #2196F3; -fx-font-weight: bold;"/>
 
-			<Button fx:id="addToCartButton"
-					style="-fx-font-size: 24px; -fx-padding: 15 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15;"/>
+			<Button
+				fx:id="addToCartButton"
+				style="
+					-fx-background-color: #4CAF50;
+					-fx-background-radius: 15;
+					-fx-font-size: 24px;
+					-fx-padding: 15 30;
+					-fx-text-fill: white;
+				"
+			/>
 		</VBox>
 	</center>
 

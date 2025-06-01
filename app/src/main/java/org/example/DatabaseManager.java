@@ -830,4 +830,18 @@ public class DatabaseManager {
             m.put(tableName + "_id", product.getProductId());
         }
 	}
+
+	public void setStock(Item x, int n) {
+		String qry = String.format(
+			"UPDATE %1$s SET %1$s_stock = ? WHERE %1$s_id = ?;", x.category);
+		try (Connection conn = getConnection();
+			 PreparedStatement ps = conn.prepareStatement(qry)) {
+			ps.setInt(1, n);
+			ps.setString(2, x.id);
+			ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error setting item stock: " + e.getMessage());
+            e.printStackTrace();
+		}
+	}
 }
