@@ -40,6 +40,9 @@ public class AddProductController implements Initializable {
 	private final DatabaseManager dao = new DatabaseManager();
 	private Product lastAddedProduct;
 
+	// Flag to determine size field type based on category
+	private boolean useKidsSize = false;
+
 	private final ObservableList<String> categories = FXCollections.observableArrayList(
 			"bread", "burger", "burger_meat", "burger_sauce", "burger_vegetable",
 			"drink", "fries", "meal", "meal_burger", "meal_drink", "meal_fries",
@@ -48,6 +51,8 @@ public class AddProductController implements Initializable {
 
 	private final String[] dietOptions = {"None", "Vegetarian", "Vegan", "Gluten-Free", "Lactose-Free", "Halal", "Kosher", "Sugar Free"};
 	private final String[] sizeOptions = {"S", "M", "Std", "L", "XL"};
+	private final String[] kidsSizeOptions = {"Small", "Regular", "Large"};
+	private final String[] numericSizeOptions = {"1", "2", "3", "4", "5"};
 
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
@@ -55,9 +60,11 @@ public class AddProductController implements Initializable {
 		categoryField.setValue("burger");
 
 		dietField.setPromptText("e.g., Vegetarian, Vegan, Gluten-Free");
-		sizeField.setPromptText("e.g., Small, Medium, Standard, Large, Extra Large");
 
+		// Set up category listener to determine size field type
 		categoryField.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+			updateSizeFieldForCategory(newValue);
+
 			if ("burger".equals(newValue)) {
 				breadIdField.setText("1");
 			} else {
@@ -66,6 +73,23 @@ public class AddProductController implements Initializable {
 		});
 
 		breadIdField.setText("1");
+		updateSizeFieldForCategory("burger"); // Initialize size field
+	}
+
+	private void updateSizeFieldForCategory(String category) {
+		// Define which categories use kids_size (string) vs size (tinyint)
+		// Adjust these categories based on your actual database schema
+		if (category != null && (category.equals("meal") || category.equals("meat") ||
+				category.equals("bread") || category.equals("burger") || category.equals("dessert"))) {
+			useKidsSize = true;
+			sizeField.setPromptText("Enter kids size (1 for yes ,0 for no)");
+		} else {
+			useKidsSize = false;
+			sizeField.setPromptText("Enter size (S, M, Std, L, XL, etc.)");
+		}
+
+		// Clear the field when switching categories
+		sizeField.clear();
 	}
 
 	@FXML
@@ -126,6 +150,11 @@ public class AddProductController implements Initializable {
 			String size = sizeField.getText().trim();
 			String swDesc = swDescField.getText().trim();
 
+			// Validate size based on field type
+			if (!validateSizeField(size)) {
+				return;
+			}
+
 			Product newProduct = new Product(0, name, swName, price, diet, stock, desc, size, swDesc);
 
 			if ("burger".equals(category)) {
@@ -150,6 +179,37 @@ public class AddProductController implements Initializable {
 		} catch (Exception e) {
 			showAlert("Error", "Failed to add product: " + e.getMessage(), Alert.AlertType.ERROR);
 			e.printStackTrace();
+		}
+	}
+
+	private boolean validateSizeField(String size) {
+		if (useKidsSize) {
+			// For kids size tables, accept any string
+			if (size.isEmpty()) {
+				showAlert("Input Error", "Size is required.", Alert.AlertType.ERROR);
+				return false;
+			}
+			return true;
+		} else {
+			// For numeric size tables, validate numeric input
+			try {
+				int sizeInt = Integer.parseInt(size);
+				if (sizeInt < 1 || sizeInt > 5) {
+					showAlert("Input Error", "Numeric size must be between 1 and 5.", Alert.AlertType.ERROR);
+					return false;
+				}
+				return true;
+			} catch (NumberFormatException e) {
+				// If not numeric, check if it's a valid string size
+				String[] validStringSizes = {"S", "M", "Std", "L", "XL", "Small", "Medium", "Standard", "Large", "Extra Large"};
+				for (String validSize : validStringSizes) {
+					if (validSize.equalsIgnoreCase(size)) {
+						return true;
+					}
+				}
+				showAlert("Input Error", "Invalid size. Use 1-5 or S, M, Std, L, XL.", Alert.AlertType.ERROR);
+				return false;
+			}
 		}
 	}
 
@@ -230,6 +290,9 @@ public class AddProductController implements Initializable {
 		imageView.setImage(null);
 		currentImageFile = null;
 		imageBytes = null;
+
+		// Reset size field for burger category
+		updateSizeFieldForCategory("burger");
 	}
 
 	private boolean isAnyFieldEmpty() {
@@ -290,7 +353,11 @@ public class AddProductController implements Initializable {
 		VBox vbox = new VBox(10);
 		vbox.setPadding(new Insets(20));
 
-		for (String option : sizeOptions) {
+		// Choose appropriate size options based on current category
+		String[] currentSizeOptions = useKidsSize ? kidsSizeOptions :
+				(useKidsSize ? sizeOptions : numericSizeOptions);
+
+		for (String option : currentSizeOptions) {
 			Button btn = new Button(option);
 			btn.setPrefWidth(200);
 			btn.setOnAction(e -> {
@@ -298,6 +365,19 @@ public class AddProductController implements Initializable {
 				sizeOptionsStage.close();
 			});
 			vbox.getChildren().add(btn);
+		}
+
+		// Add string size options for non-kids categories too
+		if (!useKidsSize) {
+			for (String option : sizeOptions) {
+				Button btn = new Button(option);
+				btn.setPrefWidth(200);
+				btn.setOnAction(e -> {
+					sizeField.setText(option);
+					sizeOptionsStage.close();
+				});
+				vbox.getChildren().add(btn);
+			}
 		}
 
 		Scene scene = new Scene(vbox);

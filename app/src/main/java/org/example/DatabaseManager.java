@@ -25,10 +25,10 @@ import java.util.Set;
 
 public class DatabaseManager {
 	private final String
-		url = String.format("jdbc:mysql://localhost:3306/mydb",
-			getenvOr("LEGUIN_DB", "mydb")),
+		url = String.format("jdbc:mysql://localhost:3306/admin_table",
+			getenvOr("LEGUIN_DB", "admin_table")),
 		user = getenvOr("LEGUIN_USER", "root"),
-		password = getenvOr("LEGUIN_PASSWD", "Renukoot123");
+		password = getenvOr("LEGUIN_PASSWD", "010580sis");
 
 	private String getenvOr(String envvar, String dflt) {
 		return Optional.ofNullable(System.getenv(envvar)).orElse(dflt);
@@ -56,14 +56,11 @@ public class DatabaseManager {
 				}
 			}
 		} catch (SQLException e) {
-			// ignore
 		}
 		return tables;
 	}
 
-	// Load pictures for items from database and save it to local directory as png
-	// Pictures stored as BLOB in db
-	public void loadItemPics(String tableName, String itemName) {
+		public void loadItemPics(String tableName, String itemName) {
 		// Use the correct image column and name column
 		String imageCol = tableName + "_image";
 		String nameCol = tableName + "_name";
@@ -129,8 +126,7 @@ public class DatabaseManager {
 		}
 	}
 
-	// load everything from 1 table and create object
-	// TODO standardize db so everything loads
+
 	public List<Item> loadObjects(String tableName) {
 		List<Item> items = new ArrayList<>();
 
@@ -216,48 +212,7 @@ public class DatabaseManager {
         return null;
 	}
 
-    /**
-     * Create a new product record
-     */
-    public int createProduct(String tableName, Map<String, Object> productData) throws SQLException {
-        StringBuilder sql = new StringBuilder("INSERT INTO " + tableName + " (");
-        StringBuilder values = new StringBuilder("VALUES (");
-        List<Object> params = new ArrayList<>();
 
-        for (String column : productData.keySet()) {
-            sql.append(column).append(", ");
-            values.append("?, ");
-            params.add(productData.get(column));
-        }
-
-        // Remove trailing commas
-        sql.setLength(sql.length() - 2);
-        values.setLength(values.length() - 2);
-
-        sql.append(") ").append(values).append(")");
-
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString(), Statement.RETURN_GENERATED_KEYS)) {
-
-            for (int i = 0; i < params.size(); i++) {
-                ps.setObject(i + 1, params.get(i));
-            }
-
-            ps.executeUpdate();
-
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new SQLException("Creating record failed, no ID obtained.");
-                }
-            }
-        }
-    }
-
-    /**
-     * Update product data - WORKING VERSION
-     */
     public void updateProductData(String table, String primaryKey, Object keyValue,
         Map<String, Object> updatedRow) throws SQLException {
         StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
@@ -308,51 +263,7 @@ public class DatabaseManager {
 
     // ==================== MEAL CRUD OPERATIONS ====================
 
-    /**
-     * Create a new meal - CORRECTED VERSION
-     */
-    public int createMeal(String mealName, String mealNameSwedish, String mealDescription,
-        String mealDescriptionSwedish, int mealPrice, int mealStock,
-        String mealDietRestriction, byte[] mealImage, boolean kidsSizeMeal) throws SQLException {
-        String sql = "INSERT INTO meal (meal_name, meal_name_swedish, meal_description, " +
-					 "meal_description_swedish, meal_price, meal_stock, meal_diet_restriction, " +
-					 "meal_image, kids_size_meal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setString(1, mealName);
-            ps.setString(2, mealNameSwedish);
-            ps.setString(3, mealDescription);
-            ps.setString(4, mealDescriptionSwedish);
-            ps.setInt(5, mealPrice);
-            ps.setInt(6, mealStock);
-            ps.setString(7, mealDietRestriction);
-            if (mealImage != null) {
-                ps.setBytes(8, mealImage);
-            } else {
-                ps.setNull(8, Types.BLOB);
-            }
-            ps.setInt(9, kidsSizeMeal ? 1 : 0);
-
-            int rowsAffected = ps.executeUpdate();
-            if (rowsAffected == 0) {
-                throw new SQLException("Creating meal failed, no rows affected.");
-            }
-
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new SQLException("Creating meal failed, no ID obtained.");
-                }
-            }
-        }
-    }
-
-    /**
-     * Update meal - CORRECTED VERSION
-     */
     public void updateMeal(int mealId, String mealName, String mealNameSwedish, String mealDescription,
         String mealDescriptionSwedish, int mealPrice, int mealStock,
         String mealDietRestriction, byte[] mealImage, boolean kidsSizeMeal) throws SQLException {
@@ -482,98 +393,8 @@ public class DatabaseManager {
         }
     }
 
-    /**
-     * Load image from database and save to local directory
-     */
-    public String loadImageFromDatabase(String tableName, int itemId, String itemName) throws SQLException, IOException {
-        String imageColumn = tableName + "_image";
-        String idColumn = tableName + "_id";
-        String selectSQL = "SELECT " + imageColumn + " FROM " + tableName + " WHERE " + idColumn + " = ?";
 
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(selectSQL)) {
 
-            ps.setInt(1, itemId);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                Blob blob = rs.getBlob(imageColumn);
-                if (blob != null && blob.length() > 0) {
-                    // Create images directory if it doesn't exist
-                    File imagesDir = new File("src/main/resources/images");
-                    if (!imagesDir.exists()) {
-                        imagesDir.mkdirs();
-                    }
-
-                    String filename = "src/main/resources/images/" +
-									  tableName + "_" + itemId + "_" +
-									  itemName.toLowerCase().replace(" ", "-").replace("/", "-") + ".png";
-
-                    try (FileOutputStream fos = new FileOutputStream(filename)) {
-                        byte[] imageBytes = blob.getBytes(1, (int) blob.length());
-                        fos.write(imageBytes);
-                        System.out.println("Image loaded for " + itemName + " saved as: " + filename);
-                        return filename;
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Check if item has an image
-     */
-    public boolean hasImage(String tableName, int itemId) throws SQLException {
-        String imageColumn = tableName + "_image";
-        String idColumn = tableName + "_id";
-        String selectSQL = "SELECT " + imageColumn + " FROM " + tableName + " WHERE " + idColumn + " = ?";
-
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(selectSQL)) {
-
-            ps.setInt(1, itemId);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                Blob blob = rs.getBlob(imageColumn);
-                return blob != null && blob.length() > 0;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Delete image from database
-     */
-    public void deleteImageFromDatabase(String tableName, int itemId) throws SQLException {
-        String imageColumn = tableName + "_image";
-        String idColumn = tableName + "_id";
-        String updateSQL = "UPDATE " + tableName + " SET " + imageColumn + " = NULL WHERE " + idColumn + " = ?";
-
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(updateSQL)) {
-
-            ps.setInt(1, itemId);
-            int rowsAffected = ps.executeUpdate();
-
-            if (rowsAffected > 0) {
-                System.out.println("Image deleted from database for " + tableName + " ID: " + itemId);
-            }
-        }
-    }
-
-    // ==================== SEARCH METHODS ====================
-
-    /**
-     * Search records by column value
-     */
-
-    // ==================== UTILITY METHODS ====================
-
-    /**
-     * Check if table exists
-     */
     public boolean tableExists(String tableName) throws SQLException {
         try (Connection conn = new DatabaseManager().getConnection()) {
             DatabaseMetaData meta = conn.getMetaData();
@@ -769,13 +590,6 @@ public class DatabaseManager {
 	}
 
 
-    public void updateBurgerBreadId(String productName, String category, int breadId) {
-        // SQL to update the bread_id for the specific burger product
-        String sql = "UPDATE products SET bread_id = ? WHERE name = ? AND category = ?";
-        // Your database update logic here
-    }
-
-
     public void addBurgerProduct(Product product, int breadId) throws SQLException {
         String sql = "INSERT INTO burger (burger_name, burger_name_swedish, burger_description, " +
                 "burger_description_swedish, burger_price, burger_stock, burger_diet_restriction, " +
@@ -855,21 +669,5 @@ public class DatabaseManager {
             return stmt.executeUpdate();
         }
     }
-
-
-    public ResultSet executeQuery(String sql, Object... params) throws SQLException {
-        Connection conn = getConnection();
-        PreparedStatement stmt = conn.prepareStatement(sql);
-
-        // Set parameters
-        for (int i = 0; i < params.length; i++) {
-            stmt.setObject(i + 1, params[i]);
-        }
-
-        return stmt.executeQuery();
-        // Note: Caller must close the ResultSet, Statement, and Connection
-    }
-
-
 
 }

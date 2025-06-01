@@ -75,6 +75,10 @@ public class AddBurgerIngredientController implements Initializable {
     @FXML
     private Label currentBurgerLabel;
 
+    // Add Cancel button reference
+    @FXML
+    private Button cancelButton;
+
     private int burgerID;
     private Product currentBurgerProduct; // Store the full burger product
     private DatabaseManager databaseDAO;
@@ -310,6 +314,10 @@ public class AddBurgerIngredientController implements Initializable {
                     showAlert(Alert.AlertType.INFORMATION, "Success", successMessages.toString());
                 }
                 clearFields();
+
+                // Close the window after successful addition
+                closeWindow();
+
             } else {
                 if (errorMessages.length() > 0) {
                     showAlert(Alert.AlertType.ERROR, "Failed to Add Ingredients", errorMessages.toString());
@@ -322,6 +330,40 @@ public class AddBurgerIngredientController implements Initializable {
             System.err.println("Error in handleAddBurgerIngredient: " + e.getMessage());
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Database Error", "An error occurred while adding ingredients: " + e.getMessage());
+        }
+    }
+
+    // New method to handle Cancel button
+    @FXML
+    void handleCancel(ActionEvent event) {
+        closeWindow();
+    }
+
+    // Helper method to close the current window
+    private void closeWindow() {
+        try {
+            // Get the current stage from any UI component
+            Stage stage = null;
+
+            // Try to get stage from various components
+            if (cancelButton != null) {
+                stage = (Stage) cancelButton.getScene().getWindow();
+            } else if (productTable != null) {
+                stage = (Stage) productTable.getScene().getWindow();
+            } else if (currentBurgerLabel != null) {
+                stage = (Stage) currentBurgerLabel.getScene().getWindow();
+            }
+
+            // If we found a stage, close it
+            if (stage != null) {
+                stage.close();
+                System.out.println("Window closed successfully");
+            } else {
+                System.err.println("Could not find stage to close");
+            }
+        } catch (Exception e) {
+            System.err.println("Error closing window: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 

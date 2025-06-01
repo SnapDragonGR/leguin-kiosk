@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 import org.example.*;
 
@@ -37,6 +38,9 @@ public class MealAddProductController implements Initializable {
     @FXML private TableColumn<ProductItem, Integer> priceColumn;
     @FXML private TableColumn<ProductItem, Integer> stockColumn;
     @FXML private TableColumn<ProductItem, String> dietColumn;
+
+    // Add Cancel button reference
+    @FXML private Button cancelButton;
 
     private int mealId;
     private String currentTableName;
@@ -202,6 +206,10 @@ public class MealAddProductController implements Initializable {
                 showAlert(Alert.AlertType.INFORMATION, "Success",
                         "Products added to meal successfully!");
                 clearProductFields();
+
+                // Close the window after successful addition
+                closeWindow();
+
             } else {
                 showAlert(Alert.AlertType.WARNING, "No Products Added",
                         "Please enter at least one valid product.");
@@ -210,6 +218,42 @@ public class MealAddProductController implements Initializable {
             showAlert(Alert.AlertType.ERROR, "Error", "An error occurred: " + e.getMessage());
         }
         System.out.println("=== End of handleAddMealProduct ===");
+    }
+
+    // New method to handle Cancel button
+    @FXML
+    public void handleCancel(ActionEvent event) {
+        closeWindow();
+    }
+
+    // Helper method to close the current window
+    private void closeWindow() {
+        try {
+            // Get the current stage from any UI component
+            Stage stage = null;
+
+            // Try to get stage from various components
+            if (cancelButton != null) {
+                stage = (Stage) cancelButton.getScene().getWindow();
+            } else if (productTable != null) {
+                stage = (Stage) productTable.getScene().getWindow();
+            } else if (productTypeComboBox != null) {
+                stage = (Stage) productTypeComboBox.getScene().getWindow();
+            } else if (searchField != null) {
+                stage = (Stage) searchField.getScene().getWindow();
+            }
+
+            // If we found a stage, close it
+            if (stage != null) {
+                stage.close();
+                System.out.println("Window closed successfully");
+            } else {
+                System.err.println("Could not find stage to close");
+            }
+        } catch (Exception e) {
+            System.err.println("Error closing window: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     @FXML
