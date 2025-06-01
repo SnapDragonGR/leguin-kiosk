@@ -44,6 +44,7 @@ public class CheckoutController {
 			bottom.setVisible(false);
 			cashButton.setDisable(true);
 			cardButton.setDisable(true);
+			orderLabel.setVisible(true);
 			autoReturn.playFromStart();
 
 			for (var p : cart.items.entrySet()) {
@@ -60,7 +61,6 @@ public class CheckoutController {
 
 		cardButton.setOnAction(e -> {
 			thanksLabel.setText($("Thank you! Follow the instructions on the terminal."));
-			orderLabel.setVisible(true);
 			onCheckout.run();
 		});
 	}
