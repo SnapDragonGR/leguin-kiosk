@@ -1,6 +1,7 @@
 package org.example.ui;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -8,9 +9,11 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -74,12 +77,10 @@ public class AddProductController implements Initializable {
 				showAlert("Input Error", "All fields are required.", Alert.AlertType.ERROR);
 				return;
 			}
-
 			// Retrieve the input values from the text fields
 			String name = nameField.getText().trim();
 			String swName = swNameField.getText().trim();
 			String category = categoryField.getValue();
-
 			// Parse numeric values
 			int price, stock, breadId = 0;
 			try {
@@ -92,7 +93,6 @@ public class AddProductController implements Initializable {
 				showAlert("Input Error", "Please enter a valid number for price.", Alert.AlertType.ERROR);
 				return;
 			}
-
 			try {
 				stock = Integer.parseInt(stockField.getText().trim());
 				if (stock < 0) {
@@ -103,7 +103,6 @@ public class AddProductController implements Initializable {
 				showAlert("Input Error", "Please enter a valid number for stock.", Alert.AlertType.ERROR);
 				return;
 			}
-
 			// Parse bread_id if provided (especially for burgers)
 			if ("burger".equals(category)) {
 				try {
@@ -122,28 +121,38 @@ public class AddProductController implements Initializable {
 					return;
 				}
 			}
-
 			String diet = dietField.getText().trim();
 			String desc = descField.getText().trim();
 			String size = sizeField.getText().trim();
 			String swDesc = swDescField.getText().trim();
 
-			// Create product with bread_id for burgers
+			// Create product object
+			Product newProduct = new Product(0, name, swName, price, diet, stock, desc, size, swDesc);
+
+			// Add product to database
 			if ("burger".equals(category)) {
-				// Use a burger-specific method or pass breadId as parameter
-				dao.addBurgerProduct(new Product(0, name, swName, price, diet, stock, desc, size, swDesc), breadId);
+				dao.addBurgerProduct(newProduct, breadId);
 			} else {
-				// Use the regular method for other products
-				dao.addProduct(category, new Product(0, name, swName, price, diet, stock, desc, size, swDesc));
+				dao.addProduct(category, newProduct);
 			}
 
+			// Handle image if selected
 			if (currentImageFile != null) {
 				dao.saveItemPicToDB(name, category, currentImageFile.getAbsolutePath());
 				dao.loadItemPics(category, name);
 			}
 
+			// Store the product for potential use in burger ingredients
+			lastAddedProduct = newProduct;
+
 			showAlert("Success", "Product added successfully!", Alert.AlertType.INFORMATION);
-			clearFields(); // Clear the fields after successful addition
+
+			// Auto-redirect to burger ingredients if category is burger
+			if ("burger".equals(category)) {
+				redirectToBurgerIngredients(event);
+			} else {
+				clearFields(); // Only clear fields if not redirecting
+			}
 
 		} catch (Exception e) {
 			showAlert("Error", "Failed to add product: " + e.getMessage(), Alert.AlertType.ERROR);
@@ -266,5 +275,37 @@ public class AddProductController implements Initializable {
 			System.out.println("Selected file: " + selectedFile.getAbsolutePath());
 		}
 	}
+
+	private void redirectToBurgerIngredients(ActionEvent event) {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AddBurgerIngredient.fxml"));
+			Parent root = loader.load();
+
+			// Get the controller and pass the burger product
+			AddBurgerIngredientController controller = loader.getController();
+
+			// Pass the last added product (the burger) to the ingredient controller
+			if (lastAddedProduct != null) {
+				controller.setCurrentBurgerProduct(lastAddedProduct);
+				controller.setDatabaseManager(dao); // Also pass the database manager
+			}
+
+			// Get current stage and set new scene
+			Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+			stage.setScene(new Scene(root));
+			stage.setTitle("Add Burger Ingredients");
+			stage.show();
+
+			System.out.println("Redirected to burger ingredients with product: " +
+					(lastAddedProduct != null ? lastAddedProduct.getProductName() : "null"));
+
+		} catch (Exception e) {
+			System.err.println("Error redirecting to burger ingredients: " + e.getMessage());
+			e.printStackTrace();
+			showAlert("Navigation Error", "Could not open burger ingredients page: " + e.getMessage(), Alert.AlertType.ERROR);
+		}
+	}
+	private Product lastAddedProduct;
+
 
 }

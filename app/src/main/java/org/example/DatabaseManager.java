@@ -568,30 +568,6 @@ public class DatabaseManager {
     /**
      * Search records by column value
      */
-    public List<Map<String, Object>> searchRecords(String tableName, String columnName, String searchValue) throws SQLException {
-        String sql = "SELECT * FROM " + tableName + " WHERE " + columnName + " LIKE ?";
-        List<Map<String, Object>> results = new ArrayList<>();
-
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, "%" + searchValue + "%");
-
-            try (ResultSet rs = ps.executeQuery()) {
-                ResultSetMetaData meta = rs.getMetaData();
-                int colCount = meta.getColumnCount();
-
-                while (rs.next()) {
-                    Map<String, Object> row = new HashMap<>();
-                    for (int i = 1; i <= colCount; i++) {
-                        row.put(meta.getColumnName(i), rs.getObject(i));
-                    }
-                    results.add(row);
-                }
-            }
-        }
-        return results;
-    }
 
     // ==================== UTILITY METHODS ====================
 
@@ -610,48 +586,9 @@ public class DatabaseManager {
     /**
      * Get table column names
      */
-    public List<String> getTableColumns(String tableName) throws SQLException {
-        List<String> columns = new ArrayList<>();
-        String sql = "SELECT * FROM " + tableName + " LIMIT 0";
-
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            ResultSetMetaData meta = rs.getMetaData();
-            int colCount = meta.getColumnCount();
-
-            for (int i = 1; i <= colCount; i++) {
-                columns.add(meta.getColumnName(i));
-            }
-        }
-        return columns;
-    }
 
 
     // ========== ADDITIONAL METHODS FROM SECOND CLASS ==========
-
-    public void editProduct(String table, String primaryKey, Object keyValue, Map<String, Object> updatedRow) throws SQLException {
-        StringBuilder sql = new StringBuilder("UPDATE " + table + " SET ");
-        List<Object> values = new ArrayList<>();
-
-        for (Map.Entry<String, Object> entry : updatedRow.entrySet()) {
-            if (entry.getKey() != primaryKey) {
-                sql.append(entry.getKey()).append(" = ?, ");
-                values.add(entry.getValue());
-            }
-        }
-        sql.setLength(sql.length() - 2);
-        sql.append("WHERE").append(primaryKey).append(" = ?");
-        values.add(keyValue);
-        try (Connection conn = new DatabaseManager().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
-            for (int i = 0; i < values.size(); i++) {
-                ps.setObject(i + 1, values.get(i));
-            }
-            ps.executeUpdate();
-        }
-    }
 
     public int addProduct(String tableName, Product product) {
         int generatedId = -1;
@@ -868,4 +805,71 @@ public class DatabaseManager {
             throw e;
         }
     }
+
+    public static boolean addIngredientToBurger(int burgerId, int ingredientId, String  count) {
+        try (Connection conn = new DatabaseManager().getConnection()) {
+            String query = "INSERT INTO burger_meat (burger_id, meat_id, burger_meat_count) VALUES (?, ?, ?)";
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, burgerId);
+            stmt.setInt(2, ingredientId);
+            stmt.setString(3, count);
+
+            int result = stmt.executeUpdate();
+            return result > 0;
+        } catch (SQLException e) {
+            System.err.println("Error adding ingredient to burger: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    public int executeCountQuery(String sql, Object... params) throws SQLException {
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            // Set parameters
+            for (int i = 0; i < params.length; i++) {
+                stmt.setObject(i + 1, params[i]);
+            }
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+                return 0;
+            }
+        }
+    }
+
+
+    public int executeUpdate(String sql, Object... params) throws SQLException {
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            // Set parameters
+            for (int i = 0; i < params.length; i++) {
+                stmt.setObject(i + 1, params[i]);
+            }
+
+            return stmt.executeUpdate();
+        }
+    }
+
+
+    public ResultSet executeQuery(String sql, Object... params) throws SQLException {
+        Connection conn = getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql);
+
+        // Set parameters
+        for (int i = 0; i < params.length; i++) {
+            stmt.setObject(i + 1, params[i]);
+        }
+
+        return stmt.executeQuery();
+        // Note: Caller must close the ResultSet, Statement, and Connection
+    }
+
+
+
 }
