@@ -14,11 +14,27 @@ INSERT IGNORE INTO bread (
   bread_price,
   bread_stock,
   bread_diet_restriction,
+  bread_image,
   kids_size_bread
 ) VALUES
   (1, 'Sesame Bun', 'Sesambulle',
    'Soft sesame seed bun', 'Mjuk sesamfröbulle',
-   5, 100, NULL, 0);
+   5, 100, NULL, NULL,0),
+   (2, 'Whole Wheat Bread', 'Fullkornsbröd',
+   'Healthy whole grain bread', 'Hälsosamt fullkornsbröd',
+   6, 80, 'Vegan',NULL, 0),
+   
+  (3, 'Ciabatta Roll', 'Ciabattarulle',
+   'Italian-style white bread roll', 'Italiensk stil vit brödrulle',
+   7, 60, NULL, NULL,0),
+   
+  (4, 'Gluten-Free Bun', 'Glutenfri bulle',
+   'Soft gluten-free hamburger bun', 'Mjuk glutenfri hamburgarbulle',
+   6, 40, 'Gluten-Free', NULL,0),
+   
+  (5, 'Mini Brioche', 'Mini Brioche',
+   'Small, buttery bun perfect for kids', 'Liten, smörig bulle perfekt för barn',
+   4, 50, NULL, NULL,1);
 
 INSERT IGNORE INTO burger (
   burger_id,
@@ -36,7 +52,7 @@ INSERT IGNORE INTO burger (
   (1, 1, 'Classic Burger', 'Klassisk Burgare',
    'Beef patty, lettuce, and tomato', 'Nötkött, sallad, och tomat',
    50, 20, NULL, 0, '/images/burgers/classic_burger.png'),
-  (2, 1, 'Cheese Burger', 'Ostburgare',
+  (2, 3, 'Cheese Burger', 'Ostburgare',
    'Beef and cheddar', 'Nötkött och cheddar',
    55, 15, NULL, 0, '/images/burgers/cheese_burger.png'),
   (3, 1, 'Bacon Burger', 'Baconburgare',
@@ -230,3 +246,115 @@ INSERT IGNORE INTO translations (
    'En medarbetare har blivit informerad och kommer att hjälpa dig inom kort.'),
   ('© 2025 Le Guin’s Burgers. All rights reserved.',
    '© 2025 Le Guins Burgare. Alla rättigheter förbehållna.');
+  INSERT IGNORE INTO vegetable (
+  vegetable_id,
+  vegetable_name,
+  vegetable_name_swedish,
+  vegetable_description,
+  vegetable_description_swedish,
+  vegetable_price,
+  vegetable_stock,
+  vegetable_diet_restriction,
+  vegetable_image
+) VALUES
+  (1, 'Lettuce', 'Sallad',
+   'Fresh green lettuce leaves', 'Färska gröna salladsblad',
+   1, 200, 'Vegan', NULL),
+
+  (2, 'Tomato', 'Tomat',
+   'Juicy tomato slices', 'Saftiga tomatskivor',
+   1, 180, 'Vegan', NULL),
+
+  (3, 'Red Onion', 'Rödlök',
+   'Crisp red onion rings', 'Krispiga rödlöksringar',
+   1, 150, 'Vegan', NULL),
+
+  (4, 'Pickles', 'Inlagd gurka',
+   'Tangy pickle slices', 'Syrliga gurkskivor',
+   1, 170, 'Vegan', NULL),
+
+  (5, 'Grilled Mushrooms', 'Grillade champinjoner',
+   'Savory grilled mushrooms', 'Smakrika grillade champinjoner',
+   2, 100, 'Vegan', NULL);
+   
+INSERT IGNORE INTO meat (
+  meat_id,
+  meat_name,
+  meat_name_swedish,
+  meat_description,
+  meat_description_swedish,
+  meat_price,
+  meat_stock,
+  meat_diet_restriction,
+  meat_image,
+  kids_size_meat
+) VALUES
+  (1, 'Beef Patty', 'Nötfärsbiff',
+   'Classic grilled beef patty', 'Klassisk grillad nötfärsbiff',
+   6, 120, 'None', NULL,0),
+
+  (2, 'Chicken Breast', 'Kycklingbröst',
+   'Grilled chicken breast filet', 'Grillad kycklingbröstfilé',
+   6, 100, 'None', NULL,0),
+
+  (3, 'Pulled Pork', 'Pulled pork',
+   'Slow-cooked pulled pork', 'Långkokt pulled pork',
+   7, 80, 'None', NULL,0),
+
+  (4, 'Plant-Based Patty', 'Växtbaserad biff',
+   'Vegan-friendly plant-based meat alternative', 'Växtbaserat köttalternativ för veganer',
+   7, 90, 'Vegan', NULL,0),
+
+  (5, 'Bacon', 'Bacon',
+   'Crispy smoked bacon strips', 'Krispiga rökta baconstrimlor',
+   2, 150, 'None',NULL,0);
+   
+INSERT IGNORE INTO burger_meat (
+  burger_id,
+  meat_id,
+  burger_meat_count
+) VALUES
+  -- Classic Burger: 1 Beef Patty
+  (1, 1, 1),
+
+  -- Cheese Burger: 1 Beef Patty
+  (2, 1, 1),
+
+  -- Bacon Burger: 1 Beef Patty + 1 Bacon
+  (3, 1, 1),
+  (3, 5, 1);
+
+INSERT IGNORE INTO burger_vegetable (
+  burger_id,
+  vegetable_id,
+  burger_vegetable_count
+) VALUES
+  -- Classic Burger
+  (1, 1, 1),  -- Lettuce
+  (1, 2, 1),  -- Tomato
+
+  -- Cheese Burger
+  (2, 1, 1),  -- Lettuce
+  (2, 2, 1),  -- Tomato
+  (2, 3, 1),  -- Red Onion
+
+  -- Bacon Burger
+  (3, 2, 2),  -- Tomatoes
+  (3, 5, 3);  -- Grilled Mushrooms
+
+INSERT IGNORE INTO burger_sauce (
+  burger_id,
+  sauce_id,
+  burger_sauce_count
+) VALUES
+  -- Classic Burger
+  (1, 2, 1),  -- Ketchup
+  (1, 3, 1),  -- Mayonnaise
+
+  -- Cheese Burger
+  (2, 2, 1),  -- Ketchup
+
+  -- Bacon Burger
+  (3, 1, 2)  -- BBQ Sauce
+
+   
