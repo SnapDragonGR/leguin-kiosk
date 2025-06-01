@@ -1,4 +1,4 @@
-package org.example.ui;
+/*package org.example.ui;
 
 import java.io.IOException;
 import java.net.URL;
@@ -354,4 +354,4 @@ public class MealSearchController implements Initializable, RefreshableControlle
 		public int getActualMealPrice() { return actualMealPrice; }
 		public int getActualMealStock() { return actualMealStock; }
 	}
-}
+}*/

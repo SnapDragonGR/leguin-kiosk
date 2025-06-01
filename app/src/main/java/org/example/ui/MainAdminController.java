@@ -1,4 +1,4 @@
-package org.example.ui;
+/*package org.example.ui;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,7 +27,7 @@ public class MainAdminController implements Initializable {
 
 	private void loadProductsTab() {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductSearch.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/öProductSearch.fxml"));
 			Node productSearchPane = loader.load(); // Changed from AnchorPane to Node
 
 			// Make the loaded content fill the tab
@@ -64,4 +64,4 @@ public class MainAdminController implements Initializable {
 			e.printStackTrace();
 		}
 	}
-}
+}*/

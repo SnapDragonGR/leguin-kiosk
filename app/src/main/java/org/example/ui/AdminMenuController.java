@@ -3,11 +3,14 @@ package org.example.ui;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -28,21 +31,85 @@ import org.example.*;
 import static org.example.Babel.$;
 
 public class AdminMenuController implements Initializable, RefreshableController {
-    @FXML private Label categoryTypeLabel, headerLabel, headerLabel1,
-		titleLabel;
-	@FXML private Tab mealsTab, productsTab;
-	@FXML private AnchorPane mealsContent, productsContent;
-	@FXML private ComboBox<String> productTypeComboBox;
-    @FXML private Button addButton, backButton, createMeal, createMealButton,
-		deleteButton, editButton, editButton1, editMeal, searchButton, viewButton;
-    @FXML private TextField searchField;
-    @FXML private TableView<MealSearchController.MealData> productTable;
-    @FXML private TableColumn<MealSearchController.MealData, String>
-		descriptionColumn, descriptionSwedishColumn, dietColumn, idColumn,
-		nameColumn, nameSwedishColumn, priceColumn, stockColumn;
+    private DatabaseManager databaseDAO;
 
-	private DatabaseManager databaseDAO;
-    private ObservableList<MealSearchController.MealData> mealList;
+    // Meal related fields
+    @FXML
+    private ComboBox<String> mealTypeComboBox;
+    @FXML
+    private TextField mealSearchField;
+    @FXML
+    private TableView<MealData> mealTable;
+    @FXML
+    private TableColumn<MealData, String> mealIdColumn;
+    @FXML
+    private TableColumn<MealData, String> mealNameColumn;
+    @FXML
+    private TableColumn<MealData, String> mealNameSwedishColumn;
+    @FXML
+    private TableColumn<MealData, String> mealDescriptionColumn;
+    @FXML
+    private TableColumn<MealData, String> mealDescriptionSwedishColumn;
+    @FXML
+    private TableColumn<MealData, String> mealPriceColumn;
+    @FXML
+    private TableColumn<MealData, String> mealStockColumn;
+    @FXML
+    private TableColumn<MealData, String> mealDietColumn;
+    @FXML
+    private Button mealDeleteButton;
+    @FXML
+    private Button mealEditButton;
+    @FXML
+    private Button createMealButton;
+    private ObservableList<MealData> mealList;
+
+    // Product related fields
+    @FXML
+    private ComboBox<String> productTypeComboBox;
+    @FXML
+    private TextField productSearchField;
+    @FXML
+    private TableView<ProductItem> productTable;
+    @FXML
+    private TableColumn<ProductItem, Integer> productIdColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productNameColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productNameSwedishColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productDescriptionColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productDescriptionSwedishColumn;
+    @FXML
+    private TableColumn<ProductItem, Integer> productPriceColumn;
+    @FXML
+    private TableColumn<ProductItem, Integer> productStockColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productDietColumn;
+    @FXML
+    private TableColumn<ProductItem, String> productImageColumn;
+    @FXML
+    private Button productDeleteButton;
+    @FXML
+    private Button productEditButton;
+    @FXML
+    private Button createProductButton;
+    private ObservableList<ProductItem> allProducts;
+    private ObservableList<ProductItem> filteredProducts;
+    private String currentTableName = "burger";
+
+    // Tab references
+    @FXML
+    private Tab productsTab;
+    @FXML
+    private Tab mealsTab;
+    @FXML
+    private AnchorPane productsContent;
+    @FXML
+    private AnchorPane mealsContent;
+    @FXML
+    private Button logoutButton;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -54,18 +121,34 @@ public class AdminMenuController implements Initializable, RefreshableController
         setupComboBox();
         loadAllMeals();
 
-        // Enable/disable buttons based on selection
+        // Setup product functionality
+        setupProductTable();
+        setupProductComboBox();
+        loadProducts(currentTableName);
+
+        // Setup button listeners for meals
+        mealTable.getSelectionModel().selectedItemProperty().addListener(
+            (obs, oldSelection, newSelection) -> {
+                boolean hasSelection = newSelection != null;
+                mealDeleteButton.setDisable(!hasSelection);
+                mealEditButton.setDisable(!hasSelection);
+            }
+        );
+
+        // Setup button listeners for products
         productTable.getSelectionModel().selectedItemProperty().addListener(
             (obs, oldSelection, newSelection) -> {
                 boolean hasSelection = newSelection != null;
-                deleteButton.setDisable(!hasSelection);
-                editButton.setDisable(!hasSelection);
+                productDeleteButton.setDisable(!hasSelection);
+                productEditButton.setDisable(!hasSelection);
             }
         );
 
         // Initially disable buttons
-        deleteButton.setDisable(true);
-        editButton.setDisable(false);
+        mealDeleteButton.setDisable(true);
+        mealEditButton.setDisable(true);
+        productDeleteButton.setDisable(true);
+        productEditButton.setDisable(true);
     }
 
 	private void setupTranslations() {
@@ -261,22 +344,25 @@ public class AdminMenuController implements Initializable, RefreshableController
             mealList.clear();
 
             for (Map<String, Object> meal : meals) {
-                // Safe casting for numeric values
                 int mealId = ((Number) meal.get("meal_id")).intValue();
                 int mealPrice = ((Number) meal.get("meal_price")).intValue();
                 int mealStock = ((Number) meal.get("meal_stock")).intValue();
                 int kidsSizeValue = ((Number) meal.get("kids_size_meal")).intValue();
 
-                MealSearchController.MealData mealData = new MealSearchController.MealData(
+                // Load image data
+                byte[] imageBytes = (byte[]) meal.get("meal_image");
+
+                MealData mealData = new MealData(
                     mealId,
-                    (String)meal.get("meal_name"),
-                    (String)meal.get("meal_name_swedish"),
-                    (String)meal.get("meal_description"),
-                    (String)meal.get("meal_description_swedish"),
+                    (String) meal.get("meal_name"),
+                    (String) meal.get("meal_name_swedish"),
+                    (String) meal.get("meal_description"),
+                    (String) meal.get("meal_description_swedish"),
                     mealPrice,
                     mealStock,
-                    (String)meal.get("meal_diet_restriction"),
-                    kidsSizeValue == 1
+                    (String) meal.get("meal_diet_restriction"),
+                    kidsSizeValue == 1,
+                    imageBytes // Pass the image data
                 );
                 mealList.add(mealData);
             }
@@ -289,31 +375,25 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
 
     @FXML
-    private void handleSearch() {
-        String searchText = searchField.getText().toLowerCase().trim();
-        String selectedCategory = productTypeComboBox.getValue();
+    private void handleMealSearch() {
+        String searchText = mealSearchField.getText().toLowerCase().trim();
+        String selectedCategory = mealTypeComboBox.getValue();
 
         try {
             List<Map<String, Object>> allMeals = databaseDAO.getTableData("meal");
             mealList.clear();
 
             for (Map<String, Object> meal : allMeals) {
-                String mealName = ((String)meal.get("meal_name")).toLowerCase();
+                String mealName = ((String) meal.get("meal_name")).toLowerCase();
                 String mealNameSwedish = meal.get("meal_name_swedish") != null ?
                     ((String) meal.get("meal_name_swedish")).toLowerCase() : "";
-                String dietRestriction = (String)meal.get("meal_diet_restriction");
+                String dietRestriction = (String) meal.get("meal_diet_restriction");
 
-                // Safe casting for numeric values
-                int kidsSizeValue = ((Number)meal.get("kids_size_meal")).intValue();
+                int kidsSizeValue = ((Number) meal.get("kids_size_meal")).intValue();
                 boolean isKidsSize = kidsSizeValue == 1;
 
-                // Check search text match
-                boolean matchesSearch =
-					searchText.isEmpty()
-					|| mealName.contains(searchText)
-					|| mealNameSwedish.contains(searchText);
+                boolean matchesSearch = searchText.isEmpty() || mealName.contains(searchText) || mealNameSwedish.contains(searchText);
 
-                // Check category filter
                 boolean matchesCategory = true;
                 if (!$("All Meals").equals(selectedCategory)) {
                     if (selectedCategory.equals($("Kids Size"))) {
@@ -339,12 +419,14 @@ public class AdminMenuController implements Initializable, RefreshableController
                 }
 
                 if (matchesSearch && matchesCategory) {
-                    // Safe casting for all numeric values
                     int mealId = ((Number) meal.get("meal_id")).intValue();
                     int mealPrice = ((Number) meal.get("meal_price")).intValue();
                     int mealStock = ((Number) meal.get("meal_stock")).intValue();
 
-                    MealSearchController.MealData mealData = new MealSearchController.MealData(
+                    // Load image data
+                    byte[] imageBytes = (byte[]) meal.get("meal_image");
+
+                    MealData mealData = new MealData(
                         mealId,
                         (String) meal.get("meal_name"),
                         (String) meal.get("meal_name_swedish"),
@@ -353,7 +435,8 @@ public class AdminMenuController implements Initializable, RefreshableController
                         mealPrice,
                         mealStock,
                         (String) meal.get("meal_diet_restriction"),
-                        isKidsSize
+                        isKidsSize,
+                        imageBytes // Pass the image data
                     );
                     mealList.add(mealData);
                 }
@@ -367,8 +450,70 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
 
     @FXML
-    private void handleEdit() {
-        MealSearchController.MealData selectedMeal = productTable.getSelectionModel().getSelectedItem();
+    private void handleCreateMeal(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAdd.fxml"));
+            Parent root = loader.load();
+
+            Stage mealStage = new Stage();
+            mealStage.setTitle("Create New Meal");
+            mealStage.setScene(new Scene(root));
+            mealStage.initModality(Modality.APPLICATION_MODAL);
+            mealStage.initOwner(((Node) event.getSource()).getScene().getWindow());
+            mealStage.setOnHidden(e -> loadAllMeals());
+            mealStage.showAndWait();
+
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                "Could not open meal creation view",
+                "Error: " + e.getMessage(),
+                Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void handleLogout(ActionEvent event) {
+        // Show confirmation dialog
+        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmAlert.setTitle("Logout Confirmation");
+        confirmAlert.setHeaderText("Are you sure you want to logout?");
+        confirmAlert.setContentText("You will be returned to the welcome screen.");
+
+        // Customize the buttons
+        ButtonType yesButton = new ButtonType("Yes, Logout");
+        ButtonType noButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmAlert.getButtonTypes().setAll(yesButton, noButton);
+
+        Optional<ButtonType> result = confirmAlert.showAndWait();
+
+        if (result.isPresent() && result.get() == yesButton) {
+            try {
+                // Use SceneManager instead of manual scene loading
+                SceneManager.getInstance().goHome();
+
+
+
+
+            } catch (Exception e) {
+                showAlert("Navigation Error",
+                    "Could not return to welcome screen",
+                    "Error: " + e.getMessage(),
+                    Alert.AlertType.ERROR);
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * Shows a brief success message for logout
+     */
+
+
+    @FXML
+    private void handleMealEdit() {
+        MealData selectedMeal = mealTable.getSelectionModel().getSelectedItem();
         if (selectedMeal == null) {
             showWarning($("No Selection"), $("Please select a meal to edit."));
             return;
@@ -386,7 +531,8 @@ public class AdminMenuController implements Initializable, RefreshableController
             editStage.setTitle($("Edit Meal"));
             editStage.setScene(new Scene(root));
             editStage.initModality(Modality.WINDOW_MODAL);
-            editStage.initOwner(productTable.getScene().getWindow());
+            editStage.initOwner(mealTable.getScene().getWindow());
+            editStage.setOnHidden(e -> loadAllMeals());
             editStage.showAndWait();
         } catch (IOException e) {
             showError("Error", "Failed to open edit window: " + e.getMessage());
@@ -394,15 +540,16 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
 
     @FXML
-    private void handleDelete() {
-        MealSearchController.MealData selectedMeal = productTable.getSelectionModel().getSelectedItem();
+    private void handleMealDelete() {
+        MealData selectedMeal = mealTable.getSelectionModel().getSelectedItem();
         if (selectedMeal == null) {
             showWarning($("No Selection"), $("Please select a meal to delete."));
             return;
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DeleteMealConfirmation.fxml"));
+            FXMLLoader loader =
+                new FXMLLoader(getClass().getResource("/fxml/DeleteMealConfirmation.fxml"));
             Parent root = loader.load();
 
             DeleteConfirmationMealController deleteController = loader.getController();
@@ -413,22 +560,238 @@ public class AdminMenuController implements Initializable, RefreshableController
             deleteStage.setTitle($("Confirm Delete"));
             deleteStage.setScene(new Scene(root));
             deleteStage.initModality(Modality.WINDOW_MODAL);
-            deleteStage.initOwner(productTable.getScene().getWindow());
+            deleteStage.initOwner(mealTable.getScene().getWindow());
+            deleteStage.setOnHidden(e -> loadAllMeals());
             deleteStage.showAndWait();
         } catch (IOException e) {
             showError("Error", "Failed to open delete confirmation: " + e.getMessage());
         }
     }
 
-    @FXML
-    private void handleCancel() {
-        Stage stage = (Stage) productTable.getScene().getWindow();
-        stage.close();
+    // =========================== PRODUCT FUNCTIONALITY ===========================
+    private void setupProductTable() {
+        allProducts = FXCollections.observableArrayList();
+        filteredProducts = FXCollections.observableArrayList();
+
+        productIdColumn.setCellValueFactory(cellData -> cellData.getValue().id.asObject());
+        productNameColumn.setCellValueFactory(cellData -> cellData.getValue().name);
+        productNameSwedishColumn.setCellValueFactory(cellData -> cellData.getValue().nameSwedish);
+        productDescriptionColumn.setCellValueFactory(cellData -> cellData.getValue().description);
+        productDescriptionSwedishColumn.setCellValueFactory(
+            cellData -> cellData.getValue().descriptionSwedish);
+        productPriceColumn.setCellValueFactory(cellData -> cellData.getValue().price.asObject());
+        productStockColumn.setCellValueFactory(cellData -> cellData.getValue().stock.asObject());
+        productDietColumn.setCellValueFactory(cellData -> cellData.getValue().dietRestriction);
+        productImageColumn.setCellValueFactory(cellData -> cellData.getValue().hasImage);
+
+        productTable.setItems(filteredProducts);
     }
 
+    private void setupProductComboBox() {
+        ObservableList<String> productTypes = FXCollections.observableArrayList(
+            "burger", "bread", "burger_meat", "drink", "fries", "sauce", "vegetable",
+            "nugget", "dessert"
+        );
+        productTypeComboBox.setItems(productTypes);
+        productTypeComboBox.getSelectionModel().select(0);
+        currentTableName = "burger";
+
+        productTypeComboBox.getSelectionModel().selectedItemProperty().addListener(
+            (observable, oldValue, newValue) -> {
+                if (newValue != null) {
+                    currentTableName = newValue;
+                    loadProducts(currentTableName);
+                }
+            }
+        );
+    }
+
+    private void loadProducts(String tableName) {
+        try {
+            List<Map<String, Object>> productsData = databaseDAO.getTableData(tableName);
+            List<ProductItem> items = new ArrayList<>();
+
+            for (Map<String, Object> row : productsData) {
+                int id = (int) row.get(tableName + "_id");
+                String name = (String) row.get(tableName + "_name");
+                String nameSwedish = (String) row.get(tableName + "_name_swedish");
+                String description = (String) row.get(tableName + "_description");
+                String descriptionSwedish = (String) row.get(tableName + "_description_swedish");
+                int price = ((Number) row.get(tableName + "_price")).intValue();
+                int stock = ((Number) row.get(tableName + "_stock")).intValue();
+                String dietRestriction = (String) row.get(tableName + "_diet_restriction");
+
+                String productSize = "";
+                Object sizeObj = row.get(tableName + "_size");
+                if (sizeObj != null) {
+                    productSize = (String) sizeObj;
+                }
+
+                // Simplified image check - just look for byte array
+                boolean hasImage = false;
+                Object imageObj = row.get(tableName + "_image");
+                if (imageObj instanceof byte[]) {
+                    byte[] imageBytes = (byte[]) imageObj;
+                    hasImage = imageBytes != null && imageBytes.length > 0;
+                }
+
+                items.add(new ProductItem(
+                    tableName, id, name, nameSwedish, description,
+                    descriptionSwedish, price, stock, dietRestriction, productSize, hasImage
+                ));
+            }
+
+            allProducts = FXCollections.observableArrayList(items);
+            filteredProducts = FXCollections.observableArrayList(allProducts);
+            productTable.setItems(filteredProducts);
+
+        } catch (SQLException e) {
+            showAlert("Database Error", "Error Loading Products",
+                "Could not load products from the database: " + e.getMessage(),
+                Alert.AlertType.ERROR);
+        }
+    }
+    @FXML
+    private void handleProductSearch() {
+        String searchTerm = productSearchField.getText().trim().toLowerCase();
+
+        if (searchTerm.isEmpty()) {
+            filteredProducts.setAll(allProducts);
+        } else {
+            filteredProducts.setAll(
+                allProducts.stream()
+                    .filter(product ->
+                        product.getName().toLowerCase().contains(searchTerm) ||
+                            product.getNameSwedish().toLowerCase().contains(searchTerm))
+                    .collect(Collectors.toList())
+            );
+        }
+
+        productTable.setItems(filteredProducts);
+    }
+
+    @FXML
+    private void handleCreateProduct(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AddProduct.fxml"));
+            Parent root = loader.load();
+
+            Stage addStage = new Stage();
+            addStage.setTitle("Add Product");
+            addStage.setScene(new Scene(root));
+            addStage.initModality(Modality.APPLICATION_MODAL);
+            addStage.initOwner(((Node) event.getSource()).getScene().getWindow());
+            addStage.setOnHidden(e -> loadProducts(currentTableName));
+            addStage.show();
+
+        } catch (IOException e) {
+            showAlert("FXML Error",
+                "Could not open add product view",
+                "Error: " + e.getMessage(),
+                Alert.AlertType.ERROR);
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleProductEdit() {
+        ProductItem selectedProduct = productTable.getSelectionModel().getSelectedItem();
+        if (selectedProduct == null) {
+            showAlert("Selection Error", "No Product Selected",
+                "Please select a product to edit.", Alert.AlertType.WARNING);
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ProductEdit.fxml"));
+            Parent root = loader.load();
+
+            EditProductController controller = loader.getController();
+            controller.initData(
+                selectedProduct.getTableName(),
+                selectedProduct.getId(),
+                selectedProduct.getName(),
+                selectedProduct.getNameSwedish(),
+                selectedProduct.getDescription(),
+                selectedProduct.getDescriptionSwedish(),
+                selectedProduct.getPrice(),
+                selectedProduct.getStock(),
+                selectedProduct.getDietRestriction()
+            );
+
+            Stage stage = new Stage();
+            stage.setTitle("Edit Product");
+            stage.setScene(new Scene(root));
+            stage.setOnHidden(e -> loadProducts(currentTableName));
+            stage.initOwner(productTable.getScene().getWindow());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            showAlert("FXML Error", "Could not open edit form",
+                e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    private void handleDelete() {
+        ProductItem selectedProduct = productTable.getSelectionModel().getSelectedItem();
+        if (selectedProduct == null) {
+            showAlert("Selection Error", "No Product Selected",
+                "Please select a product to delete.", Alert.AlertType.WARNING);
+            return;
+        }
+
+        // Simple confirmation dialog - no separate FXML needed
+        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmAlert.setTitle("Confirm Delete");
+        confirmAlert.setHeaderText("Delete Product");
+        confirmAlert.setContentText(
+            "Are you sure you want to delete \"" + selectedProduct.getName() + "\" (ID: " +
+                selectedProduct.getId() + ")?");
+
+        confirmAlert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                try {
+                    // Delete directly using DatabaseManager
+                    databaseDAO.deleteProduct(
+                        selectedProduct.getTableName(),
+                        selectedProduct.getTableName() + "_id",
+                        selectedProduct.getId()
+                    );
+
+                    // Show success message
+                    showAlert("Success", "Product Deleted",
+                        "Product deleted successfully!", Alert.AlertType.INFORMATION);
+
+                    // Refresh the table
+                    refreshTable();
+
+                } catch (SQLException e) {
+                    showAlert("Error", "Delete Failed",
+                        "Failed to delete product: " + e.getMessage(), Alert.AlertType.ERROR);
+                }
+            }
+        });
+    }
+
+    // =========================== UTILITY METHODS ===========================
     @Override
     public void refreshTable() {
         loadAllMeals();
+        loadProducts(currentTableName);
+    }
+
+    public void refreshProductTable() {
+        loadProducts(currentTableName);
+    }
+
+    private void showAlert(String title, String header, String content, Alert.AlertType type) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 
     private void showError(String title, String message) {
@@ -447,7 +810,9 @@ public class AdminMenuController implements Initializable, RefreshableController
         alert.showAndWait();
     }
 
-    // Inner class for meal data representation
+    // =========================== DATA CLASSES ===========================
+    // MealData class (keep your existing one)
+    // Update your MealData class to properly handle images
     public static class MealData {
         private final SimpleStringProperty mealId;
         private final SimpleStringProperty mealName;
@@ -461,11 +826,12 @@ public class AdminMenuController implements Initializable, RefreshableController
         private final int actualMealId;
         private final int actualMealPrice;
         private final int actualMealStock;
+        private byte[] image; // Add this field
 
         public MealData(Integer mealId, String mealName, String mealNameSwedish,
-            String mealDescription, String mealDescriptionSwedish,
-            Integer mealPrice, Integer mealStock, String mealDietRestriction,
-            boolean kidsSizeMeal) {
+                        String mealDescription, String mealDescriptionSwedish,
+                        Integer mealPrice, Integer mealStock, String mealDietRestriction,
+                        boolean kidsSizeMeal, byte[] image) { // Add image parameter
             this.actualMealId = mealId;
             this.actualMealPrice = mealPrice;
             this.actualMealStock = mealStock;
@@ -473,14 +839,16 @@ public class AdminMenuController implements Initializable, RefreshableController
             this.mealName = new SimpleStringProperty(mealName != null ? mealName : "");
             this.mealNameSwedish = new SimpleStringProperty(mealNameSwedish != null ? mealNameSwedish : "");
             this.mealDescription = new SimpleStringProperty(mealDescription != null ? mealDescription : "");
-            this.mealDescriptionSwedish = new SimpleStringProperty(mealDescriptionSwedish != null ? mealDescriptionSwedish : "");
+            this.mealDescriptionSwedish = new SimpleStringProperty(
+                mealDescriptionSwedish != null ? mealDescriptionSwedish : "");
             this.mealPrice = new SimpleStringProperty(String.format("%d", mealPrice));
             this.mealStock = new SimpleStringProperty(String.valueOf(mealStock));
             this.mealDietRestriction = new SimpleStringProperty(mealDietRestriction != null ? mealDietRestriction : "");
             this.kidsSizeMeal = kidsSizeMeal;
+            this.image = image; // Set the image
         }
 
-        // Getters for TableView
+        // Keep all existing getters...
         public String getMealId() { return mealId.get(); }
         public String getMealName() { return mealName.get(); }
         public String getMealNameSwedish() { return mealNameSwedish.get(); }
@@ -490,10 +858,98 @@ public class AdminMenuController implements Initializable, RefreshableController
         public String getMealStock() { return mealStock.get(); }
         public String getMealDietRestriction() { return mealDietRestriction.get(); }
         public boolean isKidsSizeMeal() { return kidsSizeMeal; }
-
-        // Getters for actual values
         public int getActualMealId() { return actualMealId; }
         public int getActualMealPrice() { return actualMealPrice; }
         public int getActualMealStock() { return actualMealStock; }
+
+        // Fix the getImage method
+        public byte[] getImage() {
+            return image;
+        }
+
+        public void setImage(byte[] image) {
+            this.image = image;
+        }
     }
+
+    // ProductItem class
+    public static class ProductItem {
+        private final SimpleIntegerProperty id;
+        private final SimpleStringProperty name;
+        private final SimpleStringProperty nameSwedish;
+        private final SimpleStringProperty description;
+        private final SimpleStringProperty descriptionSwedish;
+        private final SimpleIntegerProperty price;
+        private final SimpleIntegerProperty stock;
+        private final SimpleStringProperty dietRestriction;
+        private final SimpleStringProperty size;
+        private final SimpleStringProperty hasImage;
+        private final String tableName;
+
+        // Updated constructor with correct parameter order
+        public ProductItem(String tableName, int id, String name, String nameSwedish,
+                           String description, String descriptionSwedish,
+                           int price, int stock, String dietRestriction, String size,
+                           boolean hasImage) {
+            this.tableName = tableName;
+            this.id = new SimpleIntegerProperty(id);
+            this.name = new SimpleStringProperty(name != null ? name : "");
+            this.nameSwedish = new SimpleStringProperty(nameSwedish != null ? nameSwedish : "");
+            this.description = new SimpleStringProperty(description != null ? description : "");
+            this.descriptionSwedish =
+                new SimpleStringProperty(descriptionSwedish != null ? descriptionSwedish : "");
+            this.price = new SimpleIntegerProperty(price);
+            this.stock = new SimpleIntegerProperty(stock);
+            this.dietRestriction =
+                new SimpleStringProperty(dietRestriction != null ? dietRestriction : "");
+            this.size = new SimpleStringProperty(size != null ? size : "");
+            this.hasImage = new SimpleStringProperty(hasImage ? "Yes" : "No");
+        }
+
+        // Getters
+        public int getId() {
+            return id.get();
+        }
+
+        public String getName() {
+            return name.get();
+        }
+
+        public String getNameSwedish() {
+            return nameSwedish.get();
+        }
+
+        public String getDescription() {
+            return description.get();
+        }
+
+        public String getDescriptionSwedish() {
+            return descriptionSwedish.get();
+        }
+
+        public int getPrice() {
+            return price.get();
+        }
+
+        public int getStock() {
+            return stock.get();
+        }
+
+        public String getDietRestriction() {
+            return dietRestriction.get();
+        }
+
+        public String getSize() {
+            return size.get();
+        }
+
+        public String getTableName() {
+            return tableName;
+        }
+
+        public String getHasImage() {
+            return hasImage.get();
+        }
+    }
+
 }

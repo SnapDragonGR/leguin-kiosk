@@ -289,6 +289,29 @@ public class ProductSearchController implements Initializable {
 		}
 	}
 
+
+	// Add this method to your existing ProductSearchController class:
+
+	@FXML
+	private void handleAdd() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AddProduct.fxml"));
+			Parent root = loader.load();
+
+			Stage addStage = new Stage();
+			addStage.setTitle("Add Product");
+			addStage.setScene(new Scene(root));
+			addStage.initModality(Modality.APPLICATION_MODAL);
+			addStage.initOwner(productTable.getScene().getWindow());
+			addStage.setOnHidden(e -> refreshTable()); // Refresh after add
+			addStage.show();
+
+		} catch (IOException e) {
+			showAlert("FXML Error", "Could not open add product view",
+					"Error: " + e.getMessage(), Alert.AlertType.ERROR);
+		}
+	}
+
 	@FXML
 	private void handleCancel(ActionEvent event) {
 		Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -307,3 +330,4 @@ public class ProductSearchController implements Initializable {
 		alert.showAndWait();
 	}
 }
+

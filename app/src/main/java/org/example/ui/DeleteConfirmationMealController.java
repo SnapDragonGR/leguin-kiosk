@@ -16,13 +16,13 @@ public class DeleteConfirmationMealController {
 
 	private DatabaseManager databaseDAO;
 	private RefreshableController parentController;
-	private MealSearchController.MealData mealData;
+	private AdminMenuController.MealData mealData;
 
 	public void initialize() {
 		databaseDAO = new DatabaseManager();
 	}
 
-	public void setMealData(MealSearchController.MealData mealData) {
+	public void setMealData(AdminMenuController.MealData mealData) {
 		this.mealData = mealData;
 		confirmText.setText("Are you sure you want to delete the meal '" +
 							mealData.getMealName() + "'?\n\nThis will also remove all associated products.");

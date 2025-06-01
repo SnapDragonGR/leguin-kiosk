@@ -55,10 +55,14 @@ public class Babel {
 	}
 
 	public static String $(String fmt, Object... args) {
+
+		if (map == null) {
+			throw new IllegalStateException("Babel not initialized. Call Babel.initialize(conn) first.");
+		}
 		if (!map.containsKey(fmt))
 			System.err.printf("Missing translation for ‘%s’.\n", fmt);
 		if (lang == Language.SV)
 			fmt = map.getOrDefault(fmt, fmt);
-		return String.format(locale(), fmt, args);
+		return String.format(lang == Language.SV ? svLoc : enLoc, fmt, args);
 	}
 }
