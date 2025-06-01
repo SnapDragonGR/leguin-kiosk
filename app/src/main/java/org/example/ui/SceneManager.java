@@ -68,12 +68,14 @@ public class SceneManager {
 
 	// Screen identifiers
 	private static final String CATEGORY_SCREEN = "category";
+	private static final String CHECKOUT_CART = "checkoutCart";
 	private static final String ITEM_DETAILS_SCREEN = "itemDetails";
 	private static final String ITEM_SCREEN = "item";
 	private static final String WELCOME_SCREEN = "welcome";
 
 	// Saved fields for going back to old screens
 	private String displayNameSave, tableNameSave;
+	private Item currentItemSave;
 
 	private String currentScreen = WELCOME_SCREEN;
 
@@ -177,6 +179,7 @@ public class SceneManager {
 			controller.setItem(item);
 			mainContainer.setCenter(root);
 
+			currentItemSave = item;
 			updateHistory(ITEM_DETAILS_SCREEN);
 		} catch (Exception e) {
 			System.err.println("Error loading item details screen: " + e.getMessage());
@@ -188,11 +191,12 @@ public class SceneManager {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CheckoutCart.fxml"));
 			Parent root = loader.load();
-
 			CheckoutCartController c = loader.getController();
-			c.setRootAndPreviousView(mainContainer, (Parent)mainContainer.getCenter());
+			c.setRoot(mainContainer);
 			c.initialize();
 			mainContainer.setCenter(root);
+
+			updateHistory(CHECKOUT_CART);
 		} catch (Exception e) {
 			System.err.println("Error loading checkout cart screen: " + e.getMessage());
 			e.printStackTrace();
@@ -224,10 +228,7 @@ public class SceneManager {
 			goToItemScreen(displayNameSave, tableNameSave);
 			break;
 		case ITEM_DETAILS_SCREEN:
-			// TODO: Reconstruct the previous item screen state.  This would
-			// require storing additional state information.  For now fallback
-			// to category screen.
-			System.err.println("Not implemented");
+			goToItemDetails(currentItemSave);
 			return;
 		default:
 			System.err.println("Unknown screen " + prev);

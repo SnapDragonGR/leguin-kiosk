@@ -9,7 +9,7 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 
-import org.example.Cart;
+import org.example.*;
 import static org.example.Babel.$;
 
 public class CheckoutController {
@@ -40,23 +40,28 @@ public class CheckoutController {
 		PauseTransition autoReturn = new PauseTransition(Duration.seconds(10));
 		autoReturn.setOnFinished(e -> SceneManager.getInstance().goHome());
 
-		cashButton.setOnAction(e -> {
-			thanksLabel.setText($("Thank you! Please pay at the counter."));
-			cart.items.clear();
+		Runnable onCheckout = () -> {
 			bottom.setVisible(false);
 			cashButton.setDisable(true);
 			cardButton.setDisable(true);
 			autoReturn.playFromStart();
+
+			for (var p : cart.items.entrySet()) {
+				Item i = p.getKey();
+				new DatabaseManager().setStock(i, i.stock - p.getValue());
+			}
+			cart.items.clear();
+		};
+
+		cashButton.setOnAction(e -> {
+			thanksLabel.setText($("Thank you! Please pay at the counter."));
+			onCheckout.run();
 		});
 
 		cardButton.setOnAction(e -> {
 			thanksLabel.setText($("Thank you! Follow the instructions on the terminal."));
-			cart.items.clear();
-			bottom.setVisible(false);
-			cashButton.setDisable(true);
-			cardButton.setDisable(true);
 			orderLabel.setVisible(true);
-			autoReturn.playFromStart();
+			onCheckout.run();
 		});
 	}
 

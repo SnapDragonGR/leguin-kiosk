@@ -1,0 +1,13 @@
+ER Explanation:
+We broke down the items into their smallest parts. So there are tables for the
+ingredients like bread, meat, vegetables(cheese is in vegetables), and sauce. Then
+there are more concrete items: drinks,nuggets, burgers, sauces,fries.The burgers have
+an id, and they have the bread id as a foreign key. But as we can have multiple types of
+vegetables or sauces in a burger we created other tables, Burger-Vegetable, and
+Burger Sauce, Burger-Meat which connects a burger's id with its sauces and vegetables
+and meat ids. Then at the meal table, it has an ID for the meal and again the issue is
+that a meal can have different types of fries, drinks and sauces. So there are separate
+tables for those, like Meal-sauce, Meal-fries, Meal-drinks. Every product we sell can
+have a dietary restriction, and it has a stock attribute. Fries,drinks and nuggets have a
+size (S,M,L,Xl,XLL) and burgers,some ingredients and meals have a kids size. The cart
+contains the cart id, the final price and a text of all the items bought.

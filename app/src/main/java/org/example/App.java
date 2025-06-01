@@ -3,12 +3,13 @@ package org.example;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
-
-import static org.example.Babel.$;
-import org.example.ui.SceneManager;
+import java.util.function.Predicate;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+
+import org.example.ui.SceneManager;
+import static org.example.Babel.$;
 
 public class App extends Application {
 
@@ -42,17 +43,9 @@ public class App extends Application {
 
 	public static void checkAllItemPictures() {
 		DatabaseManager db = new DatabaseManager();
-		List<Item> items =  Item.loadItems();
-		boolean itmsHavePic = true;
-		for (Item itm : items) {
-			if (!itm.hasPicture()) {
-				System.out.println("Misisng picture for: " + itm.getEnglishName());
-				db.loadItemPics(itm.getCategory(), itm.getEnglishName());
-				itmsHavePic = false;
-			}
-		}
-		if (itmsHavePic) {
-			System.out.println("All items have their picture");
-		}
+		Item.loadItems().stream().filter(Predicate.not(Item::hasPicture)).forEach(x -> {
+			System.out.printf("Missing picture for ‘%s’\n", x.getEnglishName());
+			db.loadItemPics(x.category, x.getEnglishName());
+		});
 	}
 }

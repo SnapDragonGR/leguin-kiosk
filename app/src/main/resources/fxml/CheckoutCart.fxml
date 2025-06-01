@@ -74,6 +74,7 @@
 			</padding>
 			<Button
 				fx:id="back"
+				onAction="#handleBack"
 				style="
 					-fx-font-size: 28px;
 					-fx-padding: 15 30;

@@ -5,11 +5,11 @@ import java.util.*;
 
 public class Item {
 	public int price, stock;
-	public String ID, dietRestriction;
-	private String name, description, swedishName, swedishDescription, category;
+	public String id, dietRestriction, category;
+	private String name, description, swedishName, swedishDescription;
 
 	public Item(
-		String ID,
+		String id,
 		String name,
 		String swedishName,
 		String description,
@@ -19,7 +19,7 @@ public class Item {
 		int stock,
 		String category
 	) {
-		this.ID                 = ID;
+		this.id                 = id;
 		this.name               = name;
 		this.swedishName        = swedishName;
 		this.description        = description;
@@ -71,8 +71,6 @@ public class Item {
 			? this.description : this.swedishDescription;
 	}
 
-	public String getCategory() {return this.category;}
-
 	@Override
 	public boolean equals(Object o) {
 		if (this == o)
@@ -80,12 +78,12 @@ public class Item {
 		if (o == null || this.getClass() != o.getClass())
 			return false;
 		Item that = (Item)o;
-		return this.ID.equals(that.ID) && this.category.equals(that.category);
+		return this.id.equals(that.id) && this.category.equals(that.category);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.ID, this.name);
+		return Objects.hash(this.id, this.name);
 	}
 
 	@Override

@@ -589,11 +589,14 @@ public class DatabaseManager {
         }
 	}
 
-
     public void addBurgerProduct(Product product, int breadId) throws SQLException {
-        String sql = "INSERT INTO burger (burger_name, burger_name_swedish, burger_description, " +
-                "burger_description_swedish, burger_price, burger_stock, burger_diet_restriction, " +
-                "kids_size_burger, bread_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = """
+            INSERT INTO burger (
+                burger_name, burger_name_swedish, burger_description,
+                burger_description_swedish, burger_price, burger_stock,
+                burger_diet_restriction, kids_size_burger, bread_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+        """
 
         try (Connection connection = getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -670,4 +673,17 @@ public class DatabaseManager {
         }
     }
 
+	public void setStock(Item x, int n) {
+		String qry = String.format(
+			"UPDATE %1$s SET %1$s_stock = ? WHERE %1$s_id = ?;", x.category);
+		try (Connection conn = getConnection();
+			 PreparedStatement ps = conn.prepareStatement(qry)) {
+			ps.setInt(1, n);
+			ps.setString(2, x.id);
+			ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error setting item stock: " + e.getMessage());
+            e.printStackTrace();
+		}
+	}
 }

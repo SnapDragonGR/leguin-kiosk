@@ -1,4 +1,4 @@
-# Le Guin’s Burgers — Le Guins Bugare
+# Le Guin’s Burgers — Le Guins Burgare
 
 A self-service kiosk developed by:
 
@@ -9,3 +9,80 @@ A self-service kiosk developed by:
 - Muhammad Ahmed
 - Nirmit Chandel
 - Thomas Voss
+
+## Who Are We?
+
+Le Guin’s Burgers (_sv_. Le Guins Burgare) is an exciting new burger
+joint founded in Växjö.  Named after our late founder Miguel Le Guin, we
+aim to revolutionize the fast-food-burger industry.  In this repository
+you can find the source code for our state-of-the-art self-service
+kiosks!  Our kiosks include a simple-to-use UI, multilingual support, and
+more while also containing a full-featured administrator UI for
+administering products.
+
+## Usage Instructions
+
+To run the kiosk, you first need to setup your MySQL database.  The
+process of starting the DB server will differ from system-to-system.  The
+following example is for Linux Systemd users using MariaDB:
+
+```
+$ systemctl start mariadb
+```
+
+Once the database is running, you want to run the `create-tables.sql` and
+`populate-db.sql` scripts found in `db/`, in that order.  If you’re on a
+Linux system using MariaDB you can instead use the `db/setup` script like so:
+
+```
+$ # The environment variables are the credentials to your database
+$ LEGUIN_USER=thomas LEGUIN_PASSWD=69 ./db/setup
+```
+
+If you cannot use the above script for whatever reason, you will want to
+login to your database server and run the following code (note that your
+specific database may use a slightly different SQL dialect):
+
+```sql
+DROP DATABASE `mydb`;  -- If you have an existing DB
+CREATE DATABASE `mydb`;
+USE `mydb`;
+SOURCE db/create-tables.sql;
+SOURCE db/populate-db.sql;
+```
+
+Once the database is setup, you want to run the project using Gradle and
+the afformentioned environment variables.  You can additionally set the
+`LEGUIN_EMAIL_PASSWD` environment variable if you want to enable email
+support¹.
+
+```
+$ LEGUIN_USER=thomas                    \
+  LEGUIN_PASSWD=69                      \
+  LEGUIN_EMAIL_PASSWD=strong-and-secure \
+  ./gradlew run
+```
+
+---
+¹ The email addresses, host, port, etc. are all hardcoded.
+
+## Directory Structure
+
+```
+$ tree -d --gitignore -I gradle
+.
+├── app
+│   └── src
+│       └── main
+│           ├── java
+│           │   └── org
+│           │       └── example  # Java source code
+│           │           └── ui   # Controllers the UI
+│           └── resources
+│               ├── audio        # Audio assets
+│               ├── fxml         # FXML source code
+│               └── images       # Graphical assets
+├── db                           # Database scripts
+│   └── misc                     # Miscellaneous DB documents
+└── misc                         # Miscellaneous documents
+```

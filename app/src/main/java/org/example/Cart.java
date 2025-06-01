@@ -15,12 +15,18 @@ public class Cart {
 	}
 
 	public void add(Item x) {
-		items.put(x, items.containsKey(x) ? items.get(x) + 1: 1);
+		items.put(x, items.containsKey(x) ? items.get(x) + 1 : 1);
 	}
 
 	public void remove(Item x) {
 		int n = items.get(x) - 1;
 		items.put(x, n < 0 ? 0 : n);
+	}
+
+	public int count(Item x) {
+		if (items.containsKey(x))
+			return items.get(x);
+		return 0;
 	}
 
 	public boolean emptyp() {
