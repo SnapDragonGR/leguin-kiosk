@@ -51,7 +51,7 @@ SOURCE db/create-tables.sql;
 SOURCE db/populate-db.sql;
 ```
 
-Once the database is setup, you want to run the project using gradle and
+Once the database is setup, you want to run the project using Gradle and
 the afformentioned environment variables.  You can additionally set the
 `LEGUIN_EMAIL_PASSWD` environment variable if you want to enable email
 support¹.
