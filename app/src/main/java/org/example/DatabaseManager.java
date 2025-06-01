@@ -761,7 +761,7 @@ public class DatabaseManager {
         } else if (value instanceof Boolean) {
             // For handling kids_size and similar boolean flags
             stmt.setBoolean(paramIndex, (Boolean) value);
-        } else if (value instanceof Byte[]) {
+        } else if (value instanceof byte[]) {
             // For image data
             stmt.setBytes(paramIndex, (byte[]) value);
         } else {
