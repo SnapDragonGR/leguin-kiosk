@@ -22,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
@@ -109,7 +110,9 @@ public class AdminMenuController implements Initializable, RefreshableController
     @FXML
     private AnchorPane mealsContent;
     @FXML
-    private Button logoutButton;
+    private Button logoutButton, searchButton;
+	@FXML
+	private Label titleLabel, headerLabel, headerLabel1, categoryTypeLabel;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -152,28 +155,30 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
 
 	private void setupTranslations() {
-		titleLabel.setText($("LeGuin Admin Panel"));
+		categoryTypeLabel.setText($("Category Type:"));
+		createMealButton.setText($("Create"));
+		createProductButton.setText($("Create"));
 		headerLabel.setText($("Product Management"));
 		headerLabel1.setText($("Meal Management"));
-		productsTab.setText($("Products"));
+		mealDeleteButton.setText($("Delete"));
+		mealEditButton.setText($("Edit"));
+		mealSearchField.setPromptText($("Enter meal name to search"));
 		mealsTab.setText($("Meals"));
-		categoryTypeLabel.setText($("Category Type:"));
-		addButton.setText($("Add Product"));
-		editButton.setText($("Edit Product"));
-		viewButton.setText($("View Product"));
+		productDeleteButton.setText($("Delete"));
+		productDescriptionColumn.setText($("Description"));
+		productDescriptionSwedishColumn.setText($("Description (Swedish)"));
+		productDietColumn.setText($("Diet Restriction"));
+		productEditButton.setText($("Edit"));
+		productIdColumn.setText($("ID"));
+		productImageColumn.setText($("Image"));
+		productNameColumn.setText($("Name"));
+		productNameSwedishColumn.setText($("Name (Swedish)"));
+		productPriceColumn.setText($("Price"));
+		productSearchField.setPromptText($("Enter product name to search"));
+		productStockColumn.setText($("Stock"));
+		productsTab.setText($("Products"));
 		searchButton.setText($("Search"));
-		searchField.setPromptText($("Enter meal name to search"));
-		createMealButton.setText($("Create"));
-		idColumn.setText($("ID"));
-		nameColumn.setText($("Name"));
-		nameSwedishColumn.setText($("Name (Swedish)"));
-		descriptionColumn.setText($("Description"));
-		descriptionSwedishColumn.setText($("Description (Swedish)"));
-		priceColumn.setText($("Price"));
-		stockColumn.setText($("Stock"));
-		dietColumn.setText($("Diet Restriction"));
-		deleteButton.setText($("Delete"));
-		editButton1.setText($("Edit"));
+		titleLabel.setText($("LeGuin Admin Panel"));
 	}
 
     @FXML
@@ -217,15 +222,6 @@ public class AdminMenuController implements Initializable, RefreshableController
                 Alert.AlertType.ERROR);
             e.printStackTrace();
         }
-    }
-
-    // Universal alert method
-    private void showAlert(String title, String header, String content, Alert.AlertType type) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(header);
-        alert.setContentText(content);
-        alert.showAndWait();
     }
 
     @FXML
@@ -314,15 +310,15 @@ public class AdminMenuController implements Initializable, RefreshableController
     }
 
     private void setupTableColumns() {
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("mealId"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<>("mealName"));
-        nameSwedishColumn.setCellValueFactory(new PropertyValueFactory<>("mealNameSwedish"));
-        descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("mealDescription"));
-        descriptionSwedishColumn.setCellValueFactory(new PropertyValueFactory<>("mealDescriptionSwedish"));
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("mealPrice"));
-        stockColumn.setCellValueFactory(new PropertyValueFactory<>("mealStock"));
-        dietColumn.setCellValueFactory(new PropertyValueFactory<>("mealDietRestriction"));
-        productTable.setItems(mealList);
+        mealIdColumn.setCellValueFactory(new PropertyValueFactory<>("mealId"));
+        mealNameColumn.setCellValueFactory(new PropertyValueFactory<>("mealName"));
+        mealNameSwedishColumn.setCellValueFactory(new PropertyValueFactory<>("mealNameSwedish"));
+        mealDescriptionColumn.setCellValueFactory(new PropertyValueFactory<>("mealDescription"));
+        mealDescriptionSwedishColumn.setCellValueFactory(new PropertyValueFactory<>("mealDescriptionSwedish"));
+        mealPriceColumn.setCellValueFactory(new PropertyValueFactory<>("mealPrice"));
+        mealStockColumn.setCellValueFactory(new PropertyValueFactory<>("mealStock"));
+        mealDietColumn.setCellValueFactory(new PropertyValueFactory<>("mealDietRestriction"));
+        mealTable.setItems(mealList);
     }
 
     private void setupComboBox() {
@@ -448,30 +444,6 @@ public class AdminMenuController implements Initializable, RefreshableController
             e.printStackTrace();
         }
     }
-
-    @FXML
-    private void handleCreateMeal(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MealAdd.fxml"));
-            Parent root = loader.load();
-
-            Stage mealStage = new Stage();
-            mealStage.setTitle("Create New Meal");
-            mealStage.setScene(new Scene(root));
-            mealStage.initModality(Modality.APPLICATION_MODAL);
-            mealStage.initOwner(((Node) event.getSource()).getScene().getWindow());
-            mealStage.setOnHidden(e -> loadAllMeals());
-            mealStage.showAndWait();
-
-        } catch (IOException e) {
-            showAlert("FXML Error",
-                "Could not open meal creation view",
-                "Error: " + e.getMessage(),
-                Alert.AlertType.ERROR);
-            e.printStackTrace();
-        }
-    }
-
 
     @FXML
     private void handleLogout(ActionEvent event) {
