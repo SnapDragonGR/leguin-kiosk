@@ -14,9 +14,6 @@ tabify/
 
 app/src/main/java/org/example/DatabaseManager.java
 
-# Ignore build.gradle in app module
-app/build.gradle
-
 # Ignore Gradle build files and folders
 .gradle/
 build/
