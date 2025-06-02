@@ -71,13 +71,13 @@ public class CheckoutController {
 
 		bob.append("A new order has been received containing the following:\n");
 		for (var p : cart.items.entrySet()) {
-			bob.append(String.format(Babel.Language.EN.locale(), "- %,d × %s\n",
+			bob.append(String.format(Babel.Language.EN.locale(), "— %,d × %s\n",
 				p.getValue(), p.getKey().getEnglishName()));
 		}
 
 		bob.append("\nEn ny beställning har mottagits innehållande följande:\n");
 		for (var p : cart.items.entrySet()) {
-			bob.append(String.format(Babel.Language.SV.locale(), "- %,d × %s\n",
+			bob.append(String.format(Babel.Language.SV.locale(), "— %,d × %s\n",
 				p.getValue(), p.getKey().getSwedishName()));
 		}
 
