@@ -79,7 +79,7 @@ login to your database server and run the following code (note that your
 specific database may use a slightly different SQL dialect):
 
 ```sql
-DROP DATABASE `mydb`;  -- If you have an existing DB
+DROP DATABASE IF EXISTS `mydb`;  -- If you have an existing DB
 CREATE DATABASE `mydb`;
 USE `mydb`;
 SOURCE db/create-tables.sql;

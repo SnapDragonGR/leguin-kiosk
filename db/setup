@@ -7,7 +7,7 @@ readonly USER="${LEGUIN_USER:-root}"
 readonly PASSWD="${LEGUIN_PASSWD}"
 
 mariadb "-u$USER" "-p$PASSWD" <<EOF
-DROP DATABASE \`$DB\`;
+DROP DATABASE IF EXISTS \`$DB\`;
 CREATE DATABASE \`$DB\`;
 USE \`$DB\`;
 SOURCE create-tables.sql;
