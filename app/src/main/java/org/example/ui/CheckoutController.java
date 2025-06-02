@@ -45,13 +45,13 @@ public class CheckoutController {
 			cashButton.setDisable(true);
 			cardButton.setDisable(true);
 			orderLabel.setVisible(true);
-			autoReturn.playFromStart();
 			sendOrder(orderNumber);
 			for (var p : cart.items.entrySet()) {
 				Item i = p.getKey();
 				new DatabaseManager().setStock(i, i.stock - p.getValue());
 			}
 			cart.items.clear();
+			autoReturn.playFromStart();
 		};
 
 		cashButton.setOnAction(e -> {

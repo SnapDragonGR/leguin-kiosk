@@ -93,12 +93,12 @@ public class CheckoutCartController {
 
 			addBtn.setOnAction(e -> {
 				cart.add(i);
-				quantityBtn.setText($("%,d", ent.getValue()));
+				quantityBtn.setText($("%,d", cart.count(i)));
 				onItemChange.run();
 			});
 			delBtn.setOnAction(e -> {
 				cart.remove(i);
-				quantityBtn.setText($("%,d", ent.getValue()));
+				quantityBtn.setText($("%,d", cart.count(i)));
 				onItemChange.run();
 			});
 
